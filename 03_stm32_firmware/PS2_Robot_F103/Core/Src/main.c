@@ -38,8 +38,11 @@
 #define PCA_ADDRESS        (0x40U << 1)
 #define PCA_PRESCALE       121U        /* 50 Hz */
 #define CONTROL_PERIOD_MS  20U
-#define PS2_HALF_CLOCK_US  8U
-#define AXIS_DEADBAND      22
+#define PS2_HALF_CLOCK_US  16U         /* ~31 kHz rock-solid for wireless PS2 + 1k series DAT */
+#define PS2_BYTE_GAP_US    35U
+#define PS2_ATT_LEAD_US    40U
+#define PS2_LOST_DISARM_MS 2500U       /* Disarm PS2 cleanly if wireless drops > 2.5s */
+#define AXIS_DEADBAND      26
 #define LINK_BAUD          115200U
 #define LINK_RX_SIZE       256U
 #define LINK_LINE_SIZE     96U
@@ -79,6 +82,10 @@ static uint8_t ps2_ok           = 0U;
 static uint8_t ps2_armed        = 0U;
 static uint8_t have_prev_btn    = 0U;
 static uint16_t prev_buttons    = 0U;
+static uint8_t ps2_good_streak  = 0U;
+static uint32_t ps2_last_ok_ms  = 0U;
+static uint8_t ps2_last_raw[9]  = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0x80};
+static int16_t ps2_center[4]    = {128, 128, 128, 128}; /* RX, RY, LX, LY auto-calibrated on START */
 static uint32_t activity_until  = 0U;
 static uint32_t last_cmd_tick   = 0U;
 static uint32_t idle_off_ms     = 90000U; /* Auto-OFF after 90s idle to prevent servo overheating (0 = disabled) */
@@ -264,7 +271,11 @@ static void freeze_all_servos(void)
     }
 }
 
-/* ---------- PS2 Bit-Banged Controller (PB12..PB15) ---------- */
+/* ---------- PS2 Bit-Banged Controller (PB12..PB15, Sony SPI Mode 3) ---------- */
+#define PS2_POLL_NONE     0U
+#define PS2_POLL_DIGITAL  1U
+#define PS2_POLL_ANALOG   2U
+
 static uint8_t ps2_byte(uint8_t value)
 {
     uint8_t bit, received = 0U;
@@ -272,13 +283,14 @@ static uint8_t ps2_byte(uint8_t value)
         HAL_GPIO_WritePin(GPIOB, PS2_CLK, GPIO_PIN_RESET);
         HAL_GPIO_WritePin(GPIOB, PS2_CMD, (value & (1U << bit)) ? GPIO_PIN_SET : GPIO_PIN_RESET);
         delay_us(PS2_HALF_CLOCK_US);
+        HAL_GPIO_WritePin(GPIOB, PS2_CLK, GPIO_PIN_SET);
+        delay_us(4U); /* Let DAT settle after rising edge through 1k R_DAT1 */
         if (HAL_GPIO_ReadPin(GPIOB, PS2_DAT) == GPIO_PIN_SET)
             received |= (uint8_t)(1U << bit);
-        HAL_GPIO_WritePin(GPIOB, PS2_CLK, GPIO_PIN_SET);
-        delay_us(PS2_HALF_CLOCK_US);
+        delay_us(PS2_HALF_CLOCK_US - 4U);
     }
     HAL_GPIO_WritePin(GPIOB, PS2_CMD, GPIO_PIN_SET);
-    delay_us(20U);
+    delay_us(PS2_BYTE_GAP_US);
     return received;
 }
 
@@ -286,10 +298,19 @@ static void ps2_command(const uint8_t *data, uint8_t length)
 {
     uint8_t i;
     HAL_GPIO_WritePin(GPIOB, PS2_ATT, GPIO_PIN_RESET);
-    delay_us(20U);
+    delay_us(PS2_ATT_LEAD_US);
     for (i = 0U; i < length; ++i) (void)ps2_byte(data[i]);
     HAL_GPIO_WritePin(GPIOB, PS2_ATT, GPIO_PIN_SET);
-    HAL_Delay(10U);
+    HAL_Delay(12U);
+}
+
+static uint8_t ps2_frame_sane(const uint8_t *f)
+{
+    /* Reject sleep/glitch packets where all 16 buttons = 0 or all 4 sticks pinned to 0x00 / 0xFF */
+    if (f[3] == 0x00U && f[4] == 0x00U) return 0U;
+    if ((uint8_t)(f[5] | f[6] | f[7] | f[8]) == 0x00U) return 0U;
+    if ((uint8_t)(f[5] & f[6] & f[7] & f[8]) == 0xFFU) return 0U;
+    return 1U;
 }
 
 static uint8_t ps2_poll(uint8_t *frame)
@@ -297,7 +318,7 @@ static uint8_t ps2_poll(uint8_t *frame)
     uint8_t i, length;
     memset(frame, 0xFF, 21U);
     HAL_GPIO_WritePin(GPIOB, PS2_ATT, GPIO_PIN_RESET);
-    delay_us(20U);
+    delay_us(PS2_ATT_LEAD_US);
     frame[0] = ps2_byte(0x01U);
     frame[1] = ps2_byte(0x42U);
     frame[2] = ps2_byte(0x00U);
@@ -306,43 +327,67 @@ static uint8_t ps2_poll(uint8_t *frame)
     if (length < 5U) length = 5U;
     for (i = 3U; i < length; ++i) frame[i] = ps2_byte(0x00U);
     HAL_GPIO_WritePin(GPIOB, PS2_ATT, GPIO_PIN_SET);
-    return (uint8_t)((frame[1] == 0x73U || frame[1] == 0x79U) && frame[2] == 0x5AU);
+    memcpy(ps2_last_raw, frame, 9U);
+
+    if (frame[2] != 0x5AU) return PS2_POLL_NONE;
+    if (frame[1] == 0x41U) return PS2_POLL_DIGITAL;
+    if ((frame[1] == 0x73U || frame[1] == 0x79U) && ps2_frame_sane(frame)) return PS2_POLL_ANALOG;
+    return PS2_POLL_NONE;
 }
 
 static void ps2_configure(void)
 {
-    static const uint8_t enter[9]  = {1, 0x43, 0, 1, 0, 0, 0, 0, 0};
-    static const uint8_t analog[9] = {1, 0x44, 0, 1, 3, 0, 0, 0, 0};
-    static const uint8_t leave[9]  = {1, 0x43, 0, 0, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A};
+    static const uint8_t enter[5]  = {0x01U, 0x43U, 0x00U, 0x01U, 0x00U};
+    static const uint8_t analog[9] = {0x01U, 0x44U, 0x00U, 0x01U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U};
+    static const uint8_t leave[9]  = {0x01U, 0x43U, 0x00U, 0x00U, 0x5AU, 0x5AU, 0x5AU, 0x5AU, 0x5AU};
     uint8_t frame[21];
     (void)ps2_poll(frame);
-    HAL_Delay(10U);
-    ps2_command(enter, 9U);
+    HAL_Delay(12U);
+    ps2_command(enter, 5U);
     ps2_command(analog, 9U);
     ps2_command(leave, 9U);
 }
 
-static int16_t axis_delta_deg(uint8_t raw, int16_t max_step)
+static int16_t axis_delta_deg(uint8_t raw, int16_t center, int16_t max_step)
 {
-    int32_t v = (int32_t)raw - 128;
+    int32_t v = (int32_t)raw - (int32_t)center;
     int32_t mag = (v < 0) ? -v : v;
+    int32_t span = 127 - AXIS_DEADBAND;
     int32_t step;
     if (mag <= AXIS_DEADBAND) return 0;
     if (mag > 127) mag = 127;
-    step = ((mag - AXIS_DEADBAND) * max_step + 104) / 105;
+    step = ((mag - AXIS_DEADBAND) * max_step + (span - 1)) / span;
     if (step == 0) step = 1;
     return (int16_t)((v < 0) ? -step : step);
 }
 
-static void ps2_handle_frame(const uint8_t *frame, uint8_t valid)
+static void ps2_handle_frame(const uint8_t *frame, uint8_t state)
 {
     uint16_t buttons, pressed;
     int16_t delta[SERVO_COUNT];
-    uint8_t i, moved = 0U;
+    uint8_t i, moved = 0U, sticks_centered = 1U;
+    uint32_t now = HAL_GetTick();
 
-    ps2_ok = valid;
-    if (!valid) {
+    if (state != PS2_POLL_ANALOG) {
+        ps2_good_streak = 0U;
         have_prev_btn = 0U;
+        if (ps2_ok && (uint32_t)(now - ps2_last_ok_ms) > 500U) {
+            ps2_ok = 0U;
+        }
+        /* Tolerate short 2.4GHz RF hiccups; cleanly disarm only after sustained disconnect */
+        if (ps2_armed && (uint32_t)(now - ps2_last_ok_ms) > PS2_LOST_DISARM_MS) {
+            ps2_armed = 0U;
+        }
+        return;
+    }
+
+    ps2_last_ok_ms = now;
+    if (ps2_good_streak < 20U) ++ps2_good_streak;
+    ps2_ok = 1U;
+    if (ps2_good_streak < 3U) {
+        /* Wait for 3 clean frames after wake/reconnect before accepting commands */
+        prev_buttons = (uint16_t)~((uint16_t)frame[3] | ((uint16_t)frame[4] << 8));
+        have_prev_btn = 1U;
         return;
     }
 
@@ -356,16 +401,28 @@ static void ps2_handle_frame(const uint8_t *frame, uint8_t valid)
         return;
     }
     if ((pressed & BTN_START) != 0U) {
-        soft_arm_home(1U);
-        activity_until = HAL_GetTick() + 120U;
+        /* Refuse to arm if sticks look glitched far from center; capture resting center */
+        for (i = 0U; i < 4U; ++i) {
+            if (frame[5U + i] < 64U || frame[5U + i] > 192U) sticks_centered = 0U;
+        }
+        if (sticks_centered) {
+            for (i = 0U; i < 4U; ++i) {
+                int16_t c = (int16_t)frame[5U + i];
+                if (c < 96) c = 96;
+                if (c > 160) c = 160;
+                ps2_center[i] = c;
+            }
+            soft_arm_home(1U);
+            activity_until = now + 120U;
+        }
         return;
     }
     if (!ps2_armed) return;
 
-    delta[0] = axis_delta_deg(frame[7], ps2_max_step[0]);  /* LX: Base */
-    delta[1] = -axis_delta_deg(frame[8], ps2_max_step[1]); /* LY: Shoulder */
-    delta[2] = -axis_delta_deg(frame[6], ps2_max_step[2]); /* RY: Elbow */
-    delta[3] = axis_delta_deg(frame[5], ps2_max_step[3]);  /* RX: Wrist Roll */
+    delta[0] = axis_delta_deg(frame[7], ps2_center[2], ps2_max_step[0]);  /* LX: Base */
+    delta[1] = -axis_delta_deg(frame[8], ps2_center[3], ps2_max_step[1]); /* LY: Shoulder */
+    delta[2] = -axis_delta_deg(frame[6], ps2_center[1], ps2_max_step[2]); /* RY: Elbow */
+    delta[3] = axis_delta_deg(frame[5], ps2_center[0], ps2_max_step[3]);  /* RX: Wrist Roll */
     delta[4] = ((buttons & BTN_RIGHT) ? ps2_max_step[4] : 0) -
                ((buttons & BTN_LEFT)  ? ps2_max_step[4] : 0);
     delta[5] = ((buttons & BTN_R1)    ? ps2_max_step[5] : 0) -
@@ -380,8 +437,8 @@ static void ps2_handle_frame(const uint8_t *frame, uint8_t valid)
         }
     }
     if (moved) {
-        activity_until = HAL_GetTick() + 80U;
-        last_cmd_tick = HAL_GetTick();
+        activity_until = now + 80U;
+        last_cmd_tick = now;
     }
 }
 
@@ -496,7 +553,19 @@ static void handle_line(char *line)
         uart_send(reply);
         return;
     }
+    if (argc == 1U && strcmp(argv[0], "PS2DBG") == 0) {
+        (void)snprintf(reply, sizeof(reply),
+                       "OK PS2 raw=%02X,%02X,%02X,%02X,%02X,%02X,%02X,%02X,%02X ok=%u armed=%u st=%u c=%d,%d,%d,%d\n",
+                       ps2_last_raw[0], ps2_last_raw[1], ps2_last_raw[2],
+                       ps2_last_raw[3], ps2_last_raw[4], ps2_last_raw[5],
+                       ps2_last_raw[6], ps2_last_raw[7], ps2_last_raw[8],
+                       (unsigned int)ps2_ok, (unsigned int)ps2_armed, (unsigned int)ps2_good_streak,
+                       (int)ps2_center[0], (int)ps2_center[1], (int)ps2_center[2], (int)ps2_center[3]);
+        uart_send(reply);
+        return;
+    }
     if (argc == 1U && strcmp(argv[0], "STOP") == 0) {
+        ps2_armed = 0U;
         freeze_all_servos();
         activity_until = HAL_GetTick() + 100U;
         uart_send("OK STOP\n");
@@ -508,6 +577,7 @@ static void handle_line(char *line)
         return;
     }
     if (argc == 1U && strcmp(argv[0], "HOME") == 0) {
+        ps2_armed = 0U;
         soft_arm_home(0U);
         for (i = 0U; i < SERVO_COUNT; ++i) goal_angle[i] = clamp_joint(i, 90);
         activity_until = HAL_GetTick() + 100U;
@@ -554,6 +624,7 @@ static void handle_line(char *line)
         parse_long(argv[2], -90L, 90L, &angle)) {
         int16_t base_a = (cur_angle[idx - 1L] < 0) ? 90 : cur_angle[idx - 1L];
         int16_t next_a = clamp_joint((uint8_t)(idx - 1L), (int16_t)(base_a + angle));
+        ps2_armed = 0U; /* UART takes clean control; press START on PS2 anytime to resume PS2 */
         goal_angle[idx - 1L] = next_a;
         activity_until = HAL_GetTick() + 80U;
         last_cmd_tick = HAL_GetTick();
@@ -568,6 +639,7 @@ static void handle_line(char *line)
                 return;
             }
         }
+        ps2_armed = 0U;
         for (i = 0U; i < SERVO_COUNT; ++i) goal_angle[i] = clamp_joint(i, (int16_t)vals[i]);
         activity_until = HAL_GetTick() + 80U;
         last_cmd_tick = HAL_GetTick();
@@ -578,6 +650,7 @@ static void handle_line(char *line)
     if (argc == 2U && parse_long(argv[0], 1L, (long)SERVO_COUNT, &idx) &&
         parse_long(argv[1], 0L, 180L, &angle)) {
         int16_t safe_a = clamp_joint((uint8_t)(idx - 1L), (int16_t)angle);
+        ps2_armed = 0U;
         goal_angle[idx - 1L] = safe_a;
         activity_until = HAL_GetTick() + 80U;
         last_cmd_tick = HAL_GetTick();
@@ -670,7 +743,11 @@ int main(void)
 
         valid = ps2_poll(frame);
         ps2_handle_frame(frame, valid);
-        if (!valid && (uint32_t)(HAL_GetTick() - last_ps2_cfg) >= 1000U) {
+        /* Fast auto-recover if receiver woke up in Digital mode (0x41) or lost link */
+        if (valid == PS2_POLL_DIGITAL && (uint32_t)(HAL_GetTick() - last_ps2_cfg) >= 350U) {
+            last_ps2_cfg = HAL_GetTick();
+            ps2_configure();
+        } else if (valid == PS2_POLL_NONE && (uint32_t)(HAL_GetTick() - last_ps2_cfg) >= 1000U) {
             last_ps2_cfg = HAL_GetTick();
             ps2_configure();
         }
@@ -738,7 +815,7 @@ static void MX_GPIO_Init(void)
 
     gpio.Pin = PS2_DAT;
     gpio.Mode = GPIO_MODE_INPUT;
-    gpio.Pull = GPIO_NOPULL;
+    gpio.Pull = GPIO_PULLUP; /* Prevents floating PB14 from reading 0x00 noise when PS2 sleeps/unplugged */
     HAL_GPIO_Init(GPIOB, &gpio);
 
     gpio.Pin = LED_PIN;
