@@ -1,0 +1,5 @@
+{
+  "name": "HuyRobotics.Sim.PlayModeTests",
+  "references": ["HuyRobotics.Sim"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

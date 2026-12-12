@@ -1,0 +1,24 @@
+{
+  "samples": 260,
+  "exact_match_acc": 1.0,
+  "intent_acc": 1.0,
+  "shape_acc": 1.0,
+  "color_acc": 1.0,
+  "noise_samples": 35,
+  "noise_false_triggers": 0,
+  "by_intent_exact_acc": {
+    "nhieu_nen": 1.0,
+    "gap_vat": 1.0,
+    "phan_loai": 1.0,
+    "dung_lai": 1.0,
+    "ve_goc": 1.0,
+    "sang_trai": 1.0,
+    "sang_phai": 1.0,
+    "nang_len": 1.0,
+    "ha_xuong": 1.0,
+    "vuon_ra": 1.0,
+    "thu_lai": 1.0,
+    "mo_kep": 1.0,
+    "dong_kep": 1.0
+  }
+}

@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot 6-DOF Dual-AI • Web Control Station</title>
+<style>
+  :root {
+    --bg: #0b1018;
+    --panel: #131b26;
+    --panel2: #1a2433;
+    --border: #263449;
+    --text: #e6eef8;
+    --muted: #8fa3bc;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    min-height: 100vh;
+  }
+
+  /* Top sticky header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 16, 24, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+  }
+  .brand span.sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64748b;
+  }
+  .badge.ok { color: #bbf7d0; border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.12); }
+  .badge.ok .dot { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .badge.warn { color: #fde68a; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+  .badge.warn .dot { background: var(--amber); }
+  .badge.err { color: #fecaca; border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.12); }
+  .badge.err .dot { background: var(--red); }
+
+  .top-actions { display: flex; gap: 8px; align-items: center; }
+
+  /* Buttons */
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  button:hover { background: #243247; border-color: #3b5272; }
+  button:active { transform: scale(0.97); }
+  button.btn-stop {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    border-color: #f87171;
+    color: #fff;
+    font-size: 14px;
+    padding: 9px 16px;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+  }
+  button.btn-stop:hover { background: #ef4444; }
+  button.btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  button.btn-primary:hover { background: #0ea5e9; }
+  button.btn-green {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border-color: #4ade80;
+    color: #fff;
+  }
+  button.btn-green:hover { background: #22c55e; }
+  button.btn-amber {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    border-color: #fbbf24;
+    color: #fff;
+  }
+  button.btn-purple {
+    background: linear-gradient(135deg, #9333ea, #7e22ce);
+    border-color: #c084fc;
+    color: #fff;
+  }
+  button.btn-voice {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 15px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  button.btn-voice.listening {
+    background: linear-gradient(135deg, #dc2626, #ea580c);
+    border-color: #fca5a5;
+    animation: pulse 0.9s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+    50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  }
+  button.btn-sm { padding: 5px 9px; font-size: 12px; }
+  button.active-toggle {
+    background: rgba(34, 197, 94, 0.22);
+    border-color: var(--green);
+    color: #bbf7d0;
+  }
+
+  /* Main layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(340px, 1.15fr) minmax(360px, 1fr);
+    gap: 14px;
+    padding: 14px 16px 28px;
+    max-width: 1520px;
+    margin: 0 auto;
+  }
+  @media (max-width: 980px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Camera feed */
+  .cam-wrap {
+    position: relative;
+    background: #05080d;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 4 / 3;
+    cursor: crosshair;
+  }
+  .cam-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+  }
+  .cam-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .det-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    min-height: 24px;
+  }
+  .det-chip {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .note-bar {
+    margin-top: 8px;
+    padding: 7px 10px;
+    background: var(--panel2);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    font-size: 13px;
+    color: #dbeafe;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    padding: 10px 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 700;
+    border-radius: 10px;
+  }
+  .tab-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Grids & Controls */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  select, input[type="text"], input[type="number"] {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    outline: none;
+  }
+  select:focus, input:focus { border-color: var(--accent); }
+
+  /* Joint slider rows */
+  .joint-row {
+    display: grid;
+    grid-template-columns: 145px 38px 1fr 38px 46px;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(38, 52, 73, 0.55);
+  }
+  .joint-row:last-child { border-bottom: none; }
+  .joint-name { font-size: 12.5px; font-weight: 600; color: #cbd5e1; }
+  .joint-val {
+    text-align: right;
+    font-family: ui-monospace, Consolas, monospace;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 13px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* Calibration step cards */
+  .step-box {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    margin-bottom: 9px;
+  }
+  .step-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .step-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .calib-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 0;
+    border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    font-size: 12px;
+  }
+  .calib-val {
+    font-family: ui-monospace, Consolas, monospace;
+    color: #93c5fd;
+    font-size: 11.5px;
+  }
+
+  /* Log console */
+  .log-box {
+    background: #060a10;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    height: 155px;
+    overflow-y: auto;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11.5px;
+    color: #94a3b8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .raw-row { display: flex; gap: 6px; margin-top: 8px; }
+  .raw-row input { flex: 1; font-family: ui-monospace, Consolas, monospace; }
+
+  .voice-box {
+    padding: 8px 10px;
+    background: #0d1624;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #fde68a;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>🤖 ROBOT 6-DOF DUAL-AI</span>
+    <span class="sub">Pi 5 Control Station</span>
+  </div>
+  <div class="status-bar">
+    <span id="b-stm32" class="badge"><span class="dot"></span>STM32</span>
+    <span id="b-pca" class="badge"><span class="dot"></span>PCA9685</span>
+    <span id="b-ps2" class="badge"><span class="dot"></span>PS2</span>
+    <span id="b-cam" class="badge"><span class="dot"></span>CAM</span>
+    <span id="b-mic" class="badge"><span class="dot"></span>MIC</span>
+    <span id="b-spk" class="badge"><span class="dot"></span>LOA</span>
+    <span id="b-cal" class="badge"><span class="dot"></span>CALIB</span>
+    <span id="b-safe" class="badge ok"><span class="dot"></span>❄️ SERVO OFF</span>
+  </div>
+  <div class="top-actions">
+    <button class="btn-amber" onclick="cmd('OFF')" title="Thả lực toàn bộ 6 servo (Phím 0)">🔓 Thả lực (OFF)</button>
+    <button class="btn-stop" onclick="cmd('STOP')" title="Phanh khẩn cấp (Phím Space)">🛑 DỪNG (STOP)</button>
+  </div>
+</header>
+
+<div class="main-grid">
+  <!-- LEFT COLUMN: LIVE CAMERA + VISION CONTROLS + LOG CONSOLE -->
+  <div>
+    <div class="card">
+      <div class="card-title">
+        <span>📷 Camera Cổ Tay (WristSegNet v2 ONNX)</span>
+        <span id="fps-lbl" style="color:#4ade80; font-family:monospace;">-- FPS</span>
+      </div>
+      <div class="cam-wrap" id="cam-wrap" title="Click chuột lên ảnh để chọn tọa độ góc khay C1..C4 khi Calibrate">
+        <img id="cam-img" src="/video_feed" alt="Live Camera Feed">
+      </div>
+      <div class="cam-meta">
+        <span>Tâm click: <strong id="click-lbl" style="color:#fde047;">[320, 240]</strong></span>
+        <div class="row">
+          <label style="display:flex;align-items:center;gap:4px;">
+            Ngưỡng AI:
+            <input id="thr-slider" type="range" min="0.40" max="0.90" step="0.02" value="0.72" style="width:76px;" onchange="setVision()">
+            <span id="thr-val" style="font-family:monospace;color:#fff;">0.72</span>
+          </label>
+          <button id="btn-flip180" class="btn-sm" onclick="toggleFlip180()">🔄 Lật 180°</button>
+          <button id="btn-spk-toggle" class="btn-sm active-toggle" onclick="toggleSpeaker()">🔊 Loa: BẬT</button>
+        </div>
+      </div>
+      <div class="det-list" id="det-list"></div>
+      <div class="note-bar" id="note-bar">Đang kết nối Raspberry Pi 5...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📟 Nhật ký hệ thống & Lệnh STM32 trực tiếp</span>
+        <button class="btn-sm" onclick="sendRaw('STATUS')">🔍 STATUS</button>
+      </div>
+      <div class="log-box" id="log-box"></div>
+      <div class="raw-row">
+        <input id="raw-input" type="text" placeholder="Gõ lệnh STM32 (VD: 1 90, SPEED 5, ALL 90 90 90 90 90 120, OFF)" onkeydown="if(event.key==='Enter')sendRawInput()">
+        <button class="btn-primary btn-sm" onclick="sendRawInput()">Gửi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: 3-TAB FULL WORKFLOW -->
+  <div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('control', this)">🎮 Điều khiển & AI</button>
+      <button class="tab-btn" onclick="switchTab('calib', this)">📐 Calibrate (5 bước)</button>
+      <button class="tab-btn" onclick="switchTab('diag', this)">🛡️ Bảo vệ & Kiểm tra</button>
+    </div>
+
+    <!-- TAB 1: CONTROL & DUAL AI -->
+    <div id="tab-control" class="tab-pane active">
+      <!-- VOICE AI -->
+      <div class="card">
+        <div class="card-title">
+          <span>🎙️ Điều khiển Giọng nói (VoiceCmdNet v1 Offline)</span>
+          <select id="voice-mode" onchange="cmd('SET_VOICE_MODE', {mode: this.value})" style="padding:3px 8px;font-size:12px;">
+            <option value="ptt">Chế độ: Bấm nút (PTT)</option>
+            <option value="both">Bấm nút + Tự nghe (VAD)</option>
+            <option value="vad">Chỉ tự nghe (VAD)</option>
+          </select>
+        </div>
+        <button id="btn-ptt" class="btn-voice" onclick="cmd('VOICE_PTT')">🎤 Bấm để nói lệnh tiếng Việt (2.5 giây) [Phím V]</button>
+        <div class="voice-box" id="voice-banner">Sẵn sàng...</div>
+      </div>
+
+      <!-- AUTO PICK & SORT -->
+      <div class="card">
+        <div class="card-title">
+          <span>🤖 Tự động Gắp vật & Phân loại</span>
+          <span id="busy-lbl" style="color:#fbbf24;font-size:12px;"></span>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <select id="sel-shape">
+            <option value="all">Hình: Tất cả</option>
+            <option value="vuong">Hình: Vuông</option>
+            <option value="chu_nhat">Hình: Chữ nhật</option>
+            <option value="tam_giac">Hình: Tam giác</option>
+            <option value="tru_tron">Hình: Trụ tròn</option>
+          </select>
+          <select id="sel-color">
+            <option value="all">Màu: Tất cả</option>
+            <option value="do">Màu: Đỏ</option>
+            <option value="vang">Màu: Vàng</option>
+            <option value="xanh_la">Màu: Xanh lá</option>
+            <option value="xanh_duong">Màu: Xanh dương</option>
+            <option value="trang">Màu: Trắng</option>
+          </select>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="btn-green" onclick="pickSelected()">🎯 Gắp vật đã chọn</button>
+          <button class="btn-purple" onclick="cmd('SORT_ALL')">♻️ Phân loại tất cả</button>
+        </div>
+        <div class="grid-4">
+          <button id="btn-track" onclick="toggleTrack()">👁️ Bám vật</button>
+          <button onclick="cmd('FLIP_BASE')">🔄 Đảo đế</button>
+          <button class="btn-primary" onclick="cmd('HOME')">🏠 Về gốc</button>
+          <button onclick="cmd('OBSERVE')">👀 Nhìn khay</button>
+        </div>
+      </div>
+
+      <!-- QUICK VOICE-EQUIVALENT COMMANDS -->
+      <div class="card">
+        <div class="card-title"><span>⚡ Lệnh nhanh (bấm như ra lệnh giọng nói)</span></div>
+        <div class="grid-4">
+          <button onclick="simVoice('sang_trai')">⬅ Sang trái</button>
+          <button onclick="simVoice('sang_phai')">➡ Sang phải</button>
+          <button onclick="simVoice('nang_len')">⬆ Nâng lên</button>
+          <button onclick="simVoice('ha_xuong')">⬇ Hạ xuống</button>
+          <button onclick="simVoice('vuon_ra')">↗ Vươn ra</button>
+          <button onclick="simVoice('thu_lai')">↙ Thu lại</button>
+          <button class="btn-green" onclick="cmd('OPEN_GRIP')">👐 Mở kẹp</button>
+          <button class="btn-amber" onclick="cmd('CLOSE_GRIP')">✊ Đóng kẹp</button>
+        </div>
+      </div>
+
+      <!-- 6-DOF MANUAL SLIDERS -->
+      <div class="card">
+        <div class="card-title">
+          <span>🎛️ Điều khiển thủ công 6 khớp (Manual 6-DOF)</span>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;text-transform:none;">
+            Tốc độ an toàn:
+            <input id="spd-slider" type="range" min="1" max="12" value="3" style="width:72px;" onchange="cmd('SPEED', {value: +this.value})">
+            <span id="spd-val" style="color:var(--accent);font-family:monospace;">3</span>
+          </label>
+        </div>
+        <div id="joints-container"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE 5-STEP CALIBRATION -->
+    <div id="tab-calib" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>📐 Calibrate Bàn làm việc (Từ đầu đến cuối)</span>
+          <span id="cal-ready-lbl" style="font-size:12px;"></span>
+        </div>
+
+        <!-- Mini Jog right inside Calib tab -->
+        <div class="step-box" style="background:#0f1724;">
+          <div class="step-head"><span>🕹️ Lái nhanh 6 khớp (hoặc dùng phím A/D W/S I/K J/L U/O Z/X / Tay PS2)</span></div>
+          <div id="calib-mini-jog"></div>
+        </div>
+
+        <!-- Step 1: Gripper -->
+        <div class="step-box">
+          <div class="step-head"><span>Bước 1: Lưu góc Mở & Đóng kẹp (J6)</span></div>
+          <div class="step-hint">Chỉnh J6 mở rộng hết cỡ → bấm Lưu Mở; kẹp thử 1 khối gỗ ôm chặt → bấm Lưu Đóng.</div>
+          <div class="grid-2">
+            <button onclick="calibSave('grip_open')">💾 Lưu Mở kẹp (<span id="cal-go">120</span>°)</button>
+            <button onclick="calibSave('grip_close')">💾 Lưu Đóng kẹp (<span id="cal-gc">35</span>°)</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Observe -->
+        <div class="step-box">
+          <div class="step-head"><span>Bước 2: Lưu tư thế Nhìn trọn khay (OBSERVE)</span></div>
+          <div class="step-hint">Lái cánh tay lên cao để camera bên trái thấy toàn bộ 4 góc khay gỗ, rồi bấm Lưu.</div>
+          <div class="calib-item">
+            <span id="cal-obs" class="calib-val">[90, 90, 90, 90, 90, 120]</span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('observe')">💾 Lưu OBSERVE</button>
+              <button class="btn-sm" onclick="calibGoto('observe')">▶ Tới</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: 4 Tray Corners -->
+        <div class="step-box">
+          <div class="step-head"><span>Bước 3: Lưu 4 góc khay C1 → C4 (theo chiều kim đồng hồ)</span></div>
+          <div class="step-hint">⚠️ Ở tư thế <strong>OBSERVE</strong> → <strong>click chuột lên ảnh camera bên trái</strong> đúng dấu góc → KHÔNG click nữa, lái ngàm kẹp hạ chạm đúng góc đó → bấm Lưu!</div>
+          <div class="calib-item">
+            <span><strong>C1</strong> (Trên–Trái) <span id="cal-C1" class="calib-val">Chưa lưu</span></span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('corner','C1')">💾 Lưu C1</button>
+              <button class="btn-sm" onclick="calibGoto('corner','C1')">▶</button>
+            </div>
+          </div>
+          <div class="calib-item">
+            <span><strong>C2</strong> (Trên–Phải) <span id="cal-C2" class="calib-val">Chưa lưu</span></span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('corner','C2')">💾 Lưu C2</button>
+              <button class="btn-sm" onclick="calibGoto('corner','C2')">▶</button>
+            </div>
+          </div>
+          <div class="calib-item">
+            <span><strong>C3</strong> (Dưới–Phải) <span id="cal-C3" class="calib-val">Chưa lưu</span></span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('corner','C3')">💾 Lưu C3</button>
+              <button class="btn-sm" onclick="calibGoto('corner','C3')">▶</button>
+            </div>
+          </div>
+          <div class="calib-item">
+            <span><strong>C4</strong> (Dưới–Trái) <span id="cal-C4" class="calib-val">Chưa lưu</span></span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('corner','C4')">💾 Lưu C4</button>
+              <button class="btn-sm" onclick="calibGoto('corner','C4')">▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: 4 Sorting Bins -->
+        <div class="step-box">
+          <div class="step-head"><span>Bước 4: Lưu 4 vòng tròn thả phân loại</span></div>
+          <div class="step-hint">Lái tay tới trên từng vòng tròn (cách mặt bàn ~2 cm) rồi bấm Lưu.</div>
+          <div class="calib-item">
+            <span>🟥 <strong>Vuông</strong> <span id="cal-bin-vuong" class="calib-val">Chưa lưu</span></span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('bin','vuong')">💾 Lưu</button>
+              <button class="btn-sm" onclick="calibGoto('bin','vuong')">▶</button>
+            </div>
+          </div>
+          <div class="calib-item">
+            <span>🟩 <strong>Tam giác</strong> <span id="cal-bin-tam_giac" class="calib-val">Chưa lưu</span></span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('bin','tam_giac')">💾 Lưu</button>
+              <button class="btn-sm" onclick="calibGoto('bin','tam_giac')">▶</button>
+            </div>
+          </div>
+          <div class="calib-item">
+            <span>🟧 <strong>Trụ tròn</strong> <span id="cal-bin-tru_tron" class="calib-val">Chưa lưu</span></span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('bin','tru_tron')">💾 Lưu</button>
+              <button class="btn-sm" onclick="calibGoto('bin','tru_tron')">▶</button>
+            </div>
+          </div>
+          <div class="calib-item">
+            <span>🟦 <strong>Chữ nhật</strong> <span id="cal-bin-chu_nhat" class="calib-val">Chưa lưu</span></span>
+            <div class="row">
+              <button class="btn-sm btn-primary" onclick="calibSave('bin','chu_nhat')">💾 Lưu</button>
+              <button class="btn-sm" onclick="calibGoto('bin','chu_nhat')">▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5: Save to disk -->
+        <div class="step-box">
+          <div class="step-head"><span>Bước 5: Độ nhấc an toàn & Lưu file robot_calib.json</span></div>
+          <div class="row" style="margin-bottom:8px;">
+            <label>Nhấc J2 (độ): <input id="lift-j2" type="number" value="-22" style="width:68px;" onchange="saveLift()"></label>
+            <label>Nhấc J3 (độ): <input id="lift-j3" type="number" value="15" style="width:68px;" onchange="saveLift()"></label>
+          </div>
+          <div class="grid-2">
+            <button class="btn-green" onclick="calibCommit()">💾 LƯU robot_calib.json</button>
+            <button onclick="calibReset()">🗑 Xóa Calib làm lại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SERVO PROTECTION & DIAGNOSTICS -->
+    <div id="tab-diag" class="tab-pane">
+      <div class="card" style="border-color: rgba(34, 197, 94, 0.5);">
+        <div class="card-title" style="color:#4ade80;">
+          <span>🛡️ Lá chắn bảo vệ Servo (Chống kẹt cữ & chống nóng cháy)</span>
+        </div>
+        <div class="step-hint" style="margin-bottom:8px;">
+          Mọi lệnh từ Web, Voice AI và Tự động gắp đều bị khóa cứng trong vùng <strong>Min° → Max°</strong> bên dưới (không bao giờ ép kịch 0°/180°).
+        </div>
+        <div id="limits-container" style="margin-bottom:10px;"></div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <label style="font-size:12.5px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
+            Tự thả lực khi không thao tác (Auto-OFF):
+            <select id="sel-idle-off">
+              <option value="30">30 giây (siêu an toàn)</option>
+              <option value="60" selected>60 giây (khuyên dùng)</option>
+              <option value="90">90 giây</option>
+              <option value="180">3 phút</option>
+              <option value="0">Tắt Auto-OFF</option>
+            </select>
+          </label>
+          <label style="font-size:12.5px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
+            Tự nhả giảm nóng kẹp MG90S sau khi kẹp:
+            <select id="sel-grip-relax">
+              <option value="0">0° (không nhả)</option>
+              <option value="2" selected>2° (khuyên dùng)</option>
+              <option value="3">3° (mát hơn)</option>
+              <option value="4">4°</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn-green" style="width:100%;" onclick="saveSafety()">💾 Áp dụng lá chắn bảo vệ ngay</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🔧 Test an toàn từng khớp (±10° rồi quay về)</span></div>
+        <div class="grid-3">
+          <button onclick="cmd('TEST_JOINT',{idx:1})">Test J1 Đế</button>
+          <button onclick="cmd('TEST_JOINT',{idx:2})">Test J2 Vai</button>
+          <button onclick="cmd('TEST_JOINT',{idx:3})">Test J3 Khuỷu</button>
+          <button onclick="cmd('TEST_JOINT',{idx:4})">Test J4 Xoay</button>
+          <button onclick="cmd('TEST_JOINT',{idx:5})">Test J5 Gập</button>
+          <button onclick="cmd('TEST_JOINT',{idx:6})">Test J6 Kẹp</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🔊 Test Loa MAX98357A (Giọng tiếng Việt offline)</span></div>
+        <div class="grid-3">
+          <button onclick="cmd('SPEAKER_TEST',{clip:'ready'})">▶ Sẵn sàng</button>
+          <button onclick="cmd('SPEAKER_TEST',{clip:'mo_kep'})">▶ Mở kẹp</button>
+          <button onclick="cmd('SPEAKER_TEST',{clip:'dong_kep'})">▶ Đóng kẹp</button>
+          <button onclick="cmd('SPEAKER_TEST',{clip:'gap_chu_nhat'})">▶ Gắp chữ nhật</button>
+          <button onclick="cmd('SPEAKER_TEST',{clip:'dung_lai'})">▶ Dừng khẩn cấp</button>
+          <button onclick="cmd('SPEAKER_TEST',{clip:'hoan_thanh'})">▶ Hoàn thành</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>⌨️ Phím tắt bàn phím (điều khiển nhanh trên Laptop)</span></div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:1.8;">
+          • <code>Space</code> : <strong>Dừng khẩn cấp (STOP)</strong> &nbsp;|&nbsp; <code>0</code> : Thả lực (OFF) &nbsp;|&nbsp; <code>H</code> : Về gốc (HOME)<br>
+          • <code>V</code> : Bấm nói giọng nói (Push-to-Talk 2.5s)<br>
+          • <code>A / D</code> : J1 Đế &nbsp;|&nbsp; <code>W / S</code> : J2 Vai &nbsp;|&nbsp; <code>I / K</code> : J3 Khuỷu<br>
+          • <code>J / L</code> : J4 Xoay cổ tay &nbsp;|&nbsp; <code>U / O</code> : J5 Gập cổ tay &nbsp;|&nbsp; <code>Z / X</code> : J6 Kẹp
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const JOINTS = [
+  { idx: 1, name: "J1 Đế (CH0)" },
+  { idx: 2, name: "J2 Vai (CH1)" },
+  { idx: 3, name: "J3 Khuỷu (CH2)" },
+  { idx: 4, name: "J4 Xoay cổ tay (CH5)" },
+  { idx: 5, name: "J5 Gập cổ tay (CH10)" },
+  { idx: 6, name: "J6 Kẹp (CH15)" },
+];
+
+let draggingJoint = 0;
+let lastState = null;
+
+function postJSON(url, body = {}) {
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  }).then(r => r.json()).catch(err => console.error(err));
+}
+
+function cmd(action, extra = {}) {
+  return postJSON("/api/cmd", { action, ...extra });
+}
+
+function setServo(idx, angle) {
+  postJSON("/api/servo", { idx, angle: parseInt(angle, 10) });
+}
+
+function jog(idx, delta) {
+  postJSON("/api/servo", { idx, delta });
+}
+
+function simVoice(intent) {
+  cmd("VOICE_SIM", { intent });
+}
+
+function pickSelected() {
+  const shape = document.getElementById("sel-shape").value;
+  const color = document.getElementById("sel-color").value;
+  cmd("PICK", { shape, color });
+}
+
+function toggleTrack() {
+  const shape = document.getElementById("sel-shape").value;
+  const color = document.getElementById("sel-color").value;
+  cmd("TOGGLE_TRACK", { shape, color });
+}
+
+function toggleFlip180() {
+  const cur = lastState ? !!lastState.flip180 : true;
+  cmd("SET_VISION", { flip180: !cur });
+}
+
+function setVision() {
+  const thr = parseFloat(document.getElementById("thr-slider").value);
+  document.getElementById("thr-val").textContent = thr.toFixed(2);
+  cmd("SET_VISION", { threshold: thr });
+}
+
+function toggleSpeaker() {
+  const cur = lastState ? !!lastState.speaker_enabled : true;
+  cmd("SET_SPEAKER", { enabled: !cur });
+}
+
+function sendRaw(text) {
+  cmd("RAW", { cmd: text });
+}
+
+function sendRawInput() {
+  const el = document.getElementById("raw-input");
+  if (!el.value.trim()) return;
+  sendRaw(el.value.trim());
+  el.value = "";
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  btn.classList.add("active");
+}
+
+// Calibration actions
+function calibSave(kind, name) {
+  postJSON("/api/calib/save", name ? { kind, name } : { kind });
+}
+function calibGoto(kind, name) {
+  postJSON("/api/calib/goto", name ? { kind, name } : { kind });
+}
+function saveLift() {
+  const j2 = parseInt(document.getElementById("lift-j2").value, 10);
+  const j3 = parseInt(document.getElementById("lift-j3").value, 10);
+  postJSON("/api/calib/save", { kind: "lift", lift_j2_delta: j2, lift_j3_delta: j3 });
+}
+function calibCommit() {
+  postJSON("/api/calib/commit");
+}
+function calibReset() {
+  if (confirm("Bạn chắc chắn muốn xóa dữ liệu Calibrate để làm lại từ đầu?")) {
+    postJSON("/api/calib/reset");
+  }
+}
+
+let safetySyncedOnce = false;
+function saveSafety() {
+  const limits = [];
+  for (let i = 1; i <= 6; i++) {
+    const lo = parseInt(document.getElementById("lim-lo-" + i).value, 10) || 15;
+    const hi = parseInt(document.getElementById("lim-hi-" + i).value, 10) || 165;
+    limits.push([lo, hi]);
+  }
+  const idle_off_sec = parseInt(document.getElementById("sel-idle-off").value, 10);
+  const grip_relax_deg = parseInt(document.getElementById("sel-grip-relax").value, 10);
+  postJSON("/api/safety", { joint_limits: limits, idle_off_sec, grip_relax_deg });
+}
+
+// Build 6-joint controls dynamically
+function initJointsUI() {
+  const cont = document.getElementById("joints-container");
+  const mini = document.getElementById("calib-mini-jog");
+  const limc = document.getElementById("limits-container");
+  JOINTS.forEach(j => {
+    const row = document.createElement("div");
+    row.className = "joint-row";
+    row.innerHTML = `
+      <span class="joint-name">${j.name}</span>
+      <button class="btn-sm" onclick="jog(${j.idx}, -5)">-5</button>
+      <input id="sl-${j.idx}" type="range" min="0" max="180" value="90"
+             onpointerdown="draggingJoint=${j.idx}"
+             onpointerup="draggingJoint=0"
+             oninput="document.getElementById('jv-${j.idx}').textContent=this.value+'°'"
+             onchange="draggingJoint=0; setServo(${j.idx}, this.value)">
+      <button class="btn-sm" onclick="jog(${j.idx}, 5)">+5</button>
+      <span id="jv-${j.idx}" class="joint-val">90°</span>
+    `;
+    cont.appendChild(row);
+
+    const mrow = document.createElement("div");
+    mrow.style.cssText = "display:grid;grid-template-columns:130px 44px 44px 44px 44px 44px;gap:4px;align-items:center;margin-bottom:4px;";
+    mrow.innerHTML = `
+      <span style="font-size:12px;color:#cbd5e1;">${j.name}</span>
+      <button class="btn-sm" onclick="jog(${j.idx}, -10)">-10</button>
+      <button class="btn-sm" onclick="jog(${j.idx}, -3)">-3</button>
+      <span id="mjv-${j.idx}" class="joint-val" style="text-align:center;">90°</span>
+      <button class="btn-sm" onclick="jog(${j.idx}, 3)">+3</button>
+      <button class="btn-sm" onclick="jog(${j.idx}, 10)">+10</button>
+    `;
+    mini.appendChild(mrow);
+
+    const lrow = document.createElement("div");
+    lrow.style.cssText = "display:grid;grid-template-columns:145px 1fr 1fr 68px;gap:6px;align-items:center;margin-bottom:5px;";
+    lrow.innerHTML = `
+      <span style="font-size:12px;color:#cbd5e1;">${j.name}</span>
+      <label style="font-size:11.5px;color:#94a3b8;display:flex;align-items:center;gap:4px;">Min <input id="lim-lo-${j.idx}" type="number" min="0" max="175" value="0" style="width:60px;padding:4px 6px;"></label>
+      <label style="font-size:11.5px;color:#94a3b8;display:flex;align-items:center;gap:4px;">Max <input id="lim-hi-${j.idx}" type="number" min="5" max="180" value="180" style="width:60px;padding:4px 6px;"></label>
+      <button class="btn-sm" onclick="cmd('RELEASE_JOINT',{idx:${j.idx}})" title="Thả lực riêng khớp này">OFF</button>
+    `;
+    limc.appendChild(lrow);
+  });
+}
+
+// Click on live camera image -> send exact 640x480 coordinate
+document.getElementById("cam-wrap").addEventListener("click", ev => {
+  const img = document.getElementById("cam-img");
+  const rect = img.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const x = Math.round(((ev.clientX - rect.left) / rect.width) * 640);
+  const y = Math.round(((ev.clientY - rect.top) / rect.height) * 480);
+  postJSON("/api/calib/click", { x, y });
+});
+
+function setBadge(id, cls, text) {
+  const el = document.getElementById(id);
+  el.className = "badge " + cls;
+  el.innerHTML = `<span class="dot"></span>${text}`;
+}
+
+function renderState(s) {
+  lastState = s;
+  setBadge("b-stm32", s.stm32_connected ? "ok" : "warn", s.stm32_connected ? "STM32 OK" : "STM32 SIM");
+  setBadge("b-pca", s.pca_ok ? "ok" : (s.stm32_connected ? "err" : "warn"), s.pca_ok ? "PCA9685" : "PCA OFF");
+  setBadge("b-ps2", s.ps2_ok ? "ok" : "warn", s.ps2_ok ? (s.ps2_armed ? "PS2 ARMED" : "PS2 OK") : "PS2 OFF");
+  setBadge("b-cam", s.camera_ok ? "ok" : "warn", s.camera_ok ? "CAM OK" : (s.demo_mode ? "DEMO CAM" : "NO CAM"));
+  setBadge("b-mic", s.voice_ok ? "ok" : "warn", s.voice_ok ? "MIC OK" : "MIC OFF");
+  setBadge("b-spk", s.speaker_enabled ? "ok" : "warn", s.speaker_enabled ? "LOA ON" : "LOA MUTE");
+  setBadge("b-cal", s.calib && s.calib.ready ? "ok" : "warn", s.calib && s.calib.ready ? "CALIB OK" : "CHƯA CALIB");
+  if (!s.servos_energized) {
+    setBadge("b-safe", "ok", "❄️ SERVO OFF");
+  } else if (s.idle_off_sec > 0) {
+    setBadge("b-safe", s.idle_remaining_sec <= 12 ? "warn" : "ok", `🛡️ Auto-OFF ${s.idle_remaining_sec}s`);
+  } else {
+    setBadge("b-safe", "warn", "⚡ ĐANG GIỮ LỰC");
+  }
+
+  // Sync slider bounds & safety tab inputs
+  if (s.joint_limits && s.joint_limits.length === 6) {
+    for (let i = 1; i <= 6; i++) {
+      const sl = document.getElementById("sl-" + i);
+      sl.min = s.joint_limits[i - 1][0];
+      sl.max = s.joint_limits[i - 1][1];
+      if (!safetySyncedOnce) {
+        document.getElementById("lim-lo-" + i).value = s.joint_limits[i - 1][0];
+        document.getElementById("lim-hi-" + i).value = s.joint_limits[i - 1][1];
+      }
+    }
+    if (!safetySyncedOnce) {
+      document.getElementById("sel-idle-off").value = String(s.idle_off_sec);
+      document.getElementById("sel-grip-relax").value = String(s.grip_relax_deg);
+      safetySyncedOnce = true;
+    }
+  }
+
+  document.getElementById("fps-lbl").textContent = `${s.fps} FPS (${s.infer_ms} ms)`;
+  document.getElementById("click-lbl").textContent = `[${s.clicked_px[0]}, ${s.clicked_px[1]}]`;
+  document.getElementById("note-bar").textContent = s.note || "";
+  document.getElementById("busy-lbl").textContent = s.busy_task ? `⏳ ${s.busy_task}` : "";
+  document.getElementById("voice-banner").textContent = s.voice_banner || "";
+  document.getElementById("spd-val").textContent = s.speed;
+  document.getElementById("spd-slider").value = s.speed;
+
+  const pttBtn = document.getElementById("btn-ptt");
+  if (s.voice_listening) {
+    pttBtn.classList.add("listening");
+    pttBtn.textContent = "🔴 ĐANG GHI ÂM (2.5s) — NÓI NGAY...";
+  } else {
+    pttBtn.classList.remove("listening");
+    pttBtn.textContent = "🎤 Bấm để nói lệnh tiếng Việt (2.5 giây) [Phím V]";
+  }
+
+  const trkBtn = document.getElementById("btn-track");
+  trkBtn.className = s.ai_track ? "active-toggle" : "";
+  trkBtn.textContent = s.ai_track ? "👁️ Đang bám" : "👁️ Bám vật";
+
+  const spkBtn = document.getElementById("btn-spk-toggle");
+  spkBtn.className = "btn-sm " + (s.speaker_enabled ? "active-toggle" : "");
+  spkBtn.textContent = s.speaker_enabled ? "🔊 Loa: BẬT" : "🔇 Loa: TẮT";
+
+  const vm = document.getElementById("voice-mode");
+  if (document.activeElement !== vm) vm.value = s.voice_mode || "ptt";
+
+  // Joint sliders
+  for (let i = 1; i <= 6; i++) {
+    const a = s.angles[i - 1];
+    document.getElementById("mjv-" + i).textContent = a + "°";
+    if (draggingJoint !== i) {
+      document.getElementById("sl-" + i).value = a;
+      document.getElementById("jv-" + i).textContent = a + "°";
+    }
+  }
+
+  // Detections
+  const dl = document.getElementById("det-list");
+  if (!s.detections || s.detections.length === 0) {
+    dl.innerHTML = '<span style="color:#64748b;font-size:12px;">Chưa thấy khối nào trong vùng nhận diện</span>';
+  } else {
+    dl.innerHTML = s.detections.map(d =>
+      `<span class="det-chip">${d.shape} ${(d.score * 100).toFixed(0)}% • ${d.color} (${d.gx},${d.gy})</span>`
+    ).join("");
+  }
+
+  // Calibration info
+  if (s.calib) {
+    const c = s.calib;
+    document.getElementById("cal-ready-lbl").textContent = c.ready ? "✅ Đủ điểm gắp thả" : "⚠️ Chưa đủ C1–C4 & Ô thả";
+    document.getElementById("cal-ready-lbl").style.color = c.ready ? "#4ade80" : "#fbbf24";
+    document.getElementById("cal-go").textContent = c.grip_open;
+    document.getElementById("cal-gc").textContent = c.grip_close;
+    document.getElementById("cal-obs").textContent = JSON.stringify(c.observe);
+    ["C1", "C2", "C3", "C4"].forEach(k => {
+      const el = document.getElementById("cal-" + k);
+      if (c.corners && c.corners[k]) {
+        el.textContent = `✅ px=${JSON.stringify(c.corners[k].pixel)} ang=${JSON.stringify(c.corners[k].angles)}`;
+      } else {
+        el.textContent = "Chưa lưu";
+      }
+    });
+    ["vuong", "tam_giac", "tru_tron", "chu_nhat"].forEach(k => {
+      const el = document.getElementById("cal-bin-" + k);
+      if (c.bins && c.bins[k]) {
+        el.textContent = `✅ ${JSON.stringify(c.bins[k])}`;
+      } else {
+        el.textContent = "Chưa lưu";
+      }
+    });
+  }
+
+  // Logs
+  const lb = document.getElementById("log-box");
+  const txt = (s.logs || []).join("\n");
+  if (lb.textContent !== txt) {
+    lb.textContent = txt;
+    lb.scrollTop = lb.scrollHeight;
+  }
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    if (r.ok) renderState(await r.json());
+  } catch (_) {}
+  setTimeout(poll, 260);
+}
+
+// Keyboard shortcuts when not typing in input
+document.addEventListener("keydown", ev => {
+  if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
+  const k = ev.key.toLowerCase();
+  if (ev.code === "Space") { ev.preventDefault(); cmd("STOP"); }
+  else if (k === "0") cmd("OFF");
+  else if (k === "h") cmd("HOME");
+  else if (k === "v") cmd("VOICE_PTT");
+  else if (k === "a") jog(1, -5);
+  else if (k === "d") jog(1, 5);
+  else if (k === "w") jog(2, 5);
+  else if (k === "s") jog(2, -5);
+  else if (k === "i") jog(3, 5);
+  else if (k === "k") jog(3, -5);
+  else if (k === "j") jog(4, -5);
+  else if (k === "l") jog(4, 5);
+  else if (k === "u") jog(5, -5);
+  else if (k === "o") jog(5, 5);
+  else if (k === "z") jog(6, -8);
+  else if (k === "x") jog(6, 8);
+});
+
+initJointsUI();
+poll();
+</script>
+</body>
+</html>

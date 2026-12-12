@@ -1,0 +1,6 @@
+{
+  "name": "HuyRobotics.Sim.EditModeTests",
+  "references": ["HuyRobotics.Sim", "Unity.TextMeshPro"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -1,0 +1,4 @@
+
+Aborting batchmode due to failure:
+Couldn't set project path to: C:/Users/Admin/.orca/bots/lu-ky-su-robot-va-he-nhung/C:/Users/Admin/Desktop/Robot_6DOF_RPi5_Unity_Sim
+

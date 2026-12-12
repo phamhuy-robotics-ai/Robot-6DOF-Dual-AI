@@ -1,0 +1,42 @@
+# Python / Virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Keil / STM32CubeIDE build artifacts
+03_stm32_firmware/**/Debug/
+03_stm32_firmware/**/Release/
+03_stm32_firmware/**/*.o
+03_stm32_firmware/**/*.d
+03_stm32_firmware/**/*.crf
+03_stm32_firmware/**/*.lst
+03_stm32_firmware/**/*.map
+03_stm32_firmware/**/*.dep
+03_stm32_firmware/**/*.iex
+03_stm32_firmware/**/*.lnp
+03_stm32_firmware/**/*.scvd
+03_stm32_firmware/**/*.uvguix.*
+
+# Unity cache / builds
+08_unity_digital_twin/Library/
+08_unity_digital_twin/Temp/
+08_unity_digital_twin/Obj/
+08_unity_digital_twin/Logs/
+08_unity_digital_twin/Builds/
+08_unity_digital_twin/UserSettings/
+
+# KiCad temp / backup files
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+*.lck
+.p2-kicad-*/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

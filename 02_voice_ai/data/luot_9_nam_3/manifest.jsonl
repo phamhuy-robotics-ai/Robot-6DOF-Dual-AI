@@ -1,0 +1,155 @@
+{"file": "noise_000.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_001.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_002.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_003.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_004.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_005.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_006.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_007.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_008.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_009.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_010.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_011.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_012.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_013.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_014.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_015.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_016.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_017.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_018.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "noise_019.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "[background_noise]"}
+{"file": "cmd_t01_p00_phan_loai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "phan_loai", "shape": "none", "color": "none", "text": "Robot phân loại tất cả"}
+{"file": "cmd_t01_p01_dung_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dung_lai", "shape": "none", "color": "none", "text": "Robot dừng lại"}
+{"file": "cmd_t01_p02_ve_goc_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ve_goc", "shape": "none", "color": "none", "text": "Robot về vị trí gốc"}
+{"file": "cmd_t01_p03_sang_trai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_trai", "shape": "none", "color": "none", "text": "Quay sang trái"}
+{"file": "cmd_t01_p04_sang_phai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_phai", "shape": "none", "color": "none", "text": "Quay sang phải"}
+{"file": "cmd_t01_p05_nang_len_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nang_len", "shape": "none", "color": "none", "text": "Nâng tay lên"}
+{"file": "cmd_t01_p06_ha_xuong_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ha_xuong", "shape": "none", "color": "none", "text": "Hạ tay xuống"}
+{"file": "cmd_t01_p07_vuon_ra_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "vuon_ra", "shape": "none", "color": "none", "text": "Vươn ra trước"}
+{"file": "cmd_t01_p08_thu_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "thu_lai", "shape": "none", "color": "none", "text": "Thu tay lại"}
+{"file": "cmd_t01_p09_mo_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "mo_kep", "shape": "none", "color": "none", "text": "Mở kẹp ra"}
+{"file": "cmd_t01_p10_dong_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dong_kep", "shape": "none", "color": "none", "text": "Đóng kẹp lại"}
+{"file": "cmd_t01_p11_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Gắp khối vuông màu đỏ"}
+{"file": "cmd_t01_p12_gap_vat_vuong_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "trang", "text": "Gắp khối vuông màu trắng"}
+{"file": "cmd_t01_p13_gap_vat_tam_giac_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "do", "text": "Gắp khối tam giác màu đỏ"}
+{"file": "cmd_t01_p14_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Gắp khối tam giác màu trắng"}
+{"file": "cmd_t01_p15_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Gắp trụ tròn xanh lá"}
+{"file": "cmd_t01_p16_gap_vat_tru_tron_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "trang", "text": "Gắp trụ tròn màu trắng"}
+{"file": "cmd_t01_p17_gap_vat_chu_nhat_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "do", "text": "Gắp chữ nhật màu đỏ"}
+{"file": "cmd_t01_p18_gap_vat_chu_nhat_vang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "vang", "text": "Gắp chữ nhật màu vàng"}
+{"file": "cmd_t01_p19_gap_vat_chu_nhat_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_la", "text": "Gắp chữ nhật xanh lá"}
+{"file": "cmd_t01_p20_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Gắp chữ nhật xanh dương"}
+{"file": "cmd_t01_p21_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Lấy hình vuông đỏ"}
+{"file": "cmd_t01_p22_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Lấy hình trụ xanh lá"}
+{"file": "cmd_t01_p23_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Lấy khối chữ nhật xanh dương"}
+{"file": "cmd_t01_p24_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Lấy tam giác trắng"}
+{"file": "cmd_t01_p25_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Một hai ba bốn năm sáu"}
+{"file": "cmd_t01_p26_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Hôm nay thử nghiệm cánh tay máy"}
+{"file": "cmd_t02_p00_phan_loai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "phan_loai", "shape": "none", "color": "none", "text": "Robot phân loại tất cả"}
+{"file": "cmd_t02_p01_dung_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dung_lai", "shape": "none", "color": "none", "text": "Robot dừng lại"}
+{"file": "cmd_t02_p02_ve_goc_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ve_goc", "shape": "none", "color": "none", "text": "Robot về vị trí gốc"}
+{"file": "cmd_t02_p03_sang_trai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_trai", "shape": "none", "color": "none", "text": "Quay sang trái"}
+{"file": "cmd_t02_p04_sang_phai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_phai", "shape": "none", "color": "none", "text": "Quay sang phải"}
+{"file": "cmd_t02_p05_nang_len_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nang_len", "shape": "none", "color": "none", "text": "Nâng tay lên"}
+{"file": "cmd_t02_p06_ha_xuong_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ha_xuong", "shape": "none", "color": "none", "text": "Hạ tay xuống"}
+{"file": "cmd_t02_p07_vuon_ra_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "vuon_ra", "shape": "none", "color": "none", "text": "Vươn ra trước"}
+{"file": "cmd_t02_p08_thu_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "thu_lai", "shape": "none", "color": "none", "text": "Thu tay lại"}
+{"file": "cmd_t02_p09_mo_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "mo_kep", "shape": "none", "color": "none", "text": "Mở kẹp ra"}
+{"file": "cmd_t02_p10_dong_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dong_kep", "shape": "none", "color": "none", "text": "Đóng kẹp lại"}
+{"file": "cmd_t02_p11_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Gắp khối vuông màu đỏ"}
+{"file": "cmd_t02_p12_gap_vat_vuong_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "trang", "text": "Gắp khối vuông màu trắng"}
+{"file": "cmd_t02_p13_gap_vat_tam_giac_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "do", "text": "Gắp khối tam giác màu đỏ"}
+{"file": "cmd_t02_p14_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Gắp khối tam giác màu trắng"}
+{"file": "cmd_t02_p15_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Gắp trụ tròn xanh lá"}
+{"file": "cmd_t02_p16_gap_vat_tru_tron_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "trang", "text": "Gắp trụ tròn màu trắng"}
+{"file": "cmd_t02_p17_gap_vat_chu_nhat_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "do", "text": "Gắp chữ nhật màu đỏ"}
+{"file": "cmd_t02_p18_gap_vat_chu_nhat_vang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "vang", "text": "Gắp chữ nhật màu vàng"}
+{"file": "cmd_t02_p19_gap_vat_chu_nhat_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_la", "text": "Gắp chữ nhật xanh lá"}
+{"file": "cmd_t02_p20_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Gắp chữ nhật xanh dương"}
+{"file": "cmd_t02_p21_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Lấy hình vuông đỏ"}
+{"file": "cmd_t02_p22_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Lấy hình trụ xanh lá"}
+{"file": "cmd_t02_p23_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Lấy khối chữ nhật xanh dương"}
+{"file": "cmd_t02_p24_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Lấy tam giác trắng"}
+{"file": "cmd_t02_p25_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Một hai ba bốn năm sáu"}
+{"file": "cmd_t02_p26_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Hôm nay thử nghiệm cánh tay máy"}
+{"file": "cmd_t03_p00_phan_loai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "phan_loai", "shape": "none", "color": "none", "text": "Robot phân loại tất cả"}
+{"file": "cmd_t03_p01_dung_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dung_lai", "shape": "none", "color": "none", "text": "Robot dừng lại"}
+{"file": "cmd_t03_p02_ve_goc_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ve_goc", "shape": "none", "color": "none", "text": "Robot về vị trí gốc"}
+{"file": "cmd_t03_p03_sang_trai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_trai", "shape": "none", "color": "none", "text": "Quay sang trái"}
+{"file": "cmd_t03_p04_sang_phai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_phai", "shape": "none", "color": "none", "text": "Quay sang phải"}
+{"file": "cmd_t03_p05_nang_len_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nang_len", "shape": "none", "color": "none", "text": "Nâng tay lên"}
+{"file": "cmd_t03_p06_ha_xuong_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ha_xuong", "shape": "none", "color": "none", "text": "Hạ tay xuống"}
+{"file": "cmd_t03_p07_vuon_ra_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "vuon_ra", "shape": "none", "color": "none", "text": "Vươn ra trước"}
+{"file": "cmd_t03_p08_thu_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "thu_lai", "shape": "none", "color": "none", "text": "Thu tay lại"}
+{"file": "cmd_t03_p09_mo_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "mo_kep", "shape": "none", "color": "none", "text": "Mở kẹp ra"}
+{"file": "cmd_t03_p10_dong_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dong_kep", "shape": "none", "color": "none", "text": "Đóng kẹp lại"}
+{"file": "cmd_t03_p11_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Gắp khối vuông màu đỏ"}
+{"file": "cmd_t03_p12_gap_vat_vuong_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "trang", "text": "Gắp khối vuông màu trắng"}
+{"file": "cmd_t03_p13_gap_vat_tam_giac_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "do", "text": "Gắp khối tam giác màu đỏ"}
+{"file": "cmd_t03_p14_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Gắp khối tam giác màu trắng"}
+{"file": "cmd_t03_p15_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Gắp trụ tròn xanh lá"}
+{"file": "cmd_t03_p16_gap_vat_tru_tron_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "trang", "text": "Gắp trụ tròn màu trắng"}
+{"file": "cmd_t03_p17_gap_vat_chu_nhat_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "do", "text": "Gắp chữ nhật màu đỏ"}
+{"file": "cmd_t03_p18_gap_vat_chu_nhat_vang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "vang", "text": "Gắp chữ nhật màu vàng"}
+{"file": "cmd_t03_p19_gap_vat_chu_nhat_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_la", "text": "Gắp chữ nhật xanh lá"}
+{"file": "cmd_t03_p20_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Gắp chữ nhật xanh dương"}
+{"file": "cmd_t03_p21_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Lấy hình vuông đỏ"}
+{"file": "cmd_t03_p22_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Lấy hình trụ xanh lá"}
+{"file": "cmd_t03_p23_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Lấy khối chữ nhật xanh dương"}
+{"file": "cmd_t03_p24_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Lấy tam giác trắng"}
+{"file": "cmd_t03_p25_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Một hai ba bốn năm sáu"}
+{"file": "cmd_t03_p26_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Hôm nay thử nghiệm cánh tay máy"}
+{"file": "cmd_t04_p00_phan_loai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "phan_loai", "shape": "none", "color": "none", "text": "Robot phân loại tất cả"}
+{"file": "cmd_t04_p01_dung_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dung_lai", "shape": "none", "color": "none", "text": "Robot dừng lại"}
+{"file": "cmd_t04_p02_ve_goc_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ve_goc", "shape": "none", "color": "none", "text": "Robot về vị trí gốc"}
+{"file": "cmd_t04_p03_sang_trai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_trai", "shape": "none", "color": "none", "text": "Quay sang trái"}
+{"file": "cmd_t04_p04_sang_phai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_phai", "shape": "none", "color": "none", "text": "Quay sang phải"}
+{"file": "cmd_t04_p05_nang_len_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nang_len", "shape": "none", "color": "none", "text": "Nâng tay lên"}
+{"file": "cmd_t04_p06_ha_xuong_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ha_xuong", "shape": "none", "color": "none", "text": "Hạ tay xuống"}
+{"file": "cmd_t04_p07_vuon_ra_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "vuon_ra", "shape": "none", "color": "none", "text": "Vươn ra trước"}
+{"file": "cmd_t04_p08_thu_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "thu_lai", "shape": "none", "color": "none", "text": "Thu tay lại"}
+{"file": "cmd_t04_p09_mo_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "mo_kep", "shape": "none", "color": "none", "text": "Mở kẹp ra"}
+{"file": "cmd_t04_p10_dong_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dong_kep", "shape": "none", "color": "none", "text": "Đóng kẹp lại"}
+{"file": "cmd_t04_p11_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Gắp khối vuông màu đỏ"}
+{"file": "cmd_t04_p12_gap_vat_vuong_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "trang", "text": "Gắp khối vuông màu trắng"}
+{"file": "cmd_t04_p13_gap_vat_tam_giac_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "do", "text": "Gắp khối tam giác màu đỏ"}
+{"file": "cmd_t04_p14_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Gắp khối tam giác màu trắng"}
+{"file": "cmd_t04_p15_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Gắp trụ tròn xanh lá"}
+{"file": "cmd_t04_p16_gap_vat_tru_tron_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "trang", "text": "Gắp trụ tròn màu trắng"}
+{"file": "cmd_t04_p17_gap_vat_chu_nhat_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "do", "text": "Gắp chữ nhật màu đỏ"}
+{"file": "cmd_t04_p18_gap_vat_chu_nhat_vang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "vang", "text": "Gắp chữ nhật màu vàng"}
+{"file": "cmd_t04_p19_gap_vat_chu_nhat_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_la", "text": "Gắp chữ nhật xanh lá"}
+{"file": "cmd_t04_p20_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Gắp chữ nhật xanh dương"}
+{"file": "cmd_t04_p21_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Lấy hình vuông đỏ"}
+{"file": "cmd_t04_p22_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Lấy hình trụ xanh lá"}
+{"file": "cmd_t04_p23_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Lấy khối chữ nhật xanh dương"}
+{"file": "cmd_t04_p24_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Lấy tam giác trắng"}
+{"file": "cmd_t04_p25_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Một hai ba bốn năm sáu"}
+{"file": "cmd_t04_p26_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Hôm nay thử nghiệm cánh tay máy"}
+{"file": "cmd_t05_p00_phan_loai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "phan_loai", "shape": "none", "color": "none", "text": "Robot phân loại tất cả"}
+{"file": "cmd_t05_p01_dung_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dung_lai", "shape": "none", "color": "none", "text": "Robot dừng lại"}
+{"file": "cmd_t05_p02_ve_goc_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ve_goc", "shape": "none", "color": "none", "text": "Robot về vị trí gốc"}
+{"file": "cmd_t05_p03_sang_trai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_trai", "shape": "none", "color": "none", "text": "Quay sang trái"}
+{"file": "cmd_t05_p04_sang_phai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "sang_phai", "shape": "none", "color": "none", "text": "Quay sang phải"}
+{"file": "cmd_t05_p05_nang_len_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nang_len", "shape": "none", "color": "none", "text": "Nâng tay lên"}
+{"file": "cmd_t05_p06_ha_xuong_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "ha_xuong", "shape": "none", "color": "none", "text": "Hạ tay xuống"}
+{"file": "cmd_t05_p07_vuon_ra_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "vuon_ra", "shape": "none", "color": "none", "text": "Vươn ra trước"}
+{"file": "cmd_t05_p08_thu_lai_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "thu_lai", "shape": "none", "color": "none", "text": "Thu tay lại"}
+{"file": "cmd_t05_p09_mo_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "mo_kep", "shape": "none", "color": "none", "text": "Mở kẹp ra"}
+{"file": "cmd_t05_p10_dong_kep_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "dong_kep", "shape": "none", "color": "none", "text": "Đóng kẹp lại"}
+{"file": "cmd_t05_p11_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Gắp khối vuông màu đỏ"}
+{"file": "cmd_t05_p12_gap_vat_vuong_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "trang", "text": "Gắp khối vuông màu trắng"}
+{"file": "cmd_t05_p13_gap_vat_tam_giac_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "do", "text": "Gắp khối tam giác màu đỏ"}
+{"file": "cmd_t05_p14_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Gắp khối tam giác màu trắng"}
+{"file": "cmd_t05_p15_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Gắp trụ tròn xanh lá"}
+{"file": "cmd_t05_p16_gap_vat_tru_tron_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "trang", "text": "Gắp trụ tròn màu trắng"}
+{"file": "cmd_t05_p17_gap_vat_chu_nhat_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "do", "text": "Gắp chữ nhật màu đỏ"}
+{"file": "cmd_t05_p18_gap_vat_chu_nhat_vang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "vang", "text": "Gắp chữ nhật màu vàng"}
+{"file": "cmd_t05_p19_gap_vat_chu_nhat_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_la", "text": "Gắp chữ nhật xanh lá"}
+{"file": "cmd_t05_p20_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Gắp chữ nhật xanh dương"}
+{"file": "cmd_t05_p21_gap_vat_vuong_do.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "vuong", "color": "do", "text": "Lấy hình vuông đỏ"}
+{"file": "cmd_t05_p22_gap_vat_tru_tron_xanh_la.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tru_tron", "color": "xanh_la", "text": "Lấy hình trụ xanh lá"}
+{"file": "cmd_t05_p23_gap_vat_chu_nhat_xanh_duong.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "chu_nhat", "color": "xanh_duong", "text": "Lấy khối chữ nhật xanh dương"}
+{"file": "cmd_t05_p24_gap_vat_tam_giac_trang.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "gap_vat", "shape": "tam_giac", "color": "trang", "text": "Lấy tam giác trắng"}
+{"file": "cmd_t05_p25_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Một hai ba bốn năm sáu"}
+{"file": "cmd_t05_p26_nhieu_nen_none_none.wav", "source": "real_laptop", "folder": "luot_9_nam_3", "intent": "nhieu_nen", "shape": "none", "color": "none", "text": "Hôm nay thử nghiệm cánh tay máy"}

@@ -1,0 +1,77 @@
+﻿PCB_reference,Item,Description,Category,Qty,Notes
+H1,H1,M3 NPTH 3.2,PCB feature,1,Observe washer and spacer radius 3.5 mm.
+H2,H2,M3 NPTH 3.2,PCB feature,1,Observe washer and spacer radius 3.5 mm.
+H3,H3,M3 NPTH 3.2,PCB feature,1,Observe washer and spacer radius 3.5 mm.
+H4,H4,M3 NPTH 3.2,PCB feature,1,Observe washer and spacer radius 3.5 mm.
+J1,J1,Servo CH0,Soldered,1,"2.54 mm servo header. Qualify current, polarity and retention per mated contact."
+J2,J2,Servo CH1,Soldered,1,"2.54 mm servo header. Qualify current, polarity and retention per mated contact."
+J3,J3,Servo CH2,Soldered,1,"2.54 mm servo header. Qualify current, polarity and retention per mated contact."
+J4,J4,Servo CH5,Soldered,1,"2.54 mm servo header. Qualify current, polarity and retention per mated contact."
+J5,J5,Servo CH10,Soldered,1,"2.54 mm servo header. Qualify current, polarity and retention per mated contact."
+J6,J6,Servo CH15,Soldered,1,"2.54 mm servo header. Qualify current, polarity and retention per mated contact."
+J_PWR1,J_PWR1,AMASS XT60-M vertical,Soldered,1,Top-entry. Validate polarity and through pins on the exact PCB-mount AMASS part.
+F1,F1,Schurter 0031.8201 / 5x20,Soldered,1,"Open holder, install the specified 10 A fuse."
+C1,C1,2200 uF 16 V,Soldered,1,"Required Ø10×20.5 case. Verify ripple, ESR, tolerances and available exact series."
+C2,C2,2200 uF 16 V,Soldered,1,"Required Ø10×20.5 case. Verify ripple, ESR, tolerances and available exact series."
+C3,C3,100 nF 104 X7R,Soldered,1,
+R_DIS1,R_DIS1,1 k 1/4 W,Soldered,1,THT 1/4 W. Servo discharge.
+R_SER1,R_SER1,1 k 1/4 W,Soldered,1,THT 1/4 W. 
+D1,D1,Green LED 5 mm,Soldered,1,
+J_AUX_IN1,J_AUX_IN1,KF301-5.08-2P,Soldered,1,"Use a current-limited isolated 5 V source with verified common return, independent from Pi."
+JP_PWR_SEL1,JP_PWR_SEL1,AUX / COM / MAIN,Soldered,1,One shunt only. 1–2 AUX default; 2–3 MAIN after F1. Qualify assembled header and shunt.
+F2,F2,RUEF110,Soldered,1,Littelfuse PolySwitch; 1.10 A Ihold at 20 °C.
+JP_LED1,JP_LED1,LED ON 1-2,Soldered,1,
+C5,C5,470 uF 16 V,Soldered,1,Required Ø8×12.5. Verify vendor series.
+J_LED1,J_LED1,JST B2B-XH-A / 2.50 mm,Soldered,1,"Vertical 2.50 mm. XHP-2 housing, SXH-001T-P0.6 contacts."
+F3,F3,RUEF135,Soldered,1,Littelfuse PolySwitch; 1.35 A Ihold at 20 °C.
+C7,C7,470 uF 16 V,Soldered,1,Required Ø8×12.5. Verify vendor series.
+C8,C8,100 nF 104 X7R,Soldered,1,
+MOD_AMP1,MOD_AMP1,Adafruit 3006 MAX98357A,Plug-in module,1,One 1×7 receptacle. VIN on pad 1. Gain and SD NC on carrier. Speaker connects directly to the module terminal X1; VO± are floating.
+J_I2S_PI1,J_I2S_PI1,JST B4B-XH-A / 2.50 mm,Soldered,1,"Vertical 2.50 mm. XHP-4 housing, SXH-001T-P0.6 contacts."
+J_UART_PI1,J_UART_PI1,JST B3B-XH-A / 2.50 mm,Soldered,1,"Vertical 2.50 mm. XHP-3 housing, SXH-001T-P0.6 contacts."
+R_RX1,R_RX1,220 R 1/4 W,Soldered,1,THT 1/4 W. 
+R_TX1,R_TX1,220 R 1/4 W,Soldered,1,THT 1/4 W. 
+MOD_PCA1,MOD_PCA1,Adafruit 815 Rev C / 0x40,Plug-in module,1,JP4 positions 2–6. V+ position 1 has no carrier hole/contact. 1×3 and three individual PWM sockets.
+R_OE1,R_OE1,1.8 k 1% 1/4 W,Soldered,1,THT 1/4 W. Direct PB0 active low. Bias against 10 kΩ onboard R7.
+MOD_STM1,MOD_STM1,Blue Pill STM32F103C8T6,Plug-in module,1,"Top view, two 1×20 receptacles, 15.24 mm row centerline. 3V3 feeds from pad 21; pad 18 NC on carrier. Qualify exact board and VBUS isolation."
+C9,C9,100 nF 104 X7R,Soldered,1,
+U1,U1,AMS1117-3.3 (AMS),Soldered,1,SOT-223 2.30 mm; pin 2 and tab VOUT. Match regulator die vendor to verified capacitor ESR.
+C11,C11,100 uF 16 V CIN,Soldered,1,Preliminary Ø6.3 mm case; fit exact vendor before release.
+C12,C12,100 uF 16 V COUT,Soldered,1,"Preliminary aluminium radial footprint. Validate stability across temperature, loads and cap ESR."
+R_PSLED1,R_PSLED1,1 k 1/4 W,Soldered,1,THT 1/4 W. 
+D2,D2,Red LED 3 mm,Soldered,1,
+R_DAT1,R_DAT1,1 k 1/4 W,Soldered,1,THT 1/4 W. 
+J_PS2,J_PS2,JST B6B-XH-A / 2.50 mm,Soldered,1,"Vertical 2.50 mm. XHP-6 housing, SXH-001T-P0.6 contacts."
+NT1,NT1,Ground star / copper only,PCB feature,1,Single native net tie footprint. Copper only; no paste or fitted part.
+TP1,TP1,V_SERVO,Test pad,1,Bare probe pad.
+TP2,TP2,PGND,Test pad,1,Bare probe pad.
+TP3,TP3,3V3_LOGIC,Test pad,1,Bare probe pad.
+TP4,TP4,PCA_OE_N,Test pad,1,Bare probe pad.
+MOD_STM1,Socket MOD_STM1.A,1×20 2.54 mm (row A),Soldered socket,1,See assembly notes.
+MOD_STM1,Socket MOD_STM1.B,1×20 2.54 mm (row B),Soldered socket,1,See assembly notes.
+MOD_PCA1,Socket MOD_PCA1.JP4,1×5 2.54 mm,Soldered socket,1,See assembly notes.
+MOD_PCA1,Socket MOD_PCA1.CH0–2,1×3 2.54 mm,Soldered socket,1,See assembly notes.
+MOD_PCA1,Socket MOD_PCA1.CH5,1×1 2.54 mm,Soldered socket,1,See assembly notes.
+MOD_PCA1,Socket MOD_PCA1.CH10,1×1 2.54 mm,Soldered socket,1,See assembly notes.
+MOD_PCA1,Socket MOD_PCA1.CH15,1×1 2.54 mm,Soldered socket,1,See assembly notes.
+MOD_AMP1,Socket MOD_AMP1,1×7 2.54 mm,Soldered socket,1,See assembly notes.
+F1,FUSE_F1,Schurter 0001.2514 SPT 5×20 10 A time-lag,Plug-in fuse,1,See assembly notes.
+JP_PWR_SEL1,SHUNT_PWR,"2.54 mm rated shunt, defaults to AUX",Shunt,1,See assembly notes.
+JP_LED1,SHUNT_LED,2.54 mm rated shunt,Shunt,1,See assembly notes.
+H1–H4,SPACER_M3,M3 insulated standoff,Mechanical,4,See assembly notes.
+H1–H4,SCREW_M3,"M3 screw assembly, washer within Ø7 envelope",Mechanical,4,See assembly notes.
+MOD_PCA1,SPACER_M2P5,"M2.5 nylon standoff, length matched to sockets",Mechanical,4,See assembly notes.
+MOD_PCA1,SCREW_M2P5,M2.5 nylon screw assembly,Mechanical,8,See assembly notes.
+J_PWR1,S_STOP,"LA38-11ZS NC, exact DC switching qualification pending",Off-board,1,See assembly notes.
+MOD_AMP1,SPK1,4 Ω 3 W speaker,Off-board,1,See assembly notes.
+J_PWR1,LOOM_PWR,Main DC loom including mating XT60 and retention,Off-board,1,See assembly notes.
+J_AUX_IN1,LOOM_AUX,5 V clean source wiring with ferrules,Off-board,1,See assembly notes.
+J_PWR1,LOOM_NC,"Upstream +5 V interrupt and branch protection, design qualification pending",Off-board,1,See assembly notes.
+J_LED1,LOOM_LED,"LED loom, XHP-2 plus crimp contacts",Off-board,1,See assembly notes.
+J_UART_PI1,LOOM_UART,"UART loom, XHP-3 plus crimp contacts",Off-board,1,See assembly notes.
+J_I2S_PI1,LOOM_I2S,"I2S loom, XHP-4 plus crimp contacts",Off-board,1,See assembly notes.
+J_PS2,LOOM_PS2,"PS2 loom, XHP-6 plus crimp contacts",Off-board,1,See assembly notes.
+MOD_AMP1,LOOM_BTL,Floating pair from module X1 VO−/VO+ directly to speaker,Off-board,1,See assembly notes.
+MOD_PCA1,MOD_CONTACTS,"Downward male: 1×5, 1×3, three singles",Module-side hardware,5,See assembly notes.
+MOD_AMP1,AMP_CONTACTS,1×7 male strip and supplier 3.5 mm 2P terminal,Module-side hardware,2,See assembly notes.
+MOD_STM1,STM_CONTACTS,"Downward male 1×20 strips, included/verify",Module-side hardware,2,See assembly notes.

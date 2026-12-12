@@ -1,0 +1,2095 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\Users\Admin\AppData\Local\Temp\Robot_P21_ctx_d87db2a12325\P21\02_eda\Robot_6DOF_RPi5_V2.kicad_sch</source>
+    <date>2026-12-05T17:00:28</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Robot 6-DOF | Raspberry Pi 5 carrier</title>
+        <company/>
+        <rev>P2.1 - REVIEW ONLY</rev>
+        <date/>
+        <source>Robot_6DOF_RPi5_V2.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>2200 uF 16 V</value>
+      <footprint>CarrierV2:CarrierV2_C1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2083c9c0-a861-51fb-8e09-80de418eb9c3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>2200 uF 16 V</value>
+      <footprint>CarrierV2:CarrierV2_C2</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C2" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3b8d8e5-baa4-58e3-b417-fa9fd56633a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100 nF 104 X7R</value>
+      <footprint>CarrierV2:CarrierV2_C3</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C3" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6faa7e0b-63f2-530e-827f-62ac5664a405</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>470 uF 16 V</value>
+      <footprint>CarrierV2:CarrierV2_C5</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C5" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90f1e404-cc03-5cf0-98d0-352b948e087f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>470 uF 16 V</value>
+      <footprint>CarrierV2:CarrierV2_C7</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C7</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C7" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0682ea88-915c-55a5-8cfc-3afcb400a537</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100 nF 104 X7R</value>
+      <footprint>CarrierV2:CarrierV2_C8</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C8" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e6cc35d5-5a6e-515a-85e7-17e4645ef000</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>100 nF 104 X7R</value>
+      <footprint>CarrierV2:CarrierV2_C9</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C9" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a35fc00-f2ce-5fef-93df-9828296fafd2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>100 uF 16 V CIN</value>
+      <footprint>CarrierV2:CarrierV2_C11</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C11</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C11" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bffbdec3-b5f5-537b-a7a9-b7186b8785f1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100 uF 16 V COUT</value>
+      <footprint>CarrierV2:CarrierV2_C12</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_C12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_C12" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>029858fa-0a28-546b-840b-d849bc0b2413</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>Green LED 5 mm</value>
+      <footprint>CarrierV2:CarrierV2_D1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_D1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_D1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8f0c88b9-a594-5ec5-aebd-297466a31635</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>Red LED 3 mm</value>
+      <footprint>CarrierV2:CarrierV2_D2</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_D2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_D2" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd0c4dae-7481-5e78-ba8e-cfff1b48fbc5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>Schurter 0031.8201 / 5x20</value>
+      <footprint>CarrierV2:CarrierV2_F1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_F1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_F1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a40233f6-0fbf-5184-b6cf-0a0be0dd45df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F2">
+      <value>RUEF110</value>
+      <footprint>CarrierV2:CarrierV2_F2</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_F2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_F2" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15592066-c023-56b0-9579-eb8ac4b8f1c7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F3">
+      <value>RUEF135</value>
+      <footprint>CarrierV2:CarrierV2_F3</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_F3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_F3" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb57d425-98a7-5562-81a3-9982c65f1a2b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>M3 NPTH 3.2</value>
+      <footprint>CarrierV2:CarrierV2_H1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_H1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_H1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36e29ab9-cf22-5d55-a69d-44be5734d1f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3 NPTH 3.2</value>
+      <footprint>CarrierV2:CarrierV2_H2</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_H2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_H2" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05558beb-2ea4-5206-8e91-b0b5a40998b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3 NPTH 3.2</value>
+      <footprint>CarrierV2:CarrierV2_H3</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_H3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_H3" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d81ccbc-590a-5b07-99fd-22fee2bfe88e</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3 NPTH 3.2</value>
+      <footprint>CarrierV2:CarrierV2_H4</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_H4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_H4" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3319e507-8eeb-5ce4-9fc1-65e6327a399e</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>Servo CH0</value>
+      <footprint>CarrierV2:CarrierV2_J1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5ee5819-74a3-5719-8187-b98115dfcdd2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>Servo CH1</value>
+      <footprint>CarrierV2:CarrierV2_J2</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J2" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a08cb90d-efad-5618-a597-2b49756b8bdc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>Servo CH2</value>
+      <footprint>CarrierV2:CarrierV2_J3</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J3" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>50c959b0-17e8-522f-a8e3-7a88d2d27456</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>Servo CH5</value>
+      <footprint>CarrierV2:CarrierV2_J4</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J4" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d0022bf-ff2c-5c46-9654-f8a3b6c205e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>Servo CH10</value>
+      <footprint>CarrierV2:CarrierV2_J5</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J5" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52f84410-01fe-560d-bdef-ef16fe854e34</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>Servo CH15</value>
+      <footprint>CarrierV2:CarrierV2_J6</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J6" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88198bcd-3472-58e7-841d-74bb894698a4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP_LED1">
+      <value>LED ON 1-2</value>
+      <footprint>CarrierV2:CarrierV2_JP_LED1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_JP_LED1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_JP_LED1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>68bc2c57-7513-53ed-85fc-c008b6d84dcc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP_PWR_SEL1">
+      <value>AUX / COM / MAIN</value>
+      <footprint>CarrierV2:CarrierV2_JP_PWR_SEL1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_JP_PWR_SEL1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_JP_PWR_SEL1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36413c87-7e67-5c36-aeb3-8949fcb99610</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J_AUX_IN1">
+      <value>KF301-5.08-2P</value>
+      <footprint>CarrierV2:CarrierV2_J_AUX_IN1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J_AUX_IN1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J_AUX_IN1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>400b3f14-2293-57e2-9b90-0a21ffb16b10</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J_I2S_PI1">
+      <value>JST B4B-XH-A / 2.50 mm</value>
+      <footprint>CarrierV2:CarrierV2_J_I2S_PI1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J_I2S_PI1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J_I2S_PI1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a74d1c2e-e532-5344-bc88-fa7ca29779a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J_LED1">
+      <value>JST B2B-XH-A / 2.50 mm</value>
+      <footprint>CarrierV2:CarrierV2_J_LED1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J_LED1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J_LED1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90017ee1-de56-55db-8797-d4b4e6686649</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J_PS2">
+      <value>JST B6B-XH-A / 2.50 mm</value>
+      <footprint>CarrierV2:CarrierV2_J_PS2</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J_PS2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J_PS2" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d3ad4bb0-aaa8-54cd-9e13-485b407bce0a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J_PWR1">
+      <value>AMASS XT60-M vertical</value>
+      <footprint>CarrierV2:CarrierV2_J_PWR1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J_PWR1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J_PWR1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d9f29f3-831f-5690-af60-0e6fc7a34b74</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J_UART_PI1">
+      <value>JST B3B-XH-A / 2.50 mm</value>
+      <footprint>CarrierV2:CarrierV2_J_UART_PI1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_J_UART_PI1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_J_UART_PI1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1830c03-af72-5f33-8452-ad80ba75639d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="MOD_AMP1">
+      <value>Adafruit 3006 MAX98357A</value>
+      <footprint>CarrierV2:CarrierV2_MOD_AMP1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_MOD_AMP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_MOD_AMP1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d6c3c9e-4a53-5635-aaee-ab1661577620</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="MOD_PCA1">
+      <value>Adafruit 815 Rev C / 0x40</value>
+      <footprint>CarrierV2:CarrierV2_MOD_PCA1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_MOD_PCA1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_MOD_PCA1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4938381-4694-5aa4-8d1b-6e66718ef913</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="101"/>
+            <pin num="102"/>
+            <pin num="103"/>
+            <pin num="106"/>
+            <pin num="111"/>
+            <pin num="116"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="MOD_STM1">
+      <value>Blue Pill STM32F103C8T6</value>
+      <footprint>CarrierV2:CarrierV2_MOD_STM1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_MOD_STM1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_MOD_STM1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>529f9462-3cd5-5f06-94ce-9c115a78028e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="NT1">
+      <value>Ground star / copper only</value>
+      <footprint>CarrierV2:CarrierV2_NT1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_NT1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_NT1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0ebbbb33-561e-5d8f-a323-dc053397b647</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_DAT1">
+      <value>1 k 1/4 W</value>
+      <footprint>CarrierV2:CarrierV2_R_DAT1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_R_DAT1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_R_DAT1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>82bb4f7f-452f-51b6-bb72-51633d2d65be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_DIS1">
+      <value>1 k 1/4 W</value>
+      <footprint>CarrierV2:CarrierV2_R_DIS1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_R_DIS1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_R_DIS1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>02ae4c11-b9e9-5079-9fda-901a2b49d764</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_OE1">
+      <value>1.8 k 1% 1/4 W</value>
+      <footprint>CarrierV2:CarrierV2_R_OE1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_R_OE1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_R_OE1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>521eef6d-caa6-5528-9199-9a5268d5c7df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_PSLED1">
+      <value>1 k 1/4 W</value>
+      <footprint>CarrierV2:CarrierV2_R_PSLED1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_R_PSLED1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_R_PSLED1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64b921ab-0f2e-5669-8c1c-d6ec287a17f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_RX1">
+      <value>220 R 1/4 W</value>
+      <footprint>CarrierV2:CarrierV2_R_RX1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_R_RX1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_R_RX1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9e6166a-3a03-50f4-b507-4d1e5b8354c7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_SER1">
+      <value>1 k 1/4 W</value>
+      <footprint>CarrierV2:CarrierV2_R_SER1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_R_SER1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_R_SER1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11fc5c08-799a-5353-93b9-1b37d8943a4e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_TX1">
+      <value>220 R 1/4 W</value>
+      <footprint>CarrierV2:CarrierV2_R_TX1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_R_TX1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_R_TX1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4e410f9-b313-5647-8ad0-fd309070e353</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>V_SERVO</value>
+      <footprint>CarrierV2:CarrierV2_TP1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_TP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_TP1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9bc8c91a-50c8-58d0-9550-ac420a4b9612</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>PGND</value>
+      <footprint>CarrierV2:CarrierV2_TP2</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_TP2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_TP2" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a7be1ed-c469-56aa-a6bb-364d538f6e98</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>3V3_LOGIC</value>
+      <footprint>CarrierV2:CarrierV2_TP3</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_TP3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_TP3" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0b60afe9-d20c-5852-ad85-05dd33a56e2b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>PCA_OE_N</value>
+      <footprint>CarrierV2:CarrierV2_TP4</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_TP4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_TP4" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fd90158e-7793-5398-ad56-b873d65052f0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>AMS1117-3.3 (AMS)</value>
+      <footprint>CarrierV2:CarrierV2_U1</footprint>
+      <fields>
+        <field name="Footprint">CarrierV2:CarrierV2_U1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="CarrierV2" part="CarrierV2_U1" description=""/>
+      <property name="Sheetname" value="Robot_6DOF_RPi5_V2"/>
+      <property name="Sheetfile" value="Robot_6DOF_RPi5_V2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf865d64-e3c7-5eb7-97dd-2c8159dbcd6a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="CarrierV2" part="CarrierV2_C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">2200 uF 16 V</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_C11">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100 uF 16 V CIN</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C11</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_C12">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100 uF 16 V COUT</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_C2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">2200 uF 16 V</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_C3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100 nF 104 X7R</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_C5">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">470 uF 16 V</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_C7">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">470 uF 16 V</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C7</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_C8">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100 nF 104 X7R</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_C9">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100 nF 104 X7R</field>
+        <field name="Footprint">CarrierV2:CarrierV2_C9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_D1">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">Green LED 5 mm</field>
+        <field name="Footprint">CarrierV2:CarrierV2_D1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_D2">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">Red LED 3 mm</field>
+        <field name="Footprint">CarrierV2:CarrierV2_D2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_F1">
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Schurter 0031.8201 / 5x20</field>
+        <field name="Footprint">CarrierV2:CarrierV2_F1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_F2">
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">RUEF110</field>
+        <field name="Footprint">CarrierV2:CarrierV2_F2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_F3">
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">RUEF135</field>
+        <field name="Footprint">CarrierV2:CarrierV2_F3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_H1">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M3 NPTH 3.2</field>
+        <field name="Footprint">CarrierV2:CarrierV2_H1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_H2">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M3 NPTH 3.2</field>
+        <field name="Footprint">CarrierV2:CarrierV2_H2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_H3">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M3 NPTH 3.2</field>
+        <field name="Footprint">CarrierV2:CarrierV2_H3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_H4">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M3 NPTH 3.2</field>
+        <field name="Footprint">CarrierV2:CarrierV2_H4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Servo CH0</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PWM" type="passive"/>
+        <pin num="2" name="+5V" type="passive"/>
+        <pin num="3" name="PGND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Servo CH1</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PWM" type="passive"/>
+        <pin num="2" name="+5V" type="passive"/>
+        <pin num="3" name="PGND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Servo CH2</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PWM" type="passive"/>
+        <pin num="2" name="+5V" type="passive"/>
+        <pin num="3" name="PGND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J4">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Servo CH5</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PWM" type="passive"/>
+        <pin num="2" name="+5V" type="passive"/>
+        <pin num="3" name="PGND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J5">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Servo CH10</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PWM" type="passive"/>
+        <pin num="2" name="+5V" type="passive"/>
+        <pin num="3" name="PGND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J6">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Servo CH15</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PWM" type="passive"/>
+        <pin num="2" name="+5V" type="passive"/>
+        <pin num="3" name="PGND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_JP_LED1">
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">LED ON 1-2</field>
+        <field name="Footprint">CarrierV2:CarrierV2_JP_LED1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="FUSED" type="passive"/>
+        <pin num="2" name="ON" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_JP_PWR_SEL1">
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">AUX / COM / MAIN</field>
+        <field name="Footprint">CarrierV2:CarrierV2_JP_PWR_SEL1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="AUX" type="passive"/>
+        <pin num="2" name="COM" type="passive"/>
+        <pin num="3" name="MAIN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J_AUX_IN1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">KF301-5.08-2P</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J_AUX_IN1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+5V_AUX" type="passive"/>
+        <pin num="2" name="PGND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J_I2S_PI1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">JST B4B-XH-A / 2.50 mm</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J_I2S_PI1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="GPIO18_BCLK" type="passive"/>
+        <pin num="3" name="GPIO19_LRC" type="passive"/>
+        <pin num="4" name="GPIO21_DIN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J_LED1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">JST B2B-XH-A / 2.50 mm</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J_LED1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+5V" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J_PS2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">JST B6B-XH-A / 2.50 mm</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J_PS2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3" type="passive"/>
+        <pin num="3" name="ATT" type="passive"/>
+        <pin num="4" name="CLK" type="passive"/>
+        <pin num="5" name="DAT" type="passive"/>
+        <pin num="6" name="CMD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J_PWR1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">AMASS XT60-M vertical</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J_PWR1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PGND" type="passive"/>
+        <pin num="2" name="+5V" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_J_UART_PI1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">JST B3B-XH-A / 2.50 mm</field>
+        <field name="Footprint">CarrierV2:CarrierV2_J_UART_PI1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="GPIO14_TX" type="passive"/>
+        <pin num="3" name="GPIO15_RX" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_MOD_AMP1">
+      <fields>
+        <field name="Reference">MOD</field>
+        <field name="Value">Adafruit 3006 MAX98357A</field>
+        <field name="Footprint">CarrierV2:CarrierV2_MOD_AMP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="SD_MODE" type="passive"/>
+        <pin num="4" name="GAIN" type="passive"/>
+        <pin num="5" name="DIN" type="passive"/>
+        <pin num="6" name="BCLK" type="passive"/>
+        <pin num="7" name="LRC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_MOD_PCA1">
+      <fields>
+        <field name="Reference">MOD</field>
+        <field name="Value">Adafruit 815 Rev C / 0x40</field>
+        <field name="Footprint">CarrierV2:CarrierV2_MOD_PCA1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="2" name="VCC" type="passive"/>
+        <pin num="3" name="SDA" type="passive"/>
+        <pin num="4" name="SCL" type="passive"/>
+        <pin num="5" name="OE" type="passive"/>
+        <pin num="6" name="GND" type="passive"/>
+        <pin num="101" name="CH0" type="passive"/>
+        <pin num="102" name="CH1" type="passive"/>
+        <pin num="103" name="CH2" type="passive"/>
+        <pin num="106" name="CH5" type="passive"/>
+        <pin num="111" name="CH10" type="passive"/>
+        <pin num="116" name="CH15" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_MOD_STM1">
+      <fields>
+        <field name="Reference">MOD</field>
+        <field name="Value">Blue Pill STM32F103C8T6</field>
+        <field name="Footprint">CarrierV2:CarrierV2_MOD_STM1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBAT" type="passive"/>
+        <pin num="2" name="PC13" type="passive"/>
+        <pin num="3" name="PC14" type="passive"/>
+        <pin num="4" name="PC15" type="passive"/>
+        <pin num="5" name="PA0" type="passive"/>
+        <pin num="6" name="PA1" type="passive"/>
+        <pin num="7" name="PA2" type="passive"/>
+        <pin num="8" name="PA3" type="passive"/>
+        <pin num="9" name="PA4" type="passive"/>
+        <pin num="10" name="PA5" type="passive"/>
+        <pin num="11" name="PA6" type="passive"/>
+        <pin num="12" name="PA7" type="passive"/>
+        <pin num="13" name="PB0" type="passive"/>
+        <pin num="14" name="PB1" type="passive"/>
+        <pin num="15" name="PB10" type="passive"/>
+        <pin num="16" name="PB11" type="passive"/>
+        <pin num="17" name="NRST" type="passive"/>
+        <pin num="18" name="3V3" type="passive"/>
+        <pin num="19" name="GND" type="passive"/>
+        <pin num="20" name="GND" type="passive"/>
+        <pin num="21" name="3V3" type="passive"/>
+        <pin num="22" name="GND" type="passive"/>
+        <pin num="23" name="5V" type="passive"/>
+        <pin num="24" name="PB9" type="passive"/>
+        <pin num="25" name="PB8" type="passive"/>
+        <pin num="26" name="PB7" type="passive"/>
+        <pin num="27" name="PB6" type="passive"/>
+        <pin num="28" name="PB5" type="passive"/>
+        <pin num="29" name="PB4" type="passive"/>
+        <pin num="30" name="PB3" type="passive"/>
+        <pin num="31" name="PA15" type="passive"/>
+        <pin num="32" name="PA12" type="passive"/>
+        <pin num="33" name="PA11" type="passive"/>
+        <pin num="34" name="PA10" type="passive"/>
+        <pin num="35" name="PA9" type="passive"/>
+        <pin num="36" name="PA8" type="passive"/>
+        <pin num="37" name="PB15" type="passive"/>
+        <pin num="38" name="PB14" type="passive"/>
+        <pin num="39" name="PB13" type="passive"/>
+        <pin num="40" name="PB12" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_NT1">
+      <fields>
+        <field name="Reference">NT</field>
+        <field name="Value">Ground star / copper only</field>
+        <field name="Footprint">CarrierV2:CarrierV2_NT1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PGND" type="passive"/>
+        <pin num="2" name="LOGIC" type="passive"/>
+        <pin num="3" name="AUDIO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_R_DAT1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1 k 1/4 W</field>
+        <field name="Footprint">CarrierV2:CarrierV2_R_DAT1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_R_DIS1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1 k 1/4 W</field>
+        <field name="Footprint">CarrierV2:CarrierV2_R_DIS1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_R_OE1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1.8 k 1% 1/4 W</field>
+        <field name="Footprint">CarrierV2:CarrierV2_R_OE1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_R_PSLED1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1 k 1/4 W</field>
+        <field name="Footprint">CarrierV2:CarrierV2_R_PSLED1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_R_RX1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">220 R 1/4 W</field>
+        <field name="Footprint">CarrierV2:CarrierV2_R_RX1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_R_SER1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1 k 1/4 W</field>
+        <field name="Footprint">CarrierV2:CarrierV2_R_SER1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_R_TX1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">220 R 1/4 W</field>
+        <field name="Footprint">CarrierV2:CarrierV2_R_TX1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_TP1">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">V_SERVO</field>
+        <field name="Footprint">CarrierV2:CarrierV2_TP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_TP2">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">PGND</field>
+        <field name="Footprint">CarrierV2:CarrierV2_TP2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_TP3">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">3V3_LOGIC</field>
+        <field name="Footprint">CarrierV2:CarrierV2_TP3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_TP4">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">PCA_OE_N</field>
+        <field name="Footprint">CarrierV2:CarrierV2_TP4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="CarrierV2" part="CarrierV2_U1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AMS1117-3.3 (AMS)</field>
+        <field name="Footprint">CarrierV2:CarrierV2_U1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="OUT" type="power_out"/>
+        <pin num="3" name="IN" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="CarrierV2">
+      <uri>${KIPRJMOD}/CarrierV2.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3_LOGIC" class="Default">
+      <node ref="MOD_PCA1" pin="2" pinfunction="VCC_2" pintype="passive"/>
+      <node ref="MOD_STM1" pin="21" pinfunction="3V3_21" pintype="passive"/>
+      <node ref="R_OE1" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/3V3_PS2" class="Default">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="J_PS2" pin="2" pinfunction="3V3_2" pintype="passive"/>
+      <node ref="R_PSLED1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="OUT_2" pintype="power_out"/>
+    </net>
+    <net code="3" name="/5V_AUX" class="Default">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="F2" pin="1" pintype="passive"/>
+      <node ref="F3" pin="1" pintype="passive"/>
+      <node ref="JP_PWR_SEL1" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="MOD_STM1" pin="23" pinfunction="5V_23" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="IN_3" pintype="power_in"/>
+    </net>
+    <net code="4" name="/5V_AUX_IN" class="Default">
+      <node ref="JP_PWR_SEL1" pin="1" pinfunction="AUX_1" pintype="passive"/>
+      <node ref="J_AUX_IN1" pin="1" pinfunction="+5V_AUX_1" pintype="passive"/>
+    </net>
+    <net code="5" name="/5V_MAIN_IN" class="Default">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J_PWR1" pin="2" pinfunction="+5V_2" pintype="passive"/>
+    </net>
+    <net code="6" name="/AMP_5V" class="Default">
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="F3" pin="2" pintype="passive"/>
+      <node ref="MOD_AMP1" pin="1" pinfunction="VIN_1" pintype="passive"/>
+    </net>
+    <net code="7" name="/GND_AUDIO" class="Default">
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="J_I2S_PI1" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="MOD_AMP1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="NT1" pin="3" pinfunction="AUDIO_3" pintype="passive"/>
+    </net>
+    <net code="8" name="/GND_LOGIC" class="Default">
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="D2" pin="1" pintype="passive"/>
+      <node ref="J_LED1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="J_PS2" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J_UART_PI1" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="MOD_PCA1" pin="6" pinfunction="GND_6" pintype="passive"/>
+      <node ref="MOD_STM1" pin="19" pinfunction="GND_19" pintype="passive"/>
+      <node ref="MOD_STM1" pin="20" pinfunction="GND_20" pintype="passive"/>
+      <node ref="MOD_STM1" pin="22" pinfunction="GND_22" pintype="passive"/>
+      <node ref="NT1" pin="2" pinfunction="LOGIC_2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="GND_1" pintype="power_in"/>
+    </net>
+    <net code="9" name="/I2C1_SCL" class="Default">
+      <node ref="MOD_PCA1" pin="4" pinfunction="SCL_4" pintype="passive"/>
+      <node ref="MOD_STM1" pin="27" pinfunction="PB6_27" pintype="passive"/>
+    </net>
+    <net code="10" name="/I2C1_SDA" class="Default">
+      <node ref="MOD_PCA1" pin="3" pinfunction="SDA_3" pintype="passive"/>
+      <node ref="MOD_STM1" pin="26" pinfunction="PB7_26" pintype="passive"/>
+    </net>
+    <net code="11" name="/LED_5V" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="JP_LED1" pin="2" pinfunction="ON_2" pintype="passive"/>
+      <node ref="J_LED1" pin="1" pinfunction="+5V_1" pintype="passive"/>
+    </net>
+    <net code="12" name="/LED_FUSED" class="Default">
+      <node ref="F2" pin="2" pintype="passive"/>
+      <node ref="JP_LED1" pin="1" pinfunction="FUSED_1" pintype="passive"/>
+    </net>
+    <net code="13" name="/PCA_OE_N" class="Default">
+      <node ref="MOD_PCA1" pin="5" pinfunction="OE_5" pintype="passive"/>
+      <node ref="MOD_STM1" pin="13" pinfunction="PB0_13" pintype="passive"/>
+      <node ref="R_OE1" pin="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="/PGND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="PGND_3" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="PGND_3" pintype="passive"/>
+      <node ref="J3" pin="3" pinfunction="PGND_3" pintype="passive"/>
+      <node ref="J4" pin="3" pinfunction="PGND_3" pintype="passive"/>
+      <node ref="J5" pin="3" pinfunction="PGND_3" pintype="passive"/>
+      <node ref="J6" pin="3" pinfunction="PGND_3" pintype="passive"/>
+      <node ref="J_AUX_IN1" pin="2" pinfunction="PGND_2" pintype="passive"/>
+      <node ref="J_PWR1" pin="1" pinfunction="PGND_1" pintype="passive"/>
+      <node ref="NT1" pin="1" pinfunction="PGND_1" pintype="passive"/>
+      <node ref="R_DIS1" pin="2" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+    </net>
+    <net code="15" name="/PI_BCLK" class="Default">
+      <node ref="J_I2S_PI1" pin="2" pinfunction="GPIO18_BCLK_2" pintype="passive"/>
+      <node ref="MOD_AMP1" pin="6" pinfunction="BCLK_6" pintype="passive"/>
+    </net>
+    <net code="16" name="/PI_DIN" class="Default">
+      <node ref="J_I2S_PI1" pin="4" pinfunction="GPIO21_DIN_4" pintype="passive"/>
+      <node ref="MOD_AMP1" pin="5" pinfunction="DIN_5" pintype="passive"/>
+    </net>
+    <net code="17" name="/PI_LRC" class="Default">
+      <node ref="J_I2S_PI1" pin="3" pinfunction="GPIO19_LRC_3" pintype="passive"/>
+      <node ref="MOD_AMP1" pin="7" pinfunction="LRC_7" pintype="passive"/>
+    </net>
+    <net code="18" name="/PI_RX" class="Default">
+      <node ref="J_UART_PI1" pin="3" pinfunction="GPIO15_RX_3" pintype="passive"/>
+      <node ref="R_TX1" pin="2" pintype="passive"/>
+    </net>
+    <net code="19" name="/PI_TX" class="Default">
+      <node ref="J_UART_PI1" pin="2" pinfunction="GPIO14_TX_2" pintype="passive"/>
+      <node ref="R_RX1" pin="2" pintype="passive"/>
+    </net>
+    <net code="20" name="/PS2_ATT_N" class="Default">
+      <node ref="J_PS2" pin="3" pinfunction="ATT_3" pintype="passive"/>
+      <node ref="MOD_STM1" pin="40" pinfunction="PB12_40" pintype="passive"/>
+    </net>
+    <net code="21" name="/PS2_CLK" class="Default">
+      <node ref="J_PS2" pin="4" pinfunction="CLK_4" pintype="passive"/>
+      <node ref="MOD_STM1" pin="39" pinfunction="PB13_39" pintype="passive"/>
+    </net>
+    <net code="22" name="/PS2_CMD" class="Default">
+      <node ref="J_PS2" pin="6" pinfunction="CMD_6" pintype="passive"/>
+      <node ref="MOD_STM1" pin="37" pinfunction="PB15_37" pintype="passive"/>
+    </net>
+    <net code="23" name="/PS2_DAT_CABLE" class="Default">
+      <node ref="J_PS2" pin="5" pinfunction="DAT_5" pintype="passive"/>
+      <node ref="R_DAT1" pin="2" pintype="passive"/>
+    </net>
+    <net code="24" name="/PS2_DAT_STM" class="Default">
+      <node ref="MOD_STM1" pin="38" pinfunction="PB14_38" pintype="passive"/>
+      <node ref="R_DAT1" pin="1" pintype="passive"/>
+    </net>
+    <net code="25" name="/PS2_LED_A" class="Default">
+      <node ref="D2" pin="2" pintype="passive"/>
+      <node ref="R_PSLED1" pin="2" pintype="passive"/>
+    </net>
+    <net code="26" name="/PWM0" class="Default">
+      <node ref="J1" pin="1" pinfunction="PWM_1" pintype="passive"/>
+      <node ref="MOD_PCA1" pin="101" pinfunction="CH0_101" pintype="passive"/>
+    </net>
+    <net code="27" name="/PWM1" class="Default">
+      <node ref="J2" pin="1" pinfunction="PWM_1" pintype="passive"/>
+      <node ref="MOD_PCA1" pin="102" pinfunction="CH1_102" pintype="passive"/>
+    </net>
+    <net code="28" name="/PWM2" class="Default">
+      <node ref="J3" pin="1" pinfunction="PWM_1" pintype="passive"/>
+      <node ref="MOD_PCA1" pin="103" pinfunction="CH2_103" pintype="passive"/>
+    </net>
+    <net code="29" name="/PWM5" class="Default">
+      <node ref="J4" pin="1" pinfunction="PWM_1" pintype="passive"/>
+      <node ref="MOD_PCA1" pin="106" pinfunction="CH5_106" pintype="passive"/>
+    </net>
+    <net code="30" name="/PWM10" class="Default">
+      <node ref="J5" pin="1" pinfunction="PWM_1" pintype="passive"/>
+      <node ref="MOD_PCA1" pin="111" pinfunction="CH10_111" pintype="passive"/>
+    </net>
+    <net code="31" name="/PWM15" class="Default">
+      <node ref="J6" pin="1" pinfunction="PWM_1" pintype="passive"/>
+      <node ref="MOD_PCA1" pin="116" pinfunction="CH15_116" pintype="passive"/>
+    </net>
+    <net code="32" name="/SERVO_LED_A" class="Default">
+      <node ref="D1" pin="2" pintype="passive"/>
+      <node ref="R_SER1" pin="2" pintype="passive"/>
+    </net>
+    <net code="33" name="/STM_RX" class="Default">
+      <node ref="MOD_STM1" pin="8" pinfunction="PA3_8" pintype="passive"/>
+      <node ref="R_RX1" pin="1" pintype="passive"/>
+    </net>
+    <net code="34" name="/STM_TX" class="Default">
+      <node ref="MOD_STM1" pin="7" pinfunction="PA2_7" pintype="passive"/>
+      <node ref="R_TX1" pin="1" pintype="passive"/>
+    </net>
+    <net code="35" name="/V_SERVO" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="+5V_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="+5V_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="+5V_2" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="+5V_2" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="+5V_2" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="+5V_2" pintype="passive"/>
+      <node ref="JP_PWR_SEL1" pin="3" pinfunction="MAIN_3" pintype="passive"/>
+      <node ref="R_DIS1" pin="1" pintype="passive"/>
+      <node ref="R_SER1" pin="1" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+    </net>
+    <net code="36" name="unconnected-(MOD_AMP1-GAIN-Pad4)" class="Default">
+      <node ref="MOD_AMP1" pin="4" pinfunction="GAIN_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(MOD_AMP1-SD_MODE-Pad3)" class="Default">
+      <node ref="MOD_AMP1" pin="3" pinfunction="SD_MODE_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(MOD_STM1-3V3-Pad18)" class="Default">
+      <node ref="MOD_STM1" pin="18" pinfunction="3V3_18" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(MOD_STM1-NRST-Pad17)" class="Default">
+      <node ref="MOD_STM1" pin="17" pinfunction="NRST_17" pintype="passive+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(MOD_STM1-PA0-Pad5)" class="Default">
+      <node ref="MOD_STM1" pin="5" pinfunction="PA0_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(MOD_STM1-PA1-Pad6)" class="Default">
+      <node ref="MOD_STM1" pin="6" pinfunction="PA1_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(MOD_STM1-PA4-Pad9)" class="Default">
+      <node ref="MOD_STM1" pin="9" pinfunction="PA4_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(MOD_STM1-PA5-Pad10)" class="Default">
+      <node ref="MOD_STM1" pin="10" pinfunction="PA5_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(MOD_STM1-PA6-Pad11)" class="Default">
+      <node ref="MOD_STM1" pin="11" pinfunction="PA6_11" pintype="passive+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(MOD_STM1-PA7-Pad12)" class="Default">
+      <node ref="MOD_STM1" pin="12" pinfunction="PA7_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(MOD_STM1-PA8-Pad36)" class="Default">
+      <node ref="MOD_STM1" pin="36" pinfunction="PA8_36" pintype="passive+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(MOD_STM1-PA9-Pad35)" class="Default">
+      <node ref="MOD_STM1" pin="35" pinfunction="PA9_35" pintype="passive+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(MOD_STM1-PA10-Pad34)" class="Default">
+      <node ref="MOD_STM1" pin="34" pinfunction="PA10_34" pintype="passive+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(MOD_STM1-PA11-Pad33)" class="Default">
+      <node ref="MOD_STM1" pin="33" pinfunction="PA11_33" pintype="passive+no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(MOD_STM1-PA12-Pad32)" class="Default">
+      <node ref="MOD_STM1" pin="32" pinfunction="PA12_32" pintype="passive+no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(MOD_STM1-PA15-Pad31)" class="Default">
+      <node ref="MOD_STM1" pin="31" pinfunction="PA15_31" pintype="passive+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(MOD_STM1-PB1-Pad14)" class="Default">
+      <node ref="MOD_STM1" pin="14" pinfunction="PB1_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(MOD_STM1-PB3-Pad30)" class="Default">
+      <node ref="MOD_STM1" pin="30" pinfunction="PB3_30" pintype="passive+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(MOD_STM1-PB4-Pad29)" class="Default">
+      <node ref="MOD_STM1" pin="29" pinfunction="PB4_29" pintype="passive+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(MOD_STM1-PB5-Pad28)" class="Default">
+      <node ref="MOD_STM1" pin="28" pinfunction="PB5_28" pintype="passive+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(MOD_STM1-PB8-Pad25)" class="Default">
+      <node ref="MOD_STM1" pin="25" pinfunction="PB8_25" pintype="passive+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(MOD_STM1-PB9-Pad24)" class="Default">
+      <node ref="MOD_STM1" pin="24" pinfunction="PB9_24" pintype="passive+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(MOD_STM1-PB10-Pad15)" class="Default">
+      <node ref="MOD_STM1" pin="15" pinfunction="PB10_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(MOD_STM1-PB11-Pad16)" class="Default">
+      <node ref="MOD_STM1" pin="16" pinfunction="PB11_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(MOD_STM1-PC13-Pad2)" class="Default">
+      <node ref="MOD_STM1" pin="2" pinfunction="PC13_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(MOD_STM1-PC14-Pad3)" class="Default">
+      <node ref="MOD_STM1" pin="3" pinfunction="PC14_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(MOD_STM1-PC15-Pad4)" class="Default">
+      <node ref="MOD_STM1" pin="4" pinfunction="PC15_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(MOD_STM1-VBAT-Pad1)" class="Default">
+      <node ref="MOD_STM1" pin="1" pinfunction="VBAT_1" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

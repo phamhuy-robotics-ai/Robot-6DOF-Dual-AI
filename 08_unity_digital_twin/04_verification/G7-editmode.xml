@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.124999">
+  <test-suite type="TestSuite" id="1000" name="Robot_6DOF_RPi5_Unity_Sim" fullname="Robot_6DOF_RPi5_Unity_Sim" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.124999" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1016" name="HuyRobotics.Sim.EditModeTests.dll" fullname="C:/Users/Admin/Desktop/Robot_6DOF_RPi5_Unity_Sim/Library/ScriptAssemblies/HuyRobotics.Sim.EditModeTests.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.118527" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8116" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1017" name="HuyRobotics" fullname="HuyRobotics" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.118301" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1018" name="Sim" fullname="HuyRobotics.Sim" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.118235" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1019" name="Tests" fullname="HuyRobotics.Sim.Tests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.118142" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="CoreRobotTests" fullname="HuyRobotics.Sim.Tests.CoreRobotTests" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.090145" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1009" name="EStopCancelsSoftArmMotionAndStaleBytesUntilFreshCommand" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.EStopCancelsSoftArmMotionAndStaleBytesUntilFreshCommand" methodname="EStopCancelsSoftArmMotionAndStaleBytesUntilFreshCommand" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="1782705665" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.014081" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="FiveDrawingCentresSolveInDownPose" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.FiveDrawingCentresSolveInDownPose" methodname="FiveDrawingCentresSolveInDownPose" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="1317458850" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.009697" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Centre (10.50, 36.00) cm, R=23.717 cm, height=0.011 m
+Centre (10.50, 36.00) cm, R=23.717 cm, height=0.090 m
+Centre (10.50, 25.00) cm, R=19.660 cm, height=0.011 m
+Centre (10.50, 25.00) cm, R=19.660 cm, height=0.090 m
+Centre (49.50, 36.00) cm, R=23.717 cm, height=0.011 m
+Centre (49.50, 36.00) cm, R=23.717 cm, height=0.090 m
+Centre (49.50, 25.00) cm, R=19.660 cm, height=0.011 m
+Centre (49.50, 25.00) cm, R=19.660 cm, height=0.090 m
+Centre (30.00, 46.00) cm, R=23.500 cm, height=0.011 m
+Centre (30.00, 46.00) cm, R=23.500 cm, height=0.090 m
+Five centres: continuous max TCP error = 0.000067 mm (10 poses)
+]]></output>
+              </test-case>
+              <test-case id="1004" name="HandlesLimitsAnnulusTransformsAndSingularities" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.HandlesLimitsAnnulusTransformsAndSingularities" methodname="HandlesLimitsAnnulusTransformsAndSingularities" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="1231203448" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.001700" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="HomeUsesStaggerAndWaitsBeforeServicingBufferedCommands" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.HomeUsesStaggerAndWaitsBeforeServicingBufferedCommands" methodname="HomeUsesStaggerAndWaitsBeforeServicingBufferedCommands" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="1033178852" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.000452" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1008" name="Ps2UsesEdgesDeadbandMappingAndClamp" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.Ps2UsesEdgesDeadbandMappingAndClamp" methodname="Ps2UsesEdgesDeadbandMappingAndClamp" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="1345850684" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.000690" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="SampleWholeTableAndReportReachabilitySeparatelyFromNumericalError" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.SampleWholeTableAndReportReachabilitySeparatelyFromNumericalError" methodname="SampleWholeTableAndReportReachabilitySeparatelyFromNumericalError" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="2058736205" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.005749" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Table sampling (2 cm grid, 4 heights): xy=961; xy without any solution=717; poses=3844; None=889, InvalidInput=0, SingularYaw=0, OutsideAnnulus=1512, WristUnreachable=553, SingularElbow=0, JointLimits=890; max continuous TCP=0.000099 mm; max integer-servo TCP=4.061657 mm
+]]></output>
+              </test-case>
+              <test-case id="1010" name="SavedSceneMatchesDrawingFkAndOfficialTextMeshProRuntime" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.SavedSceneMatchesDrawingFkAndOfficialTextMeshProRuntime" methodname="SavedSceneMatchesDrawingFkAndOfficialTextMeshProRuntime" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="679949255" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.046914" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="UartHandlesLineBudgetOverflowAndReceiveErrors" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.UartHandlesLineBudgetOverflowAndReceiveErrors" methodname="UartHandlesLineBudgetOverflowAndReceiveErrors" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="850893157" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.000682" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="UartParsesBytesAndAppliesFirmwareTimingAndLimits" fullname="HuyRobotics.Sim.Tests.CoreRobotTests.UartParsesBytesAndAppliesFirmwareTimingAndLimits" methodname="UartParsesBytesAndAppliesFirmwareTimingAndLimits" classname="HuyRobotics.Sim.Tests.CoreRobotTests" runstate="Runnable" seed="1338691194" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.000588" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1011" name="Stage2IntegrationTests" fullname="HuyRobotics.Sim.Tests.Stage2IntegrationTests" classname="HuyRobotics.Sim.Tests.Stage2IntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.027209" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1014" name="HomographyC1ToC4MapsPixelsToExactTableCm" fullname="HuyRobotics.Sim.Tests.Stage2IntegrationTests.HomographyC1ToC4MapsPixelsToExactTableCm" methodname="HomographyC1ToC4MapsPixelsToExactTableCm" classname="HuyRobotics.Sim.Tests.Stage2IntegrationTests" runstate="Runnable" seed="7581565" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.001662" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="SavedMainSimulationSceneIncludesWiredStage2Components" fullname="HuyRobotics.Sim.Tests.Stage2IntegrationTests.SavedMainSimulationSceneIncludesWiredStage2Components" methodname="SavedMainSimulationSceneIncludesWiredStage2Components" classname="HuyRobotics.Sim.Tests.Stage2IntegrationTests" runstate="Runnable" seed="1706373034" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.015112" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="VoiceParserCoversAll13IntentsAnd27PromptsAccentedAndUnaccented" fullname="HuyRobotics.Sim.Tests.Stage2IntegrationTests.VoiceParserCoversAll13IntentsAnd27PromptsAccentedAndUnaccented" methodname="VoiceParserCoversAll13IntentsAnd27PromptsAccentedAndUnaccented" classname="HuyRobotics.Sim.Tests.Stage2IntegrationTests" runstate="Runnable" seed="497258060" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.003818" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="VoiceParserEnforcesHardRejectionsAndDomainValidation" fullname="HuyRobotics.Sim.Tests.Stage2IntegrationTests.VoiceParserEnforcesHardRejectionsAndDomainValidation" methodname="VoiceParserEnforcesHardRejectionsAndDomainValidation" classname="HuyRobotics.Sim.Tests.Stage2IntegrationTests" runstate="Runnable" seed="1330769937" result="Passed" start-time="2026-12-09 09:00:58Z" end-time="2026-12-09 09:00:58Z" duration="0.004687" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:\Users\Admin\Desktop\Robot_6DOF_RPi5_Unity_Sim\04_verification\G7-editmode.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

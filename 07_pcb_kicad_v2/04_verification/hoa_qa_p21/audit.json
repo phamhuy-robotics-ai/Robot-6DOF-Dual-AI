@@ -1,0 +1,4764 @@
+{
+  "board_sha256": "32b3ddafe91d986921ccc3db0c487e69ecd2792fdb0434435b4114cae90e6bc2",
+  "board_edges_mm": [
+    -0.025,
+    -0.025,
+    100.025,
+    90.025
+  ],
+  "board_thickness_mm": 1.6,
+  "schematic_components": 48,
+  "pcb_footprints": 48,
+  "layers": {
+    "F.Cu": 48
+  },
+  "pad_types": {
+    "PTH": 142,
+    "NPTH": 9,
+    "SMD": 11
+  },
+  "pcb_unique_named_pad_nets": 152,
+  "sch_unique_named_pad_nets": 152,
+  "pcb_only": [],
+  "schematic_only": [],
+  "component_mismatch": [],
+  "bom_qty_by_category": {
+    "Mechanical": 20,
+    "Module-side hardware": 9,
+    "Off-board": 10,
+    "PCB feature": 5,
+    "Plug-in fuse": 1,
+    "Plug-in module": 3,
+    "Shunt": 2,
+    "Soldered": 36,
+    "Soldered socket": 8,
+    "Test pad": 4
+  },
+  "bom_primary_refs": 48,
+  "bom_missing_on_board": [],
+  "board_missing_in_bom": [],
+  "bom_diff_descriptions": {},
+  "models": [
+    {
+      "ref": "C1",
+      "file": "${KIPRJMOD}/3dmodels/Cap_2200u_10x20p5.wrl",
+      "bytes": 11064,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "C11",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Capacitor_THT.3dshapes/CP_Radial_D6.3mm_P2.50mm.step",
+      "bytes": 122699,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "C12",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Capacitor_THT.3dshapes/CP_Radial_D6.3mm_P2.50mm.step",
+      "bytes": 122699,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "C2",
+      "file": "${KIPRJMOD}/3dmodels/Cap_2200u_10x20p5.wrl",
+      "bytes": 11064,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "C3",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P2.50mm.step",
+      "bytes": 29338,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "C5",
+      "file": "${KIPRJMOD}/3dmodels/Cap_470u_8x12p5.wrl",
+      "bytes": 11064,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "C7",
+      "file": "${KIPRJMOD}/3dmodels/Cap_470u_8x12p5.wrl",
+      "bytes": 11064,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "C8",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P2.50mm.step",
+      "bytes": 29338,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "C9",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P2.50mm.step",
+      "bytes": 29338,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "D1",
+      "file": "${KIPRJMOD}/3dmodels/LED_Green_5mm.wrl",
+      "bytes": 11189,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "D2",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/LED_THT.3dshapes/LED_D3.0mm.step",
+      "bytes": 24358,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "F1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Fuse.3dshapes/Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open.step",
+      "bytes": 207372,
+      "rotate": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "F1",
+      "file": "${KIPRJMOD}/3dmodels/Fuse_5x20.wrl",
+      "bytes": 8150,
+      "rotate": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "offset": [
+        0.0,
+        -11.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "F2",
+      "file": "${KIPRJMOD}/3dmodels/RUEF110.wrl",
+      "bytes": 5666,
+      "rotate": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "F3",
+      "file": "${KIPRJMOD}/3dmodels/RUEF135.wrl",
+      "bytes": 5666,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+      "bytes": 110633,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J2",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+      "bytes": 110633,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J3",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+      "bytes": 110633,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J4",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+      "bytes": 110633,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J5",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+      "bytes": 110633,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J6",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+      "bytes": 110633,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "JP_LED1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step",
+      "bytes": 75616,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "JP_PWR_SEL1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+      "bytes": 110633,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J_AUX_IN1",
+      "file": "${KIPRJMOD}/3dmodels/KF301_5p08.wrl",
+      "bytes": 11850,
+      "rotate": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J_I2S_PI1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_JST.3dshapes/JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical.step",
+      "bytes": 222777,
+      "rotate": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J_LED1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step",
+      "bytes": 144517,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J_PS2",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_JST.3dshapes/JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical.step",
+      "bytes": 295109,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J_PWR1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_AMASS.3dshapes/AMASS_XT60-M_1x02_P7.2mm_Vertical.step",
+      "bytes": 182078,
+      "rotate": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "J_UART_PI1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_JST.3dshapes/JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step",
+      "bytes": 187051,
+      "rotate": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_AMP1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x07_P2.54mm_Vertical.step",
+      "bytes": 150379,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_AMP1",
+      "file": "${KIPRJMOD}/3dmodels/Module_Adafruit3006_MAX98357A.wrl",
+      "bytes": 18889,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_PCA1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x05_P2.54mm_Vertical.step",
+      "bytes": 110190,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        58.42,
+        12.7,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_PCA1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x03_P2.54mm_Vertical.step",
+      "bytes": 70155,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        5.08,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_PCA1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x01_P2.54mm_Vertical.step",
+      "bytes": 30629,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        20.32,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_PCA1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x01_P2.54mm_Vertical.step",
+      "bytes": 30629,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        38.1,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_PCA1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x01_P2.54mm_Vertical.step",
+      "bytes": 30629,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        53.34,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_PCA1",
+      "file": "${KIPRJMOD}/3dmodels/Module_Adafruit815_PCA9685.wrl",
+      "bytes": 44154,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_STM1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x20_P2.54mm_Vertical.step",
+      "bytes": 412060,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_STM1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x20_P2.54mm_Vertical.step",
+      "bytes": 412060,
+      "rotate": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "offset": [
+        0.0,
+        -15.24,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "MOD_STM1",
+      "file": "${KIPRJMOD}/3dmodels/Module_BluePill_STM32F103.wrl",
+      "bytes": 89586,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "R_DAT1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step",
+      "bytes": 47008,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "R_DIS1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step",
+      "bytes": 47008,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "R_OE1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step",
+      "bytes": 47008,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "R_PSLED1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step",
+      "bytes": 47008,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "R_RX1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step",
+      "bytes": 47008,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "R_SER1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step",
+      "bytes": 47008,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "R_TX1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step",
+      "bytes": 47008,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "ref": "U1",
+      "file": "${KIPRJMOD}/3dmodels/kicad-stock/Package_TO_SOT_SMD.3dshapes/SOT-223.step",
+      "bytes": 65065,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "models_unique_paths": 28,
+  "missing_model_files": [],
+  "unmodelled_components": [],
+  "only_unmodelled_pcb_features": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "NT1",
+    "TP1",
+    "TP2",
+    "TP3",
+    "TP4"
+  ],
+  "placements": {
+    "C1": {
+      "layer": "F.Cu",
+      "value": "2200 uF 16 V",
+      "origin": [
+        31.0,
+        17.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        28.25,
+        11.75,
+        38.75,
+        22.25
+      ]
+    },
+    "C11": {
+      "layer": "F.Cu",
+      "value": "100 uF 16 V CIN",
+      "origin": [
+        38.8,
+        86.5
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        36.65,
+        83.1,
+        43.45,
+        89.9
+      ]
+    },
+    "C12": {
+      "layer": "F.Cu",
+      "value": "100 uF 16 V COUT",
+      "origin": [
+        46.0,
+        86.5
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        43.85,
+        83.1,
+        50.65,
+        89.9
+      ]
+    },
+    "C2": {
+      "layer": "F.Cu",
+      "value": "2200 uF 16 V",
+      "origin": [
+        16.0,
+        17.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        13.25,
+        11.75,
+        23.75,
+        22.25
+      ]
+    },
+    "C3": {
+      "layer": "F.Cu",
+      "value": "100 nF 104 X7R",
+      "origin": [
+        40.5,
+        17.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        38.95,
+        15.45,
+        44.55,
+        18.55
+      ]
+    },
+    "C5": {
+      "layer": "F.Cu",
+      "value": "470 uF 16 V",
+      "origin": [
+        32.0,
+        75.3
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        29.5,
+        71.05,
+        38.0,
+        79.55
+      ]
+    },
+    "C7": {
+      "layer": "F.Cu",
+      "value": "470 uF 16 V",
+      "origin": [
+        30.6,
+        59.3
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        28.1,
+        55.05,
+        36.6,
+        63.55
+      ]
+    },
+    "C8": {
+      "layer": "F.Cu",
+      "value": "100 nF 104 X7R",
+      "origin": [
+        23.3,
+        64.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        21.75,
+        62.45,
+        27.35,
+        65.55
+      ]
+    },
+    "C9": {
+      "layer": "F.Cu",
+      "value": "100 nF 104 X7R",
+      "origin": [
+        46.5,
+        56.9
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        44.95,
+        55.35,
+        50.55,
+        58.45
+      ]
+    },
+    "D1": {
+      "layer": "F.Cu",
+      "value": "Green LED 5 mm",
+      "origin": [
+        76.5,
+        17.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        75.02,
+        14.25,
+        80.52,
+        19.75
+      ]
+    },
+    "D2": {
+      "layer": "F.Cu",
+      "value": "Red LED 3 mm",
+      "origin": [
+        80.9,
+        87.25
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        80.42,
+        85.5,
+        83.92,
+        89.0
+      ]
+    },
+    "F1": {
+      "layer": "F.Cu",
+      "value": "Schurter 0031.8201 / 5x20",
+      "origin": [
+        18.0,
+        31.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        12.95,
+        29.25,
+        23.05,
+        55.25
+      ]
+    },
+    "F2": {
+      "layer": "F.Cu",
+      "value": "RUEF110",
+      "origin": [
+        40.4,
+        74.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        38.6,
+        71.8,
+        42.2,
+        81.28
+      ]
+    },
+    "F3": {
+      "layer": "F.Cu",
+      "value": "RUEF135",
+      "origin": [
+        13.8,
+        62.5
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        11.6,
+        60.7,
+        21.08,
+        64.3
+      ]
+    },
+    "H1": {
+      "layer": "F.Cu",
+      "value": "M3 NPTH 3.2",
+      "origin": [
+        5.0,
+        5.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        1.5,
+        1.5,
+        8.5,
+        8.5
+      ]
+    },
+    "H2": {
+      "layer": "F.Cu",
+      "value": "M3 NPTH 3.2",
+      "origin": [
+        95.0,
+        5.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        91.5,
+        1.5,
+        98.5,
+        8.5
+      ]
+    },
+    "H3": {
+      "layer": "F.Cu",
+      "value": "M3 NPTH 3.2",
+      "origin": [
+        95.0,
+        85.6
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        91.5,
+        82.1,
+        98.5,
+        89.1
+      ]
+    },
+    "H4": {
+      "layer": "F.Cu",
+      "value": "M3 NPTH 3.2",
+      "origin": [
+        5.0,
+        85.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        1.5,
+        81.5,
+        8.5,
+        88.5
+      ]
+    },
+    "J1": {
+      "layer": "F.Cu",
+      "value": "Servo CH0",
+      "origin": [
+        14.0,
+        7.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        12.48,
+        5.48,
+        20.6,
+        8.52
+      ]
+    },
+    "J2": {
+      "layer": "F.Cu",
+      "value": "Servo CH1",
+      "origin": [
+        27.3,
+        7.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        25.78,
+        5.48,
+        33.9,
+        8.52
+      ]
+    },
+    "J3": {
+      "layer": "F.Cu",
+      "value": "Servo CH2",
+      "origin": [
+        40.6,
+        7.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        39.08,
+        5.48,
+        47.2,
+        8.52
+      ]
+    },
+    "J4": {
+      "layer": "F.Cu",
+      "value": "Servo CH5",
+      "origin": [
+        53.9,
+        7.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        52.38,
+        5.48,
+        60.5,
+        8.52
+      ]
+    },
+    "J5": {
+      "layer": "F.Cu",
+      "value": "Servo CH10",
+      "origin": [
+        67.2,
+        7.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        65.68,
+        5.48,
+        73.8,
+        8.52
+      ]
+    },
+    "J6": {
+      "layer": "F.Cu",
+      "value": "Servo CH15",
+      "origin": [
+        80.5,
+        7.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        78.98,
+        5.48,
+        87.1,
+        8.52
+      ]
+    },
+    "JP_LED1": {
+      "layer": "F.Cu",
+      "value": "LED ON 1-2",
+      "origin": [
+        31.0,
+        81.3
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        29.48,
+        79.78,
+        35.06,
+        82.82
+      ]
+    },
+    "JP_PWR_SEL1": {
+      "layer": "F.Cu",
+      "value": "AUX / COM / MAIN",
+      "origin": [
+        4.3,
+        54.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        2.78,
+        52.48,
+        5.82,
+        60.6
+      ]
+    },
+    "J_AUX_IN1": {
+      "layer": "F.Cu",
+      "value": "KF301-5.08-2P",
+      "origin": [
+        5.5,
+        43.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        1.6,
+        40.2,
+        10.2,
+        50.88
+      ]
+    },
+    "J_I2S_PI1": {
+      "layer": "F.Cu",
+      "value": "JST B4B-XH-A / 2.50 mm",
+      "origin": [
+        96.0,
+        34.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        92.1,
+        31.15,
+        98.85,
+        44.35
+      ]
+    },
+    "J_LED1": {
+      "layer": "F.Cu",
+      "value": "JST B2B-XH-A / 2.50 mm",
+      "origin": [
+        31.0,
+        86.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        28.15,
+        83.15,
+        36.35,
+        89.9
+      ]
+    },
+    "J_PS2": {
+      "layer": "F.Cu",
+      "value": "JST B6B-XH-A / 2.50 mm",
+      "origin": [
+        54.5,
+        86.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        51.65,
+        83.15,
+        69.85,
+        89.9
+      ]
+    },
+    "J_PWR1": {
+      "layer": "F.Cu",
+      "value": "AMASS XT60-M vertical",
+      "origin": [
+        8.0,
+        22.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        3.4,
+        17.35,
+        12.6,
+        33.85
+      ]
+    },
+    "J_UART_PI1": {
+      "layer": "F.Cu",
+      "value": "JST B3B-XH-A / 2.50 mm",
+      "origin": [
+        96.0,
+        47.4
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        92.1,
+        44.55,
+        98.85,
+        55.25
+      ]
+    },
+    "MOD_AMP1": {
+      "layer": "F.Cu",
+      "value": "Adafruit 3006 MAX98357A",
+      "origin": [
+        11.0,
+        70.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        9.48,
+        67.21,
+        27.76,
+        86.76
+      ]
+    },
+    "MOD_PCA1": {
+      "layer": "F.Cu",
+      "value": "Adafruit 815 Rev C / 0x40",
+      "origin": [
+        30.0,
+        48.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        28.095,
+        29.077,
+        90.325,
+        54.477
+      ]
+    },
+    "MOD_STM1": {
+      "layer": "F.Cu",
+      "value": "Blue Pill STM32F103C8T6",
+      "origin": [
+        45.1,
+        62.4
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        42.8,
+        58.5,
+        95.8,
+        81.54
+      ]
+    },
+    "NT1": {
+      "layer": "F.Cu",
+      "value": "Ground star / copper only",
+      "origin": [
+        24.2,
+        51.8
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        23.2,
+        50.8,
+        27.3,
+        54.9
+      ]
+    },
+    "R_DAT1": {
+      "layer": "F.Cu",
+      "value": "1 k 1/4 W",
+      "origin": [
+        82.1,
+        83.45
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        81.15,
+        81.9,
+        90.67,
+        85.0
+      ]
+    },
+    "R_DIS1": {
+      "layer": "F.Cu",
+      "value": "1 k 1/4 W",
+      "origin": [
+        23.8,
+        27.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        22.85,
+        25.45,
+        32.37,
+        28.55
+      ]
+    },
+    "R_OE1": {
+      "layer": "F.Cu",
+      "value": "1.8 k 1% 1/4 W",
+      "origin": [
+        66.5,
+        56.85
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        65.55,
+        55.3,
+        75.07,
+        58.4
+      ]
+    },
+    "R_PSLED1": {
+      "layer": "F.Cu",
+      "value": "1 k 1/4 W",
+      "origin": [
+        70.8,
+        86.7
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        69.85,
+        85.15,
+        79.37,
+        88.25
+      ]
+    },
+    "R_RX1": {
+      "layer": "F.Cu",
+      "value": "220 R 1/4 W",
+      "origin": [
+        78.5,
+        56.85
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        77.55,
+        55.3,
+        87.07,
+        58.4
+      ]
+    },
+    "R_SER1": {
+      "layer": "F.Cu",
+      "value": "1 k 1/4 W",
+      "origin": [
+        64.0,
+        17.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        63.05,
+        15.45,
+        72.57,
+        18.55
+      ]
+    },
+    "R_TX1": {
+      "layer": "F.Cu",
+      "value": "220 R 1/4 W",
+      "origin": [
+        88.6,
+        56.85
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        87.65,
+        55.3,
+        97.17,
+        58.4
+      ]
+    },
+    "TP1": {
+      "layer": "F.Cu",
+      "value": "V_SERVO",
+      "origin": [
+        42.5,
+        22.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        41.65,
+        21.15,
+        43.35,
+        22.85
+      ]
+    },
+    "TP2": {
+      "layer": "F.Cu",
+      "value": "PGND",
+      "origin": [
+        57.5,
+        17.0
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        56.65,
+        16.15,
+        58.35,
+        17.85
+      ]
+    },
+    "TP3": {
+      "layer": "F.Cu",
+      "value": "3V3_LOGIC",
+      "origin": [
+        51.7,
+        56.85
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        50.85,
+        56.0,
+        52.55,
+        57.7
+      ]
+    },
+    "TP4": {
+      "layer": "F.Cu",
+      "value": "PCA_OE_N",
+      "origin": [
+        62.0,
+        56.85
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        61.15,
+        56.0,
+        62.85,
+        57.7
+      ]
+    },
+    "U1": {
+      "layer": "F.Cu",
+      "value": "AMS1117-3.3 (AMS)",
+      "origin": [
+        37.8,
+        67.3
+      ],
+      "angle": 0.0,
+      "courtyard": [
+        33.4,
+        63.7,
+        42.2,
+        70.9
+      ]
+    }
+  },
+  "pads": {
+    "C1": [
+      {
+        "pin": "1",
+        "net": "V_SERVO",
+        "xy": [
+          31.0,
+          17.0
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PGND",
+        "xy": [
+          36.0,
+          17.0
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      }
+    ],
+    "C11": [
+      {
+        "pin": "1",
+        "net": "5V_AUX",
+        "xy": [
+          38.8,
+          86.5
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "GND_LOGIC",
+        "xy": [
+          41.3,
+          86.5
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      }
+    ],
+    "C12": [
+      {
+        "pin": "1",
+        "net": "3V3_PS2",
+        "xy": [
+          46.0,
+          86.5
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "GND_LOGIC",
+        "xy": [
+          48.5,
+          86.5
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      }
+    ],
+    "C2": [
+      {
+        "pin": "1",
+        "net": "V_SERVO",
+        "xy": [
+          16.0,
+          17.0
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PGND",
+        "xy": [
+          21.0,
+          17.0
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      }
+    ],
+    "C3": [
+      {
+        "pin": "1",
+        "net": "PGND",
+        "xy": [
+          40.5,
+          17.0
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "V_SERVO",
+        "xy": [
+          43.0,
+          17.0
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "C5": [
+      {
+        "pin": "1",
+        "net": "LED_5V",
+        "xy": [
+          32.0,
+          75.3
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "GND_LOGIC",
+        "xy": [
+          35.5,
+          75.3
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      }
+    ],
+    "C7": [
+      {
+        "pin": "1",
+        "net": "AMP_5V",
+        "xy": [
+          30.6,
+          59.3
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "GND_AUDIO",
+        "xy": [
+          34.1,
+          59.3
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      }
+    ],
+    "C8": [
+      {
+        "pin": "1",
+        "net": "AMP_5V",
+        "xy": [
+          23.3,
+          64.0
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "GND_AUDIO",
+        "xy": [
+          25.8,
+          64.0
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "C9": [
+      {
+        "pin": "1",
+        "net": "GND_LOGIC",
+        "xy": [
+          46.5,
+          56.9
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "5V_AUX",
+        "xy": [
+          49.0,
+          56.9
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "D1": [
+      {
+        "pin": "1",
+        "net": "PGND",
+        "xy": [
+          76.5,
+          17.0
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "SERVO_LED_A",
+        "xy": [
+          79.04,
+          17.0
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      }
+    ],
+    "D2": [
+      {
+        "pin": "1",
+        "net": "GND_LOGIC",
+        "xy": [
+          80.9,
+          87.25
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PS2_LED_A",
+        "xy": [
+          83.44,
+          87.25
+        ],
+        "drill": [
+          0.9,
+          0.9
+        ],
+        "type": "PTH"
+      }
+    ],
+    "F1": [
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          18.0,
+          42.25
+        ],
+        "drill": [
+          2.7,
+          2.7
+        ],
+        "type": "NPTH"
+      },
+      {
+        "pin": "1",
+        "net": "5V_MAIN_IN",
+        "xy": [
+          18.0,
+          31.0
+        ],
+        "drill": [
+          1.3,
+          1.3
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "V_SERVO",
+        "xy": [
+          18.0,
+          53.5
+        ],
+        "drill": [
+          1.3,
+          1.3
+        ],
+        "type": "PTH"
+      }
+    ],
+    "F2": [
+      {
+        "pin": "1",
+        "net": "5V_AUX",
+        "xy": [
+          40.4,
+          74.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "LED_FUSED",
+        "xy": [
+          40.4,
+          79.08
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "F3": [
+      {
+        "pin": "1",
+        "net": "5V_AUX",
+        "xy": [
+          13.8,
+          62.5
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "AMP_5V",
+        "xy": [
+          18.88,
+          62.5
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "H1": [
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          5.0,
+          5.0
+        ],
+        "drill": [
+          3.2,
+          3.2
+        ],
+        "type": "NPTH"
+      }
+    ],
+    "H2": [
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          95.0,
+          5.0
+        ],
+        "drill": [
+          3.2,
+          3.2
+        ],
+        "type": "NPTH"
+      }
+    ],
+    "H3": [
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          95.0,
+          85.6
+        ],
+        "drill": [
+          3.2,
+          3.2
+        ],
+        "type": "NPTH"
+      }
+    ],
+    "H4": [
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          5.0,
+          85.0
+        ],
+        "drill": [
+          3.2,
+          3.2
+        ],
+        "type": "NPTH"
+      }
+    ],
+    "J1": [
+      {
+        "pin": "1",
+        "net": "PWM0",
+        "xy": [
+          14.0,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "V_SERVO",
+        "xy": [
+          16.54,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PGND",
+        "xy": [
+          19.08,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J2": [
+      {
+        "pin": "1",
+        "net": "PWM1",
+        "xy": [
+          27.3,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "V_SERVO",
+        "xy": [
+          29.84,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PGND",
+        "xy": [
+          32.38,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J3": [
+      {
+        "pin": "1",
+        "net": "PWM2",
+        "xy": [
+          40.6,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "V_SERVO",
+        "xy": [
+          43.14,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PGND",
+        "xy": [
+          45.68,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J4": [
+      {
+        "pin": "1",
+        "net": "PWM5",
+        "xy": [
+          53.9,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "V_SERVO",
+        "xy": [
+          56.44,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PGND",
+        "xy": [
+          58.98,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J5": [
+      {
+        "pin": "1",
+        "net": "PWM10",
+        "xy": [
+          67.2,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "V_SERVO",
+        "xy": [
+          69.74,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PGND",
+        "xy": [
+          72.28,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J6": [
+      {
+        "pin": "1",
+        "net": "PWM15",
+        "xy": [
+          80.5,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "V_SERVO",
+        "xy": [
+          83.04,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PGND",
+        "xy": [
+          85.58,
+          7.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "JP_LED1": [
+      {
+        "pin": "1",
+        "net": "LED_FUSED",
+        "xy": [
+          31.0,
+          81.3
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "LED_5V",
+        "xy": [
+          33.54,
+          81.3
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "JP_PWR_SEL1": [
+      {
+        "pin": "1",
+        "net": "5V_AUX_IN",
+        "xy": [
+          4.3,
+          54.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "5V_AUX",
+        "xy": [
+          4.3,
+          56.54
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "V_SERVO",
+        "xy": [
+          4.3,
+          59.08
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J_AUX_IN1": [
+      {
+        "pin": "1",
+        "net": "5V_AUX_IN",
+        "xy": [
+          5.5,
+          43.0
+        ],
+        "drill": [
+          1.3,
+          1.3
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PGND",
+        "xy": [
+          5.5,
+          48.08
+        ],
+        "drill": [
+          1.3,
+          1.3
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J_I2S_PI1": [
+      {
+        "pin": "1",
+        "net": "GND_AUDIO",
+        "xy": [
+          96.0,
+          34.0
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PI_BCLK",
+        "xy": [
+          96.0,
+          36.5
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PI_LRC",
+        "xy": [
+          96.0,
+          39.0
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "4",
+        "net": "PI_DIN",
+        "xy": [
+          96.0,
+          41.5
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J_LED1": [
+      {
+        "pin": "1",
+        "net": "LED_5V",
+        "xy": [
+          31.0,
+          86.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "GND_LOGIC",
+        "xy": [
+          33.5,
+          86.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J_PS2": [
+      {
+        "pin": "1",
+        "net": "GND_LOGIC",
+        "xy": [
+          54.5,
+          86.0
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "3V3_PS2",
+        "xy": [
+          57.0,
+          86.0
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PS2_ATT_N",
+        "xy": [
+          59.5,
+          86.0
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "4",
+        "net": "PS2_CLK",
+        "xy": [
+          62.0,
+          86.0
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "5",
+        "net": "PS2_DAT_CABLE",
+        "xy": [
+          64.5,
+          86.0
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "6",
+        "net": "PS2_CMD",
+        "xy": [
+          67.0,
+          86.0
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J_PWR1": [
+      {
+        "pin": "1",
+        "net": "PGND",
+        "xy": [
+          8.0,
+          22.0
+        ],
+        "drill": [
+          4.5,
+          4.5
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "5V_MAIN_IN",
+        "xy": [
+          8.0,
+          29.2
+        ],
+        "drill": [
+          4.5,
+          4.5
+        ],
+        "type": "PTH"
+      }
+    ],
+    "J_UART_PI1": [
+      {
+        "pin": "1",
+        "net": "GND_LOGIC",
+        "xy": [
+          96.0,
+          47.4
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PI_TX",
+        "xy": [
+          96.0,
+          49.9
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "PI_RX",
+        "xy": [
+          96.0,
+          52.4
+        ],
+        "drill": [
+          0.95,
+          0.95
+        ],
+        "type": "PTH"
+      }
+    ],
+    "MOD_AMP1": [
+      {
+        "pin": "1",
+        "net": "AMP_5V",
+        "xy": [
+          11.0,
+          70.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "GND_AUDIO",
+        "xy": [
+          13.54,
+          70.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "unconnected-(MOD_AMP1-SD_MODE-Pad3)",
+        "xy": [
+          16.08,
+          70.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "4",
+        "net": "unconnected-(MOD_AMP1-GAIN-Pad4)",
+        "xy": [
+          18.62,
+          70.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "5",
+        "net": "PI_DIN",
+        "xy": [
+          21.16,
+          70.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "6",
+        "net": "PI_BCLK",
+        "xy": [
+          23.7,
+          70.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "7",
+        "net": "PI_LRC",
+        "xy": [
+          26.24,
+          70.0
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "MOD_PCA1": [
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          31.27,
+          32.252
+        ],
+        "drill": [
+          2.5,
+          2.5
+        ],
+        "type": "NPTH"
+      },
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          31.27,
+          51.302
+        ],
+        "drill": [
+          2.5,
+          2.5
+        ],
+        "type": "NPTH"
+      },
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          87.15,
+          32.252
+        ],
+        "drill": [
+          2.5,
+          2.5
+        ],
+        "type": "NPTH"
+      },
+      {
+        "pin": "",
+        "net": "",
+        "xy": [
+          87.15,
+          51.302
+        ],
+        "drill": [
+          2.5,
+          2.5
+        ],
+        "type": "NPTH"
+      },
+      {
+        "pin": "2",
+        "net": "3V3_LOGIC",
+        "xy": [
+          88.42,
+          45.46
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "I2C1_SDA",
+        "xy": [
+          88.42,
+          42.92
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "4",
+        "net": "I2C1_SCL",
+        "xy": [
+          88.42,
+          40.38
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "5",
+        "net": "PCA_OE_N",
+        "xy": [
+          88.42,
+          37.84
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "6",
+        "net": "GND_LOGIC",
+        "xy": [
+          88.42,
+          35.3
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "101",
+        "net": "PWM0",
+        "xy": [
+          35.08,
+          48.0
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "102",
+        "net": "PWM1",
+        "xy": [
+          37.62,
+          48.0
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "103",
+        "net": "PWM2",
+        "xy": [
+          40.16,
+          48.0
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "106",
+        "net": "PWM5",
+        "xy": [
+          50.32,
+          48.0
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "111",
+        "net": "PWM10",
+        "xy": [
+          68.1,
+          48.0
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "116",
+        "net": "PWM15",
+        "xy": [
+          83.34,
+          48.0
+        ],
+        "drill": [
+          1.05,
+          1.05
+        ],
+        "type": "PTH"
+      }
+    ],
+    "MOD_STM1": [
+      {
+        "pin": "1",
+        "net": "unconnected-(MOD_STM1-VBAT-Pad1)",
+        "xy": [
+          45.1,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "unconnected-(MOD_STM1-PC13-Pad2)",
+        "xy": [
+          47.64,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "3",
+        "net": "unconnected-(MOD_STM1-PC14-Pad3)",
+        "xy": [
+          50.18,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "4",
+        "net": "unconnected-(MOD_STM1-PC15-Pad4)",
+        "xy": [
+          52.72,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "5",
+        "net": "unconnected-(MOD_STM1-PA0-Pad5)",
+        "xy": [
+          55.26,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "6",
+        "net": "unconnected-(MOD_STM1-PA1-Pad6)",
+        "xy": [
+          57.8,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "7",
+        "net": "STM_TX",
+        "xy": [
+          60.34,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "8",
+        "net": "STM_RX",
+        "xy": [
+          62.88,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "9",
+        "net": "unconnected-(MOD_STM1-PA4-Pad9)",
+        "xy": [
+          65.42,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "10",
+        "net": "unconnected-(MOD_STM1-PA5-Pad10)",
+        "xy": [
+          67.96,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "11",
+        "net": "unconnected-(MOD_STM1-PA6-Pad11)",
+        "xy": [
+          70.5,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "12",
+        "net": "unconnected-(MOD_STM1-PA7-Pad12)",
+        "xy": [
+          73.04,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "13",
+        "net": "PCA_OE_N",
+        "xy": [
+          75.58,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "14",
+        "net": "unconnected-(MOD_STM1-PB1-Pad14)",
+        "xy": [
+          78.12,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "15",
+        "net": "unconnected-(MOD_STM1-PB10-Pad15)",
+        "xy": [
+          80.66,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "16",
+        "net": "unconnected-(MOD_STM1-PB11-Pad16)",
+        "xy": [
+          83.2,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "17",
+        "net": "unconnected-(MOD_STM1-NRST-Pad17)",
+        "xy": [
+          85.74,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "18",
+        "net": "unconnected-(MOD_STM1-3V3-Pad18)",
+        "xy": [
+          88.28,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "19",
+        "net": "GND_LOGIC",
+        "xy": [
+          90.82,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "20",
+        "net": "GND_LOGIC",
+        "xy": [
+          93.36,
+          77.64
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "21",
+        "net": "3V3_LOGIC",
+        "xy": [
+          45.1,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "22",
+        "net": "GND_LOGIC",
+        "xy": [
+          47.64,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "23",
+        "net": "5V_AUX",
+        "xy": [
+          50.18,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "24",
+        "net": "unconnected-(MOD_STM1-PB9-Pad24)",
+        "xy": [
+          52.72,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "25",
+        "net": "unconnected-(MOD_STM1-PB8-Pad25)",
+        "xy": [
+          55.26,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "26",
+        "net": "I2C1_SDA",
+        "xy": [
+          57.8,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "27",
+        "net": "I2C1_SCL",
+        "xy": [
+          60.34,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "28",
+        "net": "unconnected-(MOD_STM1-PB5-Pad28)",
+        "xy": [
+          62.88,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "29",
+        "net": "unconnected-(MOD_STM1-PB4-Pad29)",
+        "xy": [
+          65.42,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "30",
+        "net": "unconnected-(MOD_STM1-PB3-Pad30)",
+        "xy": [
+          67.96,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "31",
+        "net": "unconnected-(MOD_STM1-PA15-Pad31)",
+        "xy": [
+          70.5,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "32",
+        "net": "unconnected-(MOD_STM1-PA12-Pad32)",
+        "xy": [
+          73.04,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "33",
+        "net": "unconnected-(MOD_STM1-PA11-Pad33)",
+        "xy": [
+          75.58,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "34",
+        "net": "unconnected-(MOD_STM1-PA10-Pad34)",
+        "xy": [
+          78.12,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "35",
+        "net": "unconnected-(MOD_STM1-PA9-Pad35)",
+        "xy": [
+          80.66,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "36",
+        "net": "unconnected-(MOD_STM1-PA8-Pad36)",
+        "xy": [
+          83.2,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "37",
+        "net": "PS2_CMD",
+        "xy": [
+          85.74,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "38",
+        "net": "PS2_DAT_STM",
+        "xy": [
+          88.28,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "39",
+        "net": "PS2_CLK",
+        "xy": [
+          90.82,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "40",
+        "net": "PS2_ATT_N",
+        "xy": [
+          93.36,
+          62.4
+        ],
+        "drill": [
+          1.0,
+          1.0
+        ],
+        "type": "PTH"
+      }
+    ],
+    "NT1": [
+      {
+        "pin": "1",
+        "net": "PGND",
+        "xy": [
+          24.2,
+          51.8
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      },
+      {
+        "pin": "2",
+        "net": "GND_LOGIC",
+        "xy": [
+          26.3,
+          51.8
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      },
+      {
+        "pin": "3",
+        "net": "GND_AUDIO",
+        "xy": [
+          24.2,
+          53.9
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      }
+    ],
+    "R_DAT1": [
+      {
+        "pin": "1",
+        "net": "PS2_DAT_STM",
+        "xy": [
+          82.1,
+          83.45
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PS2_DAT_CABLE",
+        "xy": [
+          89.72,
+          83.45
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "R_DIS1": [
+      {
+        "pin": "1",
+        "net": "V_SERVO",
+        "xy": [
+          23.8,
+          27.0
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PGND",
+        "xy": [
+          31.42,
+          27.0
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "R_OE1": [
+      {
+        "pin": "1",
+        "net": "3V3_LOGIC",
+        "xy": [
+          66.5,
+          56.85
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PCA_OE_N",
+        "xy": [
+          74.12,
+          56.85
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "R_PSLED1": [
+      {
+        "pin": "1",
+        "net": "3V3_PS2",
+        "xy": [
+          70.8,
+          86.7
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PS2_LED_A",
+        "xy": [
+          78.42,
+          86.7
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "R_RX1": [
+      {
+        "pin": "1",
+        "net": "STM_RX",
+        "xy": [
+          78.5,
+          56.85
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PI_TX",
+        "xy": [
+          86.12,
+          56.85
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "R_SER1": [
+      {
+        "pin": "1",
+        "net": "V_SERVO",
+        "xy": [
+          64.0,
+          17.0
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "SERVO_LED_A",
+        "xy": [
+          71.62,
+          17.0
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "R_TX1": [
+      {
+        "pin": "1",
+        "net": "STM_TX",
+        "xy": [
+          88.6,
+          56.85
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      },
+      {
+        "pin": "2",
+        "net": "PI_RX",
+        "xy": [
+          96.22,
+          56.85
+        ],
+        "drill": [
+          0.8,
+          0.8
+        ],
+        "type": "PTH"
+      }
+    ],
+    "TP1": [
+      {
+        "pin": "1",
+        "net": "V_SERVO",
+        "xy": [
+          42.5,
+          22.0
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      }
+    ],
+    "TP2": [
+      {
+        "pin": "1",
+        "net": "PGND",
+        "xy": [
+          57.5,
+          17.0
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      }
+    ],
+    "TP3": [
+      {
+        "pin": "1",
+        "net": "3V3_LOGIC",
+        "xy": [
+          51.7,
+          56.85
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      }
+    ],
+    "TP4": [
+      {
+        "pin": "1",
+        "net": "PCA_OE_N",
+        "xy": [
+          62.0,
+          56.85
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      }
+    ],
+    "U1": [
+      {
+        "pin": "1",
+        "net": "GND_LOGIC",
+        "xy": [
+          34.65,
+          65.0
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      },
+      {
+        "pin": "2",
+        "net": "3V3_PS2",
+        "xy": [
+          34.65,
+          67.3
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      },
+      {
+        "pin": "2",
+        "net": "3V3_PS2",
+        "xy": [
+          40.95,
+          67.3
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      },
+      {
+        "pin": "3",
+        "net": "5V_AUX",
+        "xy": [
+          34.65,
+          69.6
+        ],
+        "drill": [
+          0.0,
+          0.0
+        ],
+        "type": "SMD"
+      }
+    ]
+  },
+  "access": {
+    "J_PWR1": {
+      "edge_gap_mm": {
+        "left": 3.425,
+        "top": 17.375,
+        "right": 87.425,
+        "bottom": 56.175
+      },
+      "nearest_courtyards": [
+        [
+          0.35,
+          "F1"
+        ],
+        [
+          0.65,
+          "C2"
+        ],
+        [
+          6.35,
+          "J_AUX_IN1"
+        ],
+        [
+          8.83,
+          "J1"
+        ],
+        [
+          8.85,
+          "H1"
+        ]
+      ]
+    },
+    "J_AUX_IN1": {
+      "edge_gap_mm": {
+        "left": 1.625,
+        "top": 40.225,
+        "right": 89.825,
+        "bottom": 39.145
+      },
+      "nearest_courtyards": [
+        [
+          1.6,
+          "JP_PWR_SEL1"
+        ],
+        [
+          2.75,
+          "F1"
+        ],
+        [
+          6.35,
+          "J_PWR1"
+        ],
+        [
+          9.9193,
+          "F3"
+        ],
+        [
+          13.0,
+          "NT1"
+        ]
+      ]
+    },
+    "JP_PWR_SEL1": {
+      "edge_gap_mm": {
+        "left": 2.805,
+        "top": 52.505,
+        "right": 94.205,
+        "bottom": 29.425
+      },
+      "nearest_courtyards": [
+        [
+          1.6,
+          "J_AUX_IN1"
+        ],
+        [
+          5.7809,
+          "F3"
+        ],
+        [
+          7.13,
+          "F1"
+        ],
+        [
+          7.5556,
+          "MOD_AMP1"
+        ],
+        [
+          16.0371,
+          "C8"
+        ]
+      ]
+    },
+    "J1": {
+      "edge_gap_mm": {
+        "left": 12.505,
+        "top": 5.505,
+        "right": 79.425,
+        "bottom": 81.505
+      },
+      "nearest_courtyards": [
+        [
+          3.23,
+          "C2"
+        ],
+        [
+          3.98,
+          "H1"
+        ],
+        [
+          5.18,
+          "J2"
+        ],
+        [
+          8.3039,
+          "C1"
+        ],
+        [
+          8.83,
+          "J_PWR1"
+        ]
+      ]
+    },
+    "J2": {
+      "edge_gap_mm": {
+        "left": 25.805,
+        "top": 5.505,
+        "right": 66.125,
+        "bottom": 81.505
+      },
+      "nearest_courtyards": [
+        [
+          3.23,
+          "C1"
+        ],
+        [
+          3.8149,
+          "C2"
+        ],
+        [
+          5.18,
+          "J1"
+        ],
+        [
+          5.18,
+          "J3"
+        ],
+        [
+          8.5748,
+          "C3"
+        ]
+      ]
+    },
+    "J3": {
+      "edge_gap_mm": {
+        "left": 39.105,
+        "top": 5.505,
+        "right": 52.825,
+        "bottom": 81.505
+      },
+      "nearest_courtyards": [
+        [
+          3.2468,
+          "C1"
+        ],
+        [
+          5.18,
+          "J2"
+        ],
+        [
+          5.18,
+          "J4"
+        ],
+        [
+          6.93,
+          "C3"
+        ],
+        [
+          15.6666,
+          "C2"
+        ]
+      ]
+    },
+    "J4": {
+      "edge_gap_mm": {
+        "left": 52.405,
+        "top": 5.505,
+        "right": 39.525,
+        "bottom": 81.505
+      },
+      "nearest_courtyards": [
+        [
+          5.18,
+          "J3"
+        ],
+        [
+          5.18,
+          "J5"
+        ],
+        [
+          7.3843,
+          "R_SER1"
+        ],
+        [
+          10.4563,
+          "C3"
+        ],
+        [
+          14.0075,
+          "C1"
+        ]
+      ]
+    },
+    "J5": {
+      "edge_gap_mm": {
+        "left": 65.705,
+        "top": 5.505,
+        "right": 26.225,
+        "bottom": 81.505
+      },
+      "nearest_courtyards": [
+        [
+          5.18,
+          "J4"
+        ],
+        [
+          5.18,
+          "J6"
+        ],
+        [
+          5.8584,
+          "D1"
+        ],
+        [
+          6.93,
+          "R_SER1"
+        ],
+        [
+          17.7,
+          "H2"
+        ]
+      ]
+    },
+    "J6": {
+      "edge_gap_mm": {
+        "left": 79.005,
+        "top": 5.505,
+        "right": 12.925,
+        "bottom": 81.505
+      },
+      "nearest_courtyards": [
+        [
+          4.4,
+          "H2"
+        ],
+        [
+          5.18,
+          "J5"
+        ],
+        [
+          5.73,
+          "D1"
+        ],
+        [
+          9.44,
+          "R_SER1"
+        ],
+        [
+          18.48,
+          "J4"
+        ]
+      ]
+    },
+    "J_I2S_PI1": {
+      "edge_gap_mm": {
+        "left": 92.125,
+        "top": 31.175,
+        "right": 1.175,
+        "bottom": 45.675
+      },
+      "nearest_courtyards": [
+        [
+          0.2,
+          "J_UART_PI1"
+        ],
+        [
+          1.775,
+          "MOD_PCA1"
+        ],
+        [
+          10.95,
+          "R_TX1"
+        ],
+        [
+          12.05,
+          "R_RX1"
+        ],
+        [
+          14.15,
+          "MOD_STM1"
+        ]
+      ]
+    },
+    "J_UART_PI1": {
+      "edge_gap_mm": {
+        "left": 92.125,
+        "top": 44.575,
+        "right": 1.175,
+        "bottom": 34.775
+      },
+      "nearest_courtyards": [
+        [
+          0.05,
+          "R_TX1"
+        ],
+        [
+          0.2,
+          "J_I2S_PI1"
+        ],
+        [
+          1.775,
+          "MOD_PCA1"
+        ],
+        [
+          3.25,
+          "MOD_STM1"
+        ],
+        [
+          5.0302,
+          "R_RX1"
+        ]
+      ]
+    },
+    "J_LED1": {
+      "edge_gap_mm": {
+        "left": 28.175,
+        "top": 83.175,
+        "right": 63.675,
+        "bottom": 0.125
+      },
+      "nearest_courtyards": [
+        [
+          0.3,
+          "C11"
+        ],
+        [
+          0.33,
+          "JP_LED1"
+        ],
+        [
+          0.39,
+          "MOD_AMP1"
+        ],
+        [
+          2.9256,
+          "F2"
+        ],
+        [
+          3.6,
+          "C5"
+        ]
+      ]
+    },
+    "JP_LED1": {
+      "edge_gap_mm": {
+        "left": 29.505,
+        "top": 79.805,
+        "right": 64.965,
+        "bottom": 7.205
+      },
+      "nearest_courtyards": [
+        [
+          0.23,
+          "C5"
+        ],
+        [
+          0.33,
+          "J_LED1"
+        ],
+        [
+          1.6145,
+          "C11"
+        ],
+        [
+          1.72,
+          "MOD_AMP1"
+        ],
+        [
+          3.54,
+          "F2"
+        ]
+      ]
+    },
+    "J_PS2": {
+      "edge_gap_mm": {
+        "left": 51.675,
+        "top": 83.175,
+        "right": 30.175,
+        "bottom": 0.125
+      },
+      "nearest_courtyards": [
+        [
+          0.0,
+          "R_PSLED1"
+        ],
+        [
+          1.0,
+          "C12"
+        ],
+        [
+          1.61,
+          "MOD_STM1"
+        ],
+        [
+          8.2,
+          "C11"
+        ],
+        [
+          9.6332,
+          "F2"
+        ]
+      ]
+    },
+    "MOD_AMP1": {
+      "edge_gap_mm": {
+        "left": 9.505,
+        "top": 67.235,
+        "right": 72.265,
+        "bottom": 3.265
+      },
+      "nearest_courtyards": [
+        [
+          0.39,
+          "J_LED1"
+        ],
+        [
+          0.98,
+          "H4"
+        ],
+        [
+          1.66,
+          "C8"
+        ],
+        [
+          1.72,
+          "JP_LED1"
+        ],
+        [
+          1.74,
+          "C5"
+        ]
+      ]
+    },
+    "MOD_PCA1": {
+      "edge_gap_mm": {
+        "left": 28.12,
+        "top": 29.102,
+        "right": 9.7,
+        "bottom": 35.548
+      },
+      "nearest_courtyards": [
+        [
+          0.527,
+          "R_DIS1"
+        ],
+        [
+          0.573,
+          "C7"
+        ],
+        [
+          0.795,
+          "NT1"
+        ],
+        [
+          0.823,
+          "R_OE1"
+        ],
+        [
+          0.823,
+          "R_RX1"
+        ]
+      ]
+    },
+    "MOD_STM1": {
+      "edge_gap_mm": {
+        "left": 42.825,
+        "top": 58.525,
+        "right": 4.225,
+        "bottom": 8.485
+      },
+      "nearest_courtyards": [
+        [
+          0.05,
+          "C9"
+        ],
+        [
+          0.1,
+          "R_OE1"
+        ],
+        [
+          0.1,
+          "R_RX1"
+        ],
+        [
+          0.1,
+          "R_TX1"
+        ],
+        [
+          0.36,
+          "R_DAT1"
+        ]
+      ]
+    }
+  },
+  "courtyard_pair_gaps_mm": {
+    "J_PWR1/J_AUX_IN1": 6.35,
+    "J_AUX_IN1/JP_PWR_SEL1": 1.6,
+    "J_I2S_PI1/J_UART_PI1": 0.2,
+    "J_LED1/JP_LED1": 0.33,
+    "J_LED1/J_PS2": 15.3,
+    "MOD_AMP1/J_LED1": 0.39,
+    "J_I2S_PI1/MOD_PCA1": 1.775,
+    "J_UART_PI1/MOD_PCA1": 1.775,
+    "J_PS2/MOD_STM1": 1.61,
+    "J_LED1/C11": 0.3,
+    "J_PS2/C12": 1.0,
+    "J1/J2": 5.18,
+    "J2/J3": 5.18,
+    "J3/J4": 5.18,
+    "J4/J5": 5.18,
+    "J5/J6": 5.18
+  },
+  "vendor": {
+    "amp_pins": [
+      {
+        "module_net": "VDD",
+        "carrier_net": "AMP_5V",
+        "module_xy": [
+          11.0,
+          70.0
+        ],
+        "pcb_xy": [
+          11.0,
+          70.0
+        ]
+      },
+      {
+        "module_net": "GND",
+        "carrier_net": "GND_AUDIO",
+        "module_xy": [
+          13.54,
+          70.0
+        ],
+        "pcb_xy": [
+          13.54,
+          70.0
+        ]
+      },
+      {
+        "module_net": "SD_MODE",
+        "carrier_net": "unconnected-(MOD_AMP1-SD_MODE-Pad3)",
+        "module_xy": [
+          16.08,
+          70.0
+        ],
+        "pcb_xy": [
+          16.08,
+          70.0
+        ]
+      },
+      {
+        "module_net": "GAIN",
+        "carrier_net": "unconnected-(MOD_AMP1-GAIN-Pad4)",
+        "module_xy": [
+          18.62,
+          70.0
+        ],
+        "pcb_xy": [
+          18.62,
+          70.0
+        ]
+      },
+      {
+        "module_net": "DIN",
+        "carrier_net": "PI_DIN",
+        "module_xy": [
+          21.16,
+          70.0
+        ],
+        "pcb_xy": [
+          21.16,
+          70.0
+        ]
+      },
+      {
+        "module_net": "BCLK",
+        "carrier_net": "PI_BCLK",
+        "module_xy": [
+          23.7,
+          70.0
+        ],
+        "pcb_xy": [
+          23.7,
+          70.0
+        ]
+      },
+      {
+        "module_net": "LRCLK",
+        "carrier_net": "PI_LRC",
+        "module_xy": [
+          26.24,
+          70.0
+        ],
+        "pcb_xy": [
+          26.24,
+          70.0
+        ]
+      }
+    ],
+    "amp_speaker": [
+      {
+        "X1_pin": 1,
+        "module_net": "VO-",
+        "xy": [
+          20.42,
+          82.954
+        ]
+      },
+      {
+        "X1_pin": 2,
+        "module_net": "VO+",
+        "xy": [
+          16.92,
+          82.954
+        ]
+      }
+    ],
+    "pca_pins": [
+      {
+        "pin": 1,
+        "module_net": "5.0V",
+        "module_xy": [
+          88.42,
+          48.0
+        ],
+        "pcb_xy": null,
+        "carrier_net": null
+      },
+      {
+        "pin": 2,
+        "module_net": "VCC",
+        "module_xy": [
+          88.42,
+          45.46
+        ],
+        "pcb_xy": [
+          88.42,
+          45.46
+        ],
+        "carrier_net": "3V3_LOGIC"
+      },
+      {
+        "pin": 3,
+        "module_net": "SDA",
+        "module_xy": [
+          88.42,
+          42.92
+        ],
+        "pcb_xy": [
+          88.42,
+          42.92
+        ],
+        "carrier_net": "I2C1_SDA"
+      },
+      {
+        "pin": 4,
+        "module_net": "SCL",
+        "module_xy": [
+          88.42,
+          40.38
+        ],
+        "pcb_xy": [
+          88.42,
+          40.38
+        ],
+        "carrier_net": "I2C1_SCL"
+      },
+      {
+        "pin": 5,
+        "module_net": "OE",
+        "module_xy": [
+          88.42,
+          37.84
+        ],
+        "pcb_xy": [
+          88.42,
+          37.84
+        ],
+        "carrier_net": "PCA_OE_N"
+      },
+      {
+        "pin": 6,
+        "module_net": "GND",
+        "module_xy": [
+          88.42,
+          35.3
+        ],
+        "pcb_xy": [
+          88.42,
+          35.3
+        ],
+        "carrier_net": "GND_LOGIC"
+      }
+    ],
+    "pca_pwm": [
+      {
+        "servo": "J1",
+        "channel": 0,
+        "module_output": "JP2.10",
+        "through": "R13",
+        "module_xy": [
+          35.08,
+          48.0
+        ],
+        "pcb_xy": [
+          35.08,
+          48.0
+        ],
+        "carrier_net": "PWM0",
+        "servo_net": "PWM0"
+      },
+      {
+        "servo": "J2",
+        "channel": 1,
+        "module_output": "JP2.7",
+        "through": "R13",
+        "module_xy": [
+          37.62,
+          48.0
+        ],
+        "pcb_xy": [
+          37.62,
+          48.0
+        ],
+        "carrier_net": "PWM1",
+        "servo_net": "PWM1"
+      },
+      {
+        "servo": "J3",
+        "channel": 2,
+        "module_output": "JP2.4",
+        "through": "R13",
+        "module_xy": [
+          40.16,
+          48.0
+        ],
+        "pcb_xy": [
+          40.16,
+          48.0
+        ],
+        "carrier_net": "PWM2",
+        "servo_net": "PWM2"
+      },
+      {
+        "servo": "J4",
+        "channel": 5,
+        "module_output": "JP1.7",
+        "through": "R11",
+        "module_xy": [
+          50.32,
+          48.0
+        ],
+        "pcb_xy": [
+          50.32,
+          48.0
+        ],
+        "carrier_net": "PWM5",
+        "servo_net": "PWM5"
+      },
+      {
+        "servo": "J5",
+        "channel": 10,
+        "module_output": "JP6.4",
+        "through": "R14",
+        "module_xy": [
+          68.1,
+          48.0
+        ],
+        "pcb_xy": [
+          68.1,
+          48.0
+        ],
+        "carrier_net": "PWM10",
+        "servo_net": "PWM10"
+      },
+      {
+        "servo": "J6",
+        "channel": 15,
+        "module_output": "JP5.1",
+        "through": "R12",
+        "module_xy": [
+          83.34,
+          48.0
+        ],
+        "pcb_xy": [
+          83.34,
+          48.0
+        ],
+        "carrier_net": "PWM15",
+        "servo_net": "PWM15"
+      }
+    ],
+    "pca_R7_value": "10K",
+    "pca_R7_nets": [
+      "OE",
+      "GND"
+    ],
+    "amp_R1_value": "1M",
+    "amp_R1_nets": [
+      "SD_MODE",
+      "VDD"
+    ]
+  }
+}

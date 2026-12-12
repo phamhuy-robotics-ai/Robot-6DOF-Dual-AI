@@ -1,0 +1,62 @@
+{
+  "pcb_references": 48,
+  "schematic_pin_to_net_pairs": 152,
+  "matched_named_nets": 35,
+  "pitch_checks_mm": {
+    "J_AUX_IN1": 5.08,
+    "JP_PWR_SEL1": 2.54,
+    "JP_LED1": 2.54,
+    "J_I2S_PI1": 2.5,
+    "J_UART_PI1": 2.5,
+    "J_PS2": 2.5,
+    "J_LED1": 2.5,
+    "J1": 2.54,
+    "J2": 2.54,
+    "J3": 2.54,
+    "J4": 2.54,
+    "J5": 2.54,
+    "J6": 2.54
+  },
+  "main_copper": {
+    "V_SERVO": {
+      "layer": "B.Cu",
+      "minimum_trunk_mm": 6.2,
+      "trunk_length_mm": 101.317,
+      "servo_branch_mm": [
+        14.5,
+        14.5,
+        14.5,
+        14.5,
+        14.5,
+        14.5
+      ],
+      "servo_branch_width_mm": 1.5,
+      "feed": "F1.2"
+    },
+    "PGND": {
+      "layer": "F.Cu",
+      "minimum_trunk_mm": 6.2,
+      "trunk_length_mm": 87.38,
+      "servo_branch_mm": [
+        5.2,
+        5.2,
+        5.2,
+        5.2,
+        5.2,
+        5.2
+      ],
+      "servo_branch_width_mm": 1.5,
+      "feed": "J_PWR1.1"
+    },
+    "5V_MAIN_IN": {
+      "layer": "F.Cu",
+      "minimum_trunk_mm": 6.2,
+      "trunk_length_mm": 10.621
+    }
+  },
+  "npth_by_diameter_mm": {
+    "3.2": 4,
+    "2.7": 1,
+    "2.5": 4
+  }
+}

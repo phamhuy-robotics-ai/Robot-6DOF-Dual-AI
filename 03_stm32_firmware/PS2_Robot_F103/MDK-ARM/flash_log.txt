@@ -1,0 +1,2 @@
+Load "PS2_Robot_F103\\PS2_Robot_F103.axf" 
+Erase Done.Programming Done.Verify OK.Flash Load finished at 12:45:44

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 09:00:04Z" end-time="2026-12-09 09:00:08Z" duration="3.6985779">
+  <test-suite type="TestSuite" id="1015" name="Robot_6DOF_RPi5_Unity_Sim" fullname="Robot_6DOF_RPi5_Unity_Sim" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-09 09:00:04Z" end-time="2026-12-09 09:00:08Z" duration="3.698578" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1010" name="HuyRobotics.Sim.PlayModeTests.dll" fullname="C:/Users/Admin/Desktop/Robot_6DOF_RPi5_Unity_Sim/Library/ScriptAssemblies/HuyRobotics.Sim.PlayModeTests.dll" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-09 09:00:04Z" end-time="2026-12-09 09:00:08Z" duration="3.691572" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36568" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1011" name="HuyRobotics" fullname="HuyRobotics" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-09 09:00:04Z" end-time="2026-12-09 09:00:08Z" duration="3.691061" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1012" name="Sim" fullname="HuyRobotics.Sim" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-09 09:00:04Z" end-time="2026-12-09 09:00:08Z" duration="3.690800" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1013" name="Tests" fullname="HuyRobotics.Sim.Tests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-09 09:00:04Z" end-time="2026-12-09 09:00:08Z" duration="3.690558" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1001" name="MainSimulationSmokeTests" fullname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" classname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-09 09:00:04Z" end-time="2026-12-09 09:00:08Z" duration="3.689571" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1003" name="SceneSortsPhysicalInventoryAcrossAllFourBins" fullname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests.SceneSortsPhysicalInventoryAcrossAllFourBins" methodname="SceneSortsPhysicalInventoryAcrossAllFourBins" classname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" runstate="Runnable" seed="89007084" result="Failed" start-time="2026-12-09 09:00:04Z" end-time="2026-12-09 09:00:08Z" duration="3.681106" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  bin 4
+  Expected: 2
+  But was:  1
+]]></message>
+                  <stack-trace><![CDATA[at HuyRobotics.Sim.Tests.MainSimulationSmokeTests+<SceneSortsPhysicalInventoryAcrossAllFourBins>d__4.MoveNext () [0x001b7] in C:\Users\Admin\Desktop\Robot_6DOF_RPi5_Unity_Sim\Assets\Tests\PlayMode\MainSimulationSmokeTests.cs:68
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+[DIAG BIN 4] tru_tron xanh_la pos=(0.3457, 0.0300, 0.3444) size=(0.0300, 0.0600, 0.0300) held=False kin=False binPos=(0.4950, 0.0350, 0.2500)
+[DIAG BIN 4] tru_tron trang pos=(0.4730, 0.0163, 0.2712) size=(0.0300, 0.0300, 0.0300) held=False kin=False binPos=(0.4950, 0.0350, 0.2500)
+Saving results to: C:\Users\Admin\Desktop\Robot_6DOF_RPi5_Unity_Sim\04_verification\G7-diag.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

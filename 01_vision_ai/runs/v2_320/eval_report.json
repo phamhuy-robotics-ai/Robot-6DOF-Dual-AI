@@ -1,0 +1,443 @@
+{
+  "onnx": "wrist_seg_v2.onnx",
+  "input_size": [
+    320,
+    240
+  ],
+  "threshold": 0.55,
+  "mask_iou": 0.5,
+  "validation": {
+    "images": 398,
+    "empty_images": 14,
+    "cpu_p50_ms": 11.38,
+    "cpu_p95_ms": 21.07,
+    "scores": {
+      "0.2": {
+        "macro_f1": 0.8088,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 592,
+            "fp": 141,
+            "fn": 34,
+            "precision": 0.8076,
+            "recall": 0.9457,
+            "f1": 0.8712
+          },
+          "tam_giac": {
+            "tp": 209,
+            "fp": 88,
+            "fn": 18,
+            "precision": 0.7037,
+            "recall": 0.9207,
+            "f1": 0.7977
+          },
+          "tru_tron": {
+            "tp": 156,
+            "fp": 39,
+            "fn": 9,
+            "precision": 0.8,
+            "recall": 0.9455,
+            "f1": 0.8667
+          },
+          "vuong": {
+            "tp": 183,
+            "fp": 142,
+            "fn": 15,
+            "precision": 0.5631,
+            "recall": 0.9242,
+            "f1": 0.6998
+          }
+        }
+      },
+      "0.25": {
+        "macro_f1": 0.8568,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 591,
+            "fp": 86,
+            "fn": 35,
+            "precision": 0.873,
+            "recall": 0.9441,
+            "f1": 0.9071
+          },
+          "tam_giac": {
+            "tp": 208,
+            "fp": 58,
+            "fn": 19,
+            "precision": 0.782,
+            "recall": 0.9163,
+            "f1": 0.8438
+          },
+          "tru_tron": {
+            "tp": 156,
+            "fp": 24,
+            "fn": 9,
+            "precision": 0.8667,
+            "recall": 0.9455,
+            "f1": 0.9043
+          },
+          "vuong": {
+            "tp": 181,
+            "fp": 90,
+            "fn": 17,
+            "precision": 0.6679,
+            "recall": 0.9141,
+            "f1": 0.7719
+          }
+        }
+      },
+      "0.3": {
+        "macro_f1": 0.8861,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 589,
+            "fp": 65,
+            "fn": 37,
+            "precision": 0.9006,
+            "recall": 0.9409,
+            "f1": 0.9203
+          },
+          "tam_giac": {
+            "tp": 206,
+            "fp": 36,
+            "fn": 21,
+            "precision": 0.8512,
+            "recall": 0.9075,
+            "f1": 0.8785
+          },
+          "tru_tron": {
+            "tp": 156,
+            "fp": 15,
+            "fn": 9,
+            "precision": 0.9123,
+            "recall": 0.9455,
+            "f1": 0.9286
+          },
+          "vuong": {
+            "tp": 181,
+            "fp": 64,
+            "fn": 17,
+            "precision": 0.7388,
+            "recall": 0.9141,
+            "f1": 0.8172
+          }
+        }
+      },
+      "0.35": {
+        "macro_f1": 0.901,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 585,
+            "fp": 47,
+            "fn": 41,
+            "precision": 0.9256,
+            "recall": 0.9345,
+            "f1": 0.93
+          },
+          "tam_giac": {
+            "tp": 201,
+            "fp": 28,
+            "fn": 26,
+            "precision": 0.8777,
+            "recall": 0.8855,
+            "f1": 0.8816
+          },
+          "tru_tron": {
+            "tp": 156,
+            "fp": 10,
+            "fn": 9,
+            "precision": 0.9398,
+            "recall": 0.9455,
+            "f1": 0.9426
+          },
+          "vuong": {
+            "tp": 181,
+            "fp": 47,
+            "fn": 17,
+            "precision": 0.7939,
+            "recall": 0.9141,
+            "f1": 0.8498
+          }
+        }
+      },
+      "0.4": {
+        "macro_f1": 0.9112,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 579,
+            "fp": 32,
+            "fn": 47,
+            "precision": 0.9476,
+            "recall": 0.9249,
+            "f1": 0.9361
+          },
+          "tam_giac": {
+            "tp": 200,
+            "fp": 24,
+            "fn": 27,
+            "precision": 0.8929,
+            "recall": 0.8811,
+            "f1": 0.8869
+          },
+          "tru_tron": {
+            "tp": 156,
+            "fp": 7,
+            "fn": 9,
+            "precision": 0.9571,
+            "recall": 0.9455,
+            "f1": 0.9512
+          },
+          "vuong": {
+            "tp": 178,
+            "fp": 33,
+            "fn": 20,
+            "precision": 0.8436,
+            "recall": 0.899,
+            "f1": 0.8704
+          }
+        }
+      },
+      "0.45": {
+        "macro_f1": 0.9122,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 574,
+            "fp": 23,
+            "fn": 52,
+            "precision": 0.9615,
+            "recall": 0.9169,
+            "f1": 0.9387
+          },
+          "tam_giac": {
+            "tp": 193,
+            "fp": 19,
+            "fn": 34,
+            "precision": 0.9104,
+            "recall": 0.8502,
+            "f1": 0.8793
+          },
+          "tru_tron": {
+            "tp": 154,
+            "fp": 4,
+            "fn": 11,
+            "precision": 0.9747,
+            "recall": 0.9333,
+            "f1": 0.9536
+          },
+          "vuong": {
+            "tp": 175,
+            "fp": 26,
+            "fn": 23,
+            "precision": 0.8706,
+            "recall": 0.8838,
+            "f1": 0.8772
+          }
+        }
+      },
+      "0.5": {
+        "macro_f1": 0.9115,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 568,
+            "fp": 19,
+            "fn": 58,
+            "precision": 0.9676,
+            "recall": 0.9073,
+            "f1": 0.9365
+          },
+          "tam_giac": {
+            "tp": 190,
+            "fp": 17,
+            "fn": 37,
+            "precision": 0.9179,
+            "recall": 0.837,
+            "f1": 0.8756
+          },
+          "tru_tron": {
+            "tp": 153,
+            "fp": 4,
+            "fn": 12,
+            "precision": 0.9745,
+            "recall": 0.9273,
+            "f1": 0.9503
+          },
+          "vuong": {
+            "tp": 171,
+            "fp": 18,
+            "fn": 27,
+            "precision": 0.9048,
+            "recall": 0.8636,
+            "f1": 0.8837
+          }
+        }
+      },
+      "0.55": {
+        "macro_f1": 0.9156,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 565,
+            "fp": 14,
+            "fn": 61,
+            "precision": 0.9758,
+            "recall": 0.9026,
+            "f1": 0.9378
+          },
+          "tam_giac": {
+            "tp": 187,
+            "fp": 11,
+            "fn": 40,
+            "precision": 0.9444,
+            "recall": 0.8238,
+            "f1": 0.88
+          },
+          "tru_tron": {
+            "tp": 152,
+            "fp": 4,
+            "fn": 13,
+            "precision": 0.9744,
+            "recall": 0.9212,
+            "f1": 0.947
+          },
+          "vuong": {
+            "tp": 171,
+            "fp": 12,
+            "fn": 27,
+            "precision": 0.9344,
+            "recall": 0.8636,
+            "f1": 0.8976
+          }
+        }
+      },
+      "0.6": {
+        "macro_f1": 0.9155,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 560,
+            "fp": 11,
+            "fn": 66,
+            "precision": 0.9807,
+            "recall": 0.8946,
+            "f1": 0.9357
+          },
+          "tam_giac": {
+            "tp": 183,
+            "fp": 9,
+            "fn": 44,
+            "precision": 0.9531,
+            "recall": 0.8062,
+            "f1": 0.8735
+          },
+          "tru_tron": {
+            "tp": 151,
+            "fp": 3,
+            "fn": 14,
+            "precision": 0.9805,
+            "recall": 0.9152,
+            "f1": 0.9467
+          },
+          "vuong": {
+            "tp": 169,
+            "fp": 6,
+            "fn": 29,
+            "precision": 0.9657,
+            "recall": 0.8535,
+            "f1": 0.9062
+          }
+        }
+      },
+      "0.7": {
+        "macro_f1": 0.8852,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 540,
+            "fp": 9,
+            "fn": 86,
+            "precision": 0.9836,
+            "recall": 0.8626,
+            "f1": 0.9191
+          },
+          "tam_giac": {
+            "tp": 159,
+            "fp": 3,
+            "fn": 68,
+            "precision": 0.9815,
+            "recall": 0.7004,
+            "f1": 0.8175
+          },
+          "tru_tron": {
+            "tp": 149,
+            "fp": 2,
+            "fn": 16,
+            "precision": 0.9868,
+            "recall": 0.903,
+            "f1": 0.943
+          },
+          "vuong": {
+            "tp": 152,
+            "fp": 3,
+            "fn": 46,
+            "precision": 0.9806,
+            "recall": 0.7677,
+            "f1": 0.8612
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "images": 199,
+    "empty_images": 6,
+    "cpu_p50_ms": 9.62,
+    "cpu_p95_ms": 15.8,
+    "scores": {
+      "0.55": {
+        "macro_f1": 0.9044,
+        "empty_fp": 0,
+        "by_class": {
+          "chu_nhat": {
+            "tp": 295,
+            "fp": 14,
+            "fn": 24,
+            "precision": 0.9547,
+            "recall": 0.9248,
+            "f1": 0.9395
+          },
+          "tam_giac": {
+            "tp": 108,
+            "fp": 3,
+            "fn": 29,
+            "precision": 0.973,
+            "recall": 0.7883,
+            "f1": 0.871
+          },
+          "tru_tron": {
+            "tp": 88,
+            "fp": 3,
+            "fn": 6,
+            "precision": 0.967,
+            "recall": 0.9362,
+            "f1": 0.9514
+          },
+          "vuong": {
+            "tp": 80,
+            "fp": 3,
+            "fn": 24,
+            "precision": 0.9639,
+            "recall": 0.7692,
+            "f1": 0.8556
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.4198552">
+  <test-suite type="TestSuite" id="1016" name="Robot_6DOF_RPi5_Unity_Sim" fullname="Robot_6DOF_RPi5_Unity_Sim" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.419855" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1011" name="HuyRobotics.Sim.PlayModeTests.dll" fullname="C:/Users/Admin/AppData/Local/Temp/g3-unity-15487495/Library/ScriptAssemblies/HuyRobotics.Sim.PlayModeTests.dll" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.412427" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="38392" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1012" name="HuyRobotics" fullname="HuyRobotics" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.411839" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1013" name="Sim" fullname="HuyRobotics.Sim" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.411579" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1014" name="Tests" fullname="HuyRobotics.Sim.Tests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.411343" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1001" name="G3VoiceSafetyTests" fullname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" classname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.410211" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1002" name="DiscardsPendingMotionAcrossEStopReleaseAndArm" fullname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests.DiscardsPendingMotionAcrossEStopReleaseAndArm" methodname="DiscardsPendingMotionAcrossEStopReleaseAndArm" classname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" runstate="Runnable" seed="1958029408" result="Failed" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.344048" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  A pre-E-STOP HTTP reply started sorting after RELEASE + ARM without a fresh command. Intent=phan_loai, result=Accepted, state=Idle
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at HuyRobotics.Sim.Tests.G3VoiceSafetyTests+<DiscardsPendingMotionAcrossEStopReleaseAndArm>d__7.MoveNext () [0x0011d] in C:\Users\Admin\AppData\Local\Temp\g3-unity-15487495\Assets\Tests\PlayMode\G3VoiceSafetyTests.cs:89
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+              </test-case>
+              <test-case id="1003" name="LiveStopDuringSpeechDoesNotWaitForHttp" fullname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests.LiveStopDuringSpeechDoesNotWaitForHttp" methodname="LiveStopDuringSpeechDoesNotWaitForHttp" classname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" runstate="Runnable" seed="676220937" result="Failed" start-time="2026-12-05 06:18:04Z" end-time="2026-12-05 06:18:04Z" duration="0.056744" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Text stop bypassed half-duplex filtering but E-STOP took effect only after the held HTTP reply.
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at HuyRobotics.Sim.Tests.G3VoiceSafetyTests+<LiveStopDuringSpeechDoesNotWaitForHttp>d__8.MoveNext () [0x0011e] in C:\Users\Admin\AppData\Local\Temp\g3-unity-15487495\Assets\Tests\PlayMode\G3VoiceSafetyTests.cs:111
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Saving results to: C:\Users\Admin\Desktop\Robot_6DOF_RPi5_Unity_Sim\04_verification\G3-voice-safety.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

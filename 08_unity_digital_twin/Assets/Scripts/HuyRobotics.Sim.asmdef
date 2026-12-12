@@ -1,0 +1,7 @@
+{
+  "name": "HuyRobotics.Sim",
+  "rootNamespace": "HuyRobotics.Sim",
+  "references": [
+    "UnityEngine.UI"
+  ]
+}

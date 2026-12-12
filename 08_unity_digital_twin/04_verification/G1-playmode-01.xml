@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 05:48:40Z" end-time="2026-12-05 05:48:45Z" duration="4.7426115">
+  <test-suite type="TestSuite" id="1011" name="Robot_6DOF_RPi5_Unity_Sim" fullname="Robot_6DOF_RPi5_Unity_Sim" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 05:48:40Z" end-time="2026-12-05 05:48:45Z" duration="4.742612" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1006" name="HuyRobotics.Sim.PlayModeTests.dll" fullname="C:/Users/Admin/Desktop/Robot_6DOF_RPi5_Unity_Sim/Library/ScriptAssemblies/HuyRobotics.Sim.PlayModeTests.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 05:48:40Z" end-time="2026-12-05 05:48:45Z" duration="4.736640" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15524" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1007" name="HuyRobotics" fullname="HuyRobotics" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 05:48:40Z" end-time="2026-12-05 05:48:45Z" duration="4.736334" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1008" name="Sim" fullname="HuyRobotics.Sim" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 05:48:40Z" end-time="2026-12-05 05:48:45Z" duration="4.736208" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1009" name="Tests" fullname="HuyRobotics.Sim.Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 05:48:40Z" end-time="2026-12-05 05:48:45Z" duration="4.736092" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="MainSimulationSmokeTests" fullname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" classname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 05:48:40Z" end-time="2026-12-05 05:48:45Z" duration="4.735256" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1004" name="ResetDuringGripAndStopDuringSortClearOldJobsAndInput" fullname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests.ResetDuringGripAndStopDuringSortClearOldJobsAndInput" methodname="ResetDuringGripAndStopDuringSortClearOldJobsAndInput" classname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" runstate="Runnable" seed="223574938" result="Passed" start-time="2026-12-05 05:48:40Z" end-time="2026-12-05 05:48:41Z" duration="0.458197" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="ScenePicksRequestedBlockAndPlacesItExactlyOnce" fullname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests.ScenePicksRequestedBlockAndPlacesItExactlyOnce" methodname="ScenePicksRequestedBlockAndPlacesItExactlyOnce" classname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" runstate="Runnable" seed="1256942995" result="Passed" start-time="2026-12-05 05:48:41Z" end-time="2026-12-05 05:48:41Z" duration="0.392929" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="SceneSortsPhysicalInventoryAcrossAllFourBins" fullname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests.SceneSortsPhysicalInventoryAcrossAllFourBins" methodname="SceneSortsPhysicalInventoryAcrossAllFourBins" classname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" runstate="Runnable" seed="1009607383" result="Passed" start-time="2026-12-05 05:48:41Z" end-time="2026-12-05 05:48:45Z" duration="3.806356" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="SensorCountsWrongBlockOnceAcrossMultipleCollidersAndReentry" fullname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests.SensorCountsWrongBlockOnceAcrossMultipleCollidersAndReentry" methodname="SensorCountsWrongBlockOnceAcrossMultipleCollidersAndReentry" classname="HuyRobotics.Sim.Tests.MainSimulationSmokeTests" runstate="Runnable" seed="1522176744" result="Passed" start-time="2026-12-05 05:48:45Z" end-time="2026-12-05 05:48:45Z" duration="0.069081" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:\Users\Admin\Desktop\Robot_6DOF_RPi5_Unity_Sim\04_verification\G1-playmode-01.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

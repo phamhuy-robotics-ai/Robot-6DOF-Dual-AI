@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:33Z" duration="0.6765298">
+  <test-suite type="TestSuite" id="1020" name="Robot_6DOF_RPi5_Unity_Sim" fullname="Robot_6DOF_RPi5_Unity_Sim" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:33Z" duration="0.676530" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1015" name="HuyRobotics.Sim.PlayModeTests.dll" fullname="C:/Users/Admin/AppData/Local/Temp/g3-recheck-3b258f3a/Library/ScriptAssemblies/HuyRobotics.Sim.PlayModeTests.dll" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:33Z" duration="0.670182" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="40588" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1016" name="HuyRobotics" fullname="HuyRobotics" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:33Z" duration="0.669571" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1017" name="Sim" fullname="HuyRobotics.Sim" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:33Z" duration="0.669344" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1018" name="Tests" fullname="HuyRobotics.Sim.Tests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:33Z" duration="0.669074" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="G3VoiceSafetyTests" fullname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" classname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:33Z" duration="0.667732" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="DiscardsPendingMotionAcrossEStopReleaseAndArm" fullname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests.DiscardsPendingMotionAcrossEStopReleaseAndArm" methodname="DiscardsPendingMotionAcrossEStopReleaseAndArm" classname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" runstate="Runnable" seed="652316024" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:32Z" duration="0.504494" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+[VOICE] Hủy phản hồi HTTP cũ (trước sự kiện E-STOP/ARM)
+]]></output>
+              </test-case>
+              <test-case id="1004" name="DiscardsPendingMotionAfterAcknowledgedOff" fullname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests.DiscardsPendingMotionAfterAcknowledgedOff" methodname="DiscardsPendingMotionAfterAcknowledgedOff" classname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" runstate="Runnable" seed="302181860" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:32Z" duration="0.060803" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+[VOICE] Hủy phản hồi HTTP cũ (trước sự kiện E-STOP/ARM)
+]]></output>
+              </test-case>
+              <test-case id="1005" name="DiscardsPendingMotionAfterReset" fullname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests.DiscardsPendingMotionAfterReset" methodname="DiscardsPendingMotionAfterReset" classname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" runstate="Runnable" seed="1713618536" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:32Z" duration="0.049449" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+[VOICE] Hủy phản hồi HTTP cũ (trước sự kiện E-STOP/ARM)
+]]></output>
+              </test-case>
+              <test-case id="1003" name="LiveStopDuringSpeechDoesNotWaitForHttp" fullname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests.LiveStopDuringSpeechDoesNotWaitForHttp" methodname="LiveStopDuringSpeechDoesNotWaitForHttp" classname="HuyRobotics.Sim.Tests.G3VoiceSafetyTests" runstate="Runnable" seed="1720394137" result="Passed" start-time="2026-12-05 06:27:32Z" end-time="2026-12-05 06:27:33Z" duration="0.044192" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Saving results to: C:\Users\Admin\Desktop\Robot_6DOF_RPi5_Unity_Sim\04_verification\G3-recheck-independent-voice.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

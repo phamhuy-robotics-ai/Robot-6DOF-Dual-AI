@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "com.unity.test-framework": "1.7.0",
+    "com.unity.textmeshpro": "5.0.0",
+    "com.unity.ugui": "2.5.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+# Lightweight dependencies for Unity 6 Local AI Bridge (127.0.0.1:8765)
+# Server uses Python stdlib http.server (no FastAPI/uvicorn required).
+numpy>=1.26.0
+opencv-python>=4.9.0
+# Optional: preferred ONNX backend when available for your Python version
+# (if omitted, bridge automatically runs wrist_seg_v2.onnx via OpenCV DNN CPU)
+# onnxruntime>=1.18.0
