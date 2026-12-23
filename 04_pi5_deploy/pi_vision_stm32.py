@@ -50,6 +50,8 @@ class SimpleSTM32Link:
     def send(self, line: str) -> str:
         wire = (line.strip() + "\n").encode("ascii")
         with self.lock:
+            if self.ser.in_waiting:
+                self.ser.reset_input_buffer()
             self.ser.write(wire)
             self.ser.flush()
             raw = self.ser.readline()

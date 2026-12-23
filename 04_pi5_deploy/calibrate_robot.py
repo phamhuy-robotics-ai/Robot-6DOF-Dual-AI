@@ -46,8 +46,8 @@ def main():
         "observe": [90, 90, 90, 90, 90, 120],
         "grip_open": 120,
         "grip_close": 35,
-        "lift_j2_delta": -22,
-        "lift_j3_delta": 15,
+        "lift_j2_delta": 18,
+        "lift_j3_delta": -10,
         "corners": {},
         "bins": {},
     }

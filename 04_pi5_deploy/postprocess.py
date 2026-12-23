@@ -154,7 +154,7 @@ def classify_hsv_colors(frame_bgr: np.ndarray) -> np.ndarray:
     hue, sat, val = cv2.split(hsv)
     color = np.zeros(hue.shape, dtype=np.uint8)
 
-    is_red = ((hue <= 15) | (hue >= 155)) & (sat >= 80) & (val >= 40)
+    is_red = ((hue <= 16) | (hue >= 152)) & (sat >= 65) & (val >= 36)
     is_yellow = (hue >= 16) & (hue <= 37) & (sat >= 85) & (val >= 70)
     is_white = (val >= 130) & (
         (sat <= 80)
@@ -307,6 +307,7 @@ def decode_and_extract_fast(
         total_pixels = max(1, int(votes.sum()))
         frac_total = float(votes[best_c]) / total_pixels
         frac_valid = float(votes[best_c]) / max(1, colored_pixels)
+        white_inner_frac = float(votes[5]) / total_pixels if len(votes) > 5 else 0.0
         chosen_color = (
             COLORS[best_c]
             if (frac_total >= color_min or (colored_pixels >= 6 and frac_valid >= 0.65 and frac_total >= 0.25))
@@ -321,13 +322,47 @@ def decode_and_extract_fast(
 
         contours_orig = _smooth_roi_contours(valid_logits, box, orig_w, orig_h)
 
+        # Compute exact minimum-area bounding box orientation for horizontal/rotated blocks
+        # grasp_angle_deg in (-90, +90]: 0 deg = narrow side is left-right (ideal parallel jaw fit);
+        # +/-90 deg = long side is horizontal left-right (lying flat sideways -> needs pose adaptation!)
+        rect_cx, rect_cy = grip_x, grip_y
+        short_px = float(min(box[2] - box[0], box[3] - box[1]))
+        long_px = float(max(box[2] - box[0], box[3] - box[1]))
+        grasp_angle_deg = 0.0
+        if contours_orig:
+            biggest = max(contours_orig, key=cv2.contourArea)
+            if len(biggest) >= 5:
+                (rcx, rcy), (rw, rh), r_ang = cv2.minAreaRect(biggest)
+                rect_cx = int(np.clip(round(rcx), 0, orig_w - 1))
+                rect_cy = int(np.clip(round(rcy), 0, orig_h - 1))
+                if rw >= rh:
+                    long_px, short_px = float(rw), float(rh)
+                    narrow_ang = float(r_ang) + 90.0
+                else:
+                    long_px, short_px = float(rh), float(rw)
+                    narrow_ang = float(r_ang)
+                while narrow_ang > 90.0:
+                    narrow_ang -= 180.0
+                while narrow_ang <= -90.0:
+                    narrow_ang += 180.0
+                grasp_angle_deg = narrow_ang
+        aspect_ratio = long_px / max(1.0, short_px)
+        lying_horizontal = bool(aspect_ratio >= 1.25 and abs(grasp_angle_deg) >= 48.0)
+
         objects.append((
             {
                 "shape": shape,
                 "score": round(score, 3),
                 "color": chosen_color,
                 "color_fraction": round(frac_total, 3),
+                "white_inner_frac": round(white_inner_frac, 3),
                 "grip_pixel": [grip_x, grip_y],
+                "rect_center": [rect_cx, rect_cy],
+                "grasp_angle_deg": round(grasp_angle_deg, 1),
+                "short_px": round(short_px, 1),
+                "long_px": round(long_px, 1),
+                "aspect_ratio": round(aspect_ratio, 2),
+                "lying_horizontal": lying_horizontal,
                 "box": list(box),
                 "ambiguous": False,
             },

@@ -133,6 +133,7 @@ namespace HuyRobotics.Sim.Editor
 
             var stage2 = new GameObject(Stage2RootName);
             AIBridgeClient bridgeClient = stage2.AddComponent<AIBridgeClient>();
+            RealPi5SyncClient pi5Sync = stage2.AddComponent<RealPi5SyncClient>();
             WristCameraController wristCam = stage2.AddComponent<WristCameraController>();
             RobotSpeechFeedback speech = stage2.AddComponent<RobotSpeechFeedback>();
             VoiceCommandRouter voice = stage2.AddComponent<VoiceCommandRouter>();
@@ -140,6 +141,7 @@ namespace HuyRobotics.Sim.Editor
             ManualInputController manual = stage2.AddComponent<ManualInputController>();
             SimulationHUDController hud = stage2.AddComponent<SimulationHUDController>();
 
+            pi5Sync.Configure(machine);
             wristCam.Configure(machine, bridgeClient);
             voice.Configure(machine, bridgeClient, speech);
             orbit.Configure(mainCamera, wristCam);

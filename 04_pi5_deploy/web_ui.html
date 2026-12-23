@@ -2,69 +2,95 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Robot 6-DOF Dual-AI • Web Control Station</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Robot 6-DOF">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Robot 6-DOF Dual-AI • Trạm Điều Khiển Học Thuật</title>
 <style>
   :root {
-    --bg: #0b1018;
-    --panel: #131b26;
-    --panel2: #1a2433;
-    --border: #263449;
-    --text: #e6eef8;
-    --muted: #8fa3bc;
-    --accent: #38bdf8;
-    --green: #22c55e;
-    --amber: #f59e0b;
-    --red: #ef4444;
-    --purple: #a855f7;
+    --bg: #f1f5f9;
+    --panel: #ffffff;
+    --panel2: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+    --purple: #7c3aed;
     --radius: 12px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.42;
     min-height: 100vh;
+    touch-action: manipulation;
   }
 
-  /* Top sticky header */
+  /* Sticky Bright App Header */
   header {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: rgba(11, 16, 24, 0.95);
-    backdrop-filter: blur(8px);
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    padding: 10px 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    padding: 8px 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 0.3px;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+    color: #0f172a;
   }
-  .brand span.sub {
+  .brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+  }
+  .role-pill {
     font-size: 12px;
-    font-weight: 500;
-    color: var(--accent);
-    background: rgba(56, 189, 248, 0.12);
-    padding: 2px 8px;
+    font-weight: 700;
+    padding: 5px 10px;
     border-radius: 99px;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    cursor: pointer;
+    border: 1px solid #7dd3fc;
+    background: #e0f2fe;
+    color: #0369a1;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
+  .role-pill.admin {
+    border-color: #86efac;
+    background: #dcfce7;
+    color: #15803d;
+  }
+
   .status-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
     align-items: center;
   }
   .badge {
@@ -73,35 +99,58 @@
     gap: 5px;
     padding: 3px 9px;
     border-radius: 99px;
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
   }
   .badge .dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: #64748b;
   }
-  .badge.ok { color: #bbf7d0; border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.12); }
-  .badge.ok .dot { background: var(--green); box-shadow: 0 0 6px var(--green); }
-  .badge.warn { color: #fde68a; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
-  .badge.warn .dot { background: var(--amber); }
-  .badge.err { color: #fecaca; border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.12); }
-  .badge.err .dot { background: var(--red); }
+  .badge.ok { color: #166534; border-color: #86efac; background: #dcfce7; }
+  .badge.ok .dot { background: #16a34a; }
+  .badge.warn { color: #92400e; border-color: #fcd34d; background: #fef3c7; }
+  .badge.warn .dot { background: #d97706; }
+  .badge.err { color: #991b1b; border-color: #fca5a5; background: #fee2e2; }
+  .badge.err .dot { background: #dc2626; }
 
-  .top-actions { display: flex; gap: 8px; align-items: center; }
+  .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+  /* Banners */
+  .banner-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  .banner-bar.show { display: flex; flex-wrap: wrap; }
+  .banner-readonly {
+    background: #fef3c7;
+    color: #92400e;
+    border-bottom-color: #fcd34d;
+  }
+  .banner-install {
+    background: #e0f2fe;
+    color: #075985;
+    border-bottom-color: #7dd3fc;
+  }
 
   /* Buttons */
   button {
     cursor: pointer;
-    border: 1px solid var(--border);
-    background: var(--panel2);
-    color: var(--text);
-    padding: 8px 12px;
-    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 9px 12px;
+    border-radius: 9px;
     font-weight: 600;
     font-size: 13px;
     transition: all 0.12s ease;
@@ -109,75 +158,86 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
+    min-height: 38px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
-  button:hover { background: #243247; border-color: #3b5272; }
+  button:hover { background: #f1f5f9; border-color: #94a3b8; }
   button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
   button.btn-stop {
-    background: linear-gradient(135deg, #dc2626, #b91c1c);
-    border-color: #f87171;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border-color: #b91c1c;
     color: #fff;
-    font-size: 14px;
-    padding: 9px 16px;
-    box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    font-size: 13.5px;
+    padding: 8px 14px;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
   }
-  button.btn-stop:hover { background: #ef4444; }
+  button.btn-stop:hover { background: #dc2626; color: #fff; }
   button.btn-primary {
     background: linear-gradient(135deg, #0284c7, #0369a1);
-    border-color: #38bdf8;
+    border-color: #0284c7;
     color: #fff;
   }
-  button.btn-primary:hover { background: #0ea5e9; }
+  button.btn-primary:hover { background: #0369a1; color: #fff; }
   button.btn-green {
     background: linear-gradient(135deg, #16a34a, #15803d);
-    border-color: #4ade80;
+    border-color: #15803d;
     color: #fff;
   }
-  button.btn-green:hover { background: #22c55e; }
+  button.btn-green:hover { background: #15803d; color: #fff; }
   button.btn-amber {
-    background: linear-gradient(135deg, #d97706, #b45309);
-    border-color: #fbbf24;
+    background: linear-gradient(135deg, #ea580c, #d97706);
+    border-color: #c2410c;
     color: #fff;
   }
+  button.btn-amber:hover { background: #c2410c; color: #fff; }
   button.btn-purple {
-    background: linear-gradient(135deg, #9333ea, #7e22ce);
-    border-color: #c084fc;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    border-color: #6d28d9;
     color: #fff;
   }
+  button.btn-purple:hover { background: #5b21b6; color: #fff; }
   button.btn-voice {
     width: 100%;
-    padding: 13px 16px;
+    padding: 14px 16px;
     font-size: 15px;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    border-color: #60a5fa;
+    min-height: 50px;
+    background: linear-gradient(135deg, #0284c7, #1d4ed8);
+    border-color: #0369a1;
     color: #fff;
   }
   button.btn-voice.listening {
     background: linear-gradient(135deg, #dc2626, #ea580c);
-    border-color: #fca5a5;
+    border-color: #b91c1c;
     animation: pulse 0.9s infinite;
   }
   @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
-    50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
   }
-  button.btn-sm { padding: 5px 9px; font-size: 12px; }
+  button.btn-sm { padding: 5px 9px; font-size: 12px; min-height: 32px; }
   button.active-toggle {
-    background: rgba(34, 197, 94, 0.22);
-    border-color: var(--green);
-    color: #bbf7d0;
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+    font-weight: 700;
   }
 
-  /* Main layout */
+  /* Main Responsive Layout */
   .main-grid {
     display: grid;
-    grid-template-columns: minmax(340px, 1.15fr) minmax(360px, 1fr);
+    grid-template-columns: minmax(340px, 1.12fr) minmax(375px, 1fr);
     gap: 14px;
-    padding: 14px 16px 28px;
+    padding: 12px 14px 28px;
     max-width: 1520px;
     margin: 0 auto;
   }
-  @media (max-width: 980px) {
-    .main-grid { grid-template-columns: 1fr; }
+  @media (min-width: 981px) {
+    .left-col {
+      position: sticky;
+      top: 58px;
+      align-self: start;
+    }
   }
 
   .card {
@@ -185,28 +245,30 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 13px;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
   .card-title {
-    font-size: 13px;
+    font-size: 12.5px;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--accent);
-    font-weight: 700;
-    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+    color: #0369a1;
+    font-weight: 800;
+    margin-bottom: 9px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
-  /* Camera feed */
+  /* Camera Feed */
   .cam-wrap {
     position: relative;
-    background: #05080d;
+    background: #0f172a;
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid var(--border);
+    border: 1.5px solid #94a3b8;
     aspect-ratio: 4 / 3;
     cursor: crosshair;
   }
@@ -223,7 +285,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin-top: 9px;
+    margin-top: 8px;
     font-size: 12px;
     color: var(--muted);
   }
@@ -232,95 +294,137 @@
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 8px;
-    min-height: 24px;
+    min-height: 22px;
   }
   .det-chip {
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #bae6fd;
-    padding: 2px 8px;
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    color: #075985;
+    padding: 3px 9px;
     border-radius: 6px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
   }
   .note-bar {
     margin-top: 8px;
-    padding: 7px 10px;
-    background: var(--panel2);
-    border-left: 3px solid var(--accent);
+    padding: 8px 11px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid var(--accent);
     border-radius: 6px;
-    font-size: 13px;
-    color: #dbeafe;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0c4a6e;
   }
 
-  /* Tabs */
+  /* Desktop Tabs */
   .tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
   }
   .tab-btn {
-    padding: 10px 8px;
-    background: var(--panel);
+    padding: 9px 6px;
+    background: #ffffff;
     border: 1px solid var(--border);
-    color: var(--muted);
+    color: #475569;
     font-weight: 700;
+    font-size: 12.5px;
     border-radius: 10px;
   }
   .tab-btn.active {
-    background: rgba(56, 189, 248, 0.16);
-    border-color: var(--accent);
-    color: #fff;
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0369a1;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.14);
   }
+  .tab-btn.locked-tab { color: #64748b; }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
 
-  /* Grids & Controls */
+  /* Mobile Bottom Navigation Bar */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .mnav-btn {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 4px;
+    min-height: 50px;
+    font-size: 11px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #475569;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .mnav-btn .ico { font-size: 18px; line-height: 1.1; }
+  .mnav-btn.active {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    color: #0369a1;
+  }
+
+  /* Grids & Inputs */
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
 
-  select, input[type="text"], input[type="number"] {
-    background: var(--panel2);
-    color: var(--text);
-    border: 1px solid var(--border);
+  select, input[type="text"], input[type="number"], input[type="password"] {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
     padding: 7px 10px;
-    font-size: 13px;
+    font-size: 13.5px;
     outline: none;
+    min-height: 38px;
   }
-  select:focus, input:focus { border-color: var(--accent); }
+  select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15); }
 
-  /* Joint slider rows */
+  /* Joint Sliders */
   .joint-row {
     display: grid;
-    grid-template-columns: 145px 38px 1fr 38px 46px;
+    grid-template-columns: 132px 42px 1fr 42px 46px;
     align-items: center;
     gap: 6px;
-    padding: 6px 0;
-    border-bottom: 1px solid rgba(38, 52, 73, 0.55);
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
   }
   .joint-row:last-child { border-bottom: none; }
-  .joint-name { font-size: 12.5px; font-weight: 600; color: #cbd5e1; }
+  .joint-name { font-size: 12.5px; font-weight: 700; color: #1e293b; }
   .joint-val {
     text-align: right;
     font-family: ui-monospace, Consolas, monospace;
-    font-weight: 700;
-    color: var(--accent);
-    font-size: 13px;
+    font-weight: 800;
+    color: #0284c7;
+    font-size: 13.5px;
   }
   input[type="range"] {
     width: 100%;
     accent-color: var(--accent);
     cursor: pointer;
+    height: 24px;
   }
 
-  /* Calibration step cards */
+  /* Calib & Admin cards */
   .step-box {
-    background: var(--panel2);
-    border: 1px solid var(--border);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 9px;
     padding: 10px;
     margin-bottom: 9px;
@@ -332,34 +436,251 @@
     margin-bottom: 6px;
     font-weight: 700;
     font-size: 13px;
+    color: #0f172a;
   }
-  .step-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .step-hint { font-size: 12px; color: #475569; margin-bottom: 8px; }
   .calib-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
     padding: 5px 0;
-    border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    border-top: 1px dashed #cbd5e1;
     font-size: 12px;
+    flex-wrap: wrap;
   }
   .calib-val {
     font-family: ui-monospace, Consolas, monospace;
-    color: #93c5fd;
+    color: #0369a1;
+    font-weight: 600;
     font-size: 11.5px;
   }
-
-  /* Log console */
-  .log-box {
-    background: #060a10;
-    border: 1px solid var(--border);
+  .warn-box {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
     border-radius: 8px;
     padding: 8px 10px;
-    height: 155px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .warn-box.show { display: flex; }
+  .warn-box.danger {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+  .tip-box {
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    color: #075985;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .corner-card {
+    padding: 7px 0;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .corner-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .corner-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+  }
+  .pill-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-weight: 600;
+  }
+  .pill-mini.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .pill-mini.warn { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+  .cam-pick-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    background: #e0f2fe;
+    border: 2px solid #0284c7;
+    color: #075985;
+    font-size: 13px;
+    font-weight: 700;
+    animation: pulseGlow 1.4s infinite;
+  }
+  .cam-pick-banner.show { display: flex; }
+  .cam-wrap.picking {
+    border: 2.5px solid #0284c7;
+    box-shadow: 0 0 16px rgba(2, 132, 199, 0.35);
+    cursor: crosshair !important;
+  }
+  .cam-cursor-tag {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid #0284c7;
+    color: #0f172a;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    z-index: 5;
+  }
+  .cam-guides {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+    z-index: 4;
+  }
+  .cam-wrap.picking .cam-guides { display: block; }
+  .cam-guide-lbl {
+    position: absolute;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px dashed rgba(255, 255, 255, 0.7);
+    color: #f8fafc;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .cam-guide-lbl.active-q {
+    background: #0284c7;
+    border: 1.5px solid #ffffff;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(2, 132, 199, 0.85);
+  }
+  .fk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .fk-cell {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+  }
+  .fk-cell .lbl { font-size: 10.5px; color: #64748b; font-weight: 600; display: block; }
+  .fk-cell .val {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0369a1;
+  }
+  .dh-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+    margin-top: 6px;
+    background: #ffffff;
+  }
+  .dh-table th, .dh-table td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    text-align: right;
+    color: #0f172a;
+  }
+  .dh-table th { background: #e0f2fe; color: #0369a1; text-align: center; font-weight: 700; }
+  .dh-table td:first-child { text-align: left; color: #1e293b; font-weight: 600; }
+  .pid-canvas {
+    width: 100%;
+    height: 98px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    display: block;
+    margin-top: 6px;
+  }
+  .mode-switch {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin: 7px 0 5px;
+  }
+  .mode-pill {
+    padding: 5px 6px;
+    min-height: 30px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 7px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+  }
+  .mode-pill.active {
+    background: #0284c7;
+    border-color: #0369a1;
+    color: #ffffff;
+  }
+  .metric-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .metric-chip {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 6px;
+    text-align: center;
+    font-size: 10.5px;
+    color: #475569;
+  }
+  .metric-chip strong {
+    display: block;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    color: #0f172a;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.30); }
+    50% { box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.06); }
+  }
+
+  .log-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    height: 150px;
     overflow-y: auto;
     font-family: ui-monospace, Consolas, monospace;
     font-size: 11.5px;
-    color: #94a3b8;
+    color: #1e293b;
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -368,12 +689,140 @@
 
   .voice-box {
     padding: 8px 10px;
-    background: #0d1624;
-    border: 1px solid var(--border);
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
     border-radius: 8px;
     margin-top: 8px;
     font-size: 12.5px;
-    color: #fde68a;
+    font-weight: 600;
+    color: #0369a1;
+  }
+
+  .client-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    font-size: 12.5px;
+    margin-bottom: 5px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    max-width: 400px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+    color: #0f172a;
+  }
+  .modal-card.light-qr {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+    text-align: center;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 800;
+    font-size: 16px;
+    color: #0f172a;
+  }
+  .pin-display {
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 10px;
+    font-family: ui-monospace, Consolas, monospace;
+    background: #f8fafc;
+    border: 1.5px solid #94a3b8;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+    min-height: 54px;
+    color: #0284c7;
+  }
+  .pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pin-pad button {
+    min-height: 48px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 10px;
+  }
+  .qr-frame {
+    display: inline-block;
+    padding: 10px;
+    background: #fff;
+    border: 2px solid #0f172a;
+    border-radius: 14px;
+    margin: 8px 0 12px;
+  }
+  .qr-frame img { width: 220px; height: 220px; display: block; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 120;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid var(--accent);
+    padding: 10px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 92vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive Mobile Optimization */
+  @media (max-width: 980px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+      padding: 10px 10px 84px;
+      gap: 10px;
+    }
+    .tabs { display: none; }
+    .mobile-nav { display: grid; }
+    .desktop-only { display: none !important; }
+    header { padding: 8px 10px; }
+    .status-bar { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+    .badge { flex-shrink: 0; }
+    .joint-row { grid-template-columns: 105px 40px 1fr 40px 42px; gap: 5px; }
+    .joint-name { font-size: 11.5px; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    button { min-height: 42px; }
   }
 </style>
 </head>
@@ -381,95 +830,116 @@
 
 <header>
   <div class="brand">
-    <span>🤖 ROBOT 6-DOF DUAL-AI</span>
-    <span class="sub">Pi 5 Control Station</span>
+    <img src="/icon-192.png" alt="Logo">
+    <span>ROBOT 6-DOF AI</span>
+    <span id="b-online" class="badge ok" title="Số thiết bị đang kết nối">👥 1</span>
   </div>
   <div class="status-bar">
     <span id="b-stm32" class="badge"><span class="dot"></span>STM32</span>
-    <span id="b-pca" class="badge"><span class="dot"></span>PCA9685</span>
-    <span id="b-ps2" class="badge"><span class="dot"></span>PS2</span>
     <span id="b-cam" class="badge"><span class="dot"></span>CAM</span>
     <span id="b-mic" class="badge"><span class="dot"></span>MIC</span>
-    <span id="b-spk" class="badge"><span class="dot"></span>LOA</span>
     <span id="b-cal" class="badge"><span class="dot"></span>CALIB</span>
-    <span id="b-safe" class="badge ok"><span class="dot"></span>❄️ SERVO OFF</span>
+    <span id="b-safe" class="badge ok"><span class="dot"></span>❄️ OFF</span>
   </div>
   <div class="top-actions">
-    <button class="btn-amber" onclick="cmd('OFF')" title="Thả lực toàn bộ 6 servo (Phím 0)">🔓 Thả lực (OFF)</button>
-    <button class="btn-stop" onclick="cmd('STOP')" title="Phanh khẩn cấp (Phím Space)">🛑 DỪNG (STOP)</button>
+    <button id="btn-role" class="role-pill" onclick="onRoleClick()">👤 Khách • Mở PIN 🔒</button>
+    <button class="btn-sm btn-primary" onclick="openQRModal()">📱 Mã QR</button>
+    <button class="btn-sm btn-green" onclick="cmd('HOLD')" title="Khóa giữ lực ngay lập tức cả 6 khớp chống xụi">🔒 Giữ lực</button>
+    <button class="btn-sm btn-amber" onclick="cmd('OFF')" title="Thả lực toàn bộ 6 servo">🔓 Thả</button>
+    <button class="btn-stop" onclick="cmd('STOP')" title="Dừng khẩn cấp (Phím Space)">🛑 STOP</button>
   </div>
 </header>
 
+<div id="readonly-banner" class="banner-bar banner-readonly">
+  <span>👀 Quản trị viên đang bật <strong>Chế độ Chỉ Xem</strong> — bạn vẫn xem camera AI trực tiếp &amp; bấm 🛑 STOP được.</span>
+  <button class="btn-sm btn-primary" onclick="openPinModal()">🔓 Mở khóa Admin</button>
+</div>
+
+<div id="install-banner" class="banner-bar banner-install">
+  <span id="install-text">📲 Cài thành App lên điện thoại để mở toàn màn hình, kết nối 1 chạm!</span>
+  <div class="row">
+    <button id="btn-install-now" class="btn-sm btn-primary" onclick="triggerInstall()">Cài ngay</button>
+    <button class="btn-sm" onclick="dismissInstall()">Để sau</button>
+  </div>
+</div>
+
 <div class="main-grid">
-  <!-- LEFT COLUMN: LIVE CAMERA + VISION CONTROLS + LOG CONSOLE -->
-  <div>
+  <!-- LEFT COLUMN: LIVE CAMERA AI -->
+  <div class="left-col">
     <div class="card">
       <div class="card-title">
-        <span>📷 Camera Cổ Tay (WristSegNet v2 ONNX)</span>
-        <span id="fps-lbl" style="color:#4ade80; font-family:monospace;">-- FPS</span>
+        <span>📷 Camera Cổ Tay (WristSegNet v2)</span>
+        <span id="fps-lbl" style="color:#15803d; font-family:monospace; font-weight:800;">-- FPS</span>
       </div>
-      <div class="cam-wrap" id="cam-wrap" title="Click chuột lên ảnh để chọn tọa độ góc khay C1..C4 khi Calibrate">
+      <div id="cam-pick-banner" class="cam-pick-banner">
+        <span id="cam-pick-txt">🎯 Click trực tiếp lên ảnh camera để chấm C1</span>
+        <button class="btn-sm" onclick="cancelPickWizard()">Hủy</button>
+      </div>
+      <div class="cam-wrap" id="cam-wrap" title="Chế độ Admin: Click lên ảnh để chấm tọa độ góc C1..C4">
         <img id="cam-img" src="/video_feed" alt="Live Camera Feed">
+        <div class="cam-guides" id="cam-guides">
+          <span id="gq-C1" class="cam-guide-lbl" style="top:12%;left:6%;">↖ C1 (Xa–Trái)</span>
+          <span id="gq-C2" class="cam-guide-lbl" style="top:12%;right:6%;">C2 (Xa–Phải) ↗</span>
+          <span id="gq-C3" class="cam-guide-lbl" style="bottom:10%;right:6%;">C3 (Gần–Phải) ↘</span>
+          <span id="gq-C4" class="cam-guide-lbl" style="bottom:10%;left:6%;">↙ C4 (Gần–Trái)</span>
+        </div>
+        <div id="cam-cursor-tag" class="cam-cursor-tag">x=0, y=0</div>
       </div>
       <div class="cam-meta">
-        <span>Tâm click: <strong id="click-lbl" style="color:#fde047;">[320, 240]</strong></span>
-        <div class="row">
-          <label style="display:flex;align-items:center;gap:4px;">
-            Ngưỡng AI:
-            <input id="thr-slider" type="range" min="0.40" max="0.90" step="0.02" value="0.72" style="width:76px;" onchange="setVision()">
-            <span id="thr-val" style="font-family:monospace;color:#fff;">0.72</span>
-          </label>
-          <button id="btn-flip180" class="btn-sm" onclick="toggleFlip180()">🔄 Lật 180°</button>
-          <button id="btn-spk-toggle" class="btn-sm active-toggle" onclick="toggleSpeaker()">🔊 Loa: BẬT</button>
-        </div>
+        <span>Tâm chọn: <strong id="click-lbl" style="color:#0369a1;">[320, 240]</strong></span>
+        <span id="busy-lbl" style="color:#c2410c;font-weight:700;"></span>
       </div>
       <div class="det-list" id="det-list"></div>
       <div class="note-bar" id="note-bar">Đang kết nối Raspberry Pi 5...</div>
     </div>
 
-    <div class="card">
+    <!-- Desktop Logs Card (Admin Console) -->
+    <div class="card desktop-only" id="desktop-log-card">
       <div class="card-title">
-        <span>📟 Nhật ký hệ thống & Lệnh STM32 trực tiếp</span>
-        <button class="btn-sm" onclick="sendRaw('STATUS')">🔍 STATUS</button>
+        <span>📟 Nhật ký hoạt động</span>
+        <button id="btn-status-raw" class="btn-sm" onclick="sendRaw('STATUS')">🔍 STATUS</button>
       </div>
       <div class="log-box" id="log-box"></div>
-      <div class="raw-row">
-        <input id="raw-input" type="text" placeholder="Gõ lệnh STM32 (VD: 1 90, SPEED 5, ALL 90 90 90 90 90 120, OFF)" onkeydown="if(event.key==='Enter')sendRawInput()">
+      <div class="raw-row" id="raw-cmd-row" style="display:none;">
+        <input id="raw-input" type="text" placeholder="Lệnh STM32 (Admin): 1 90, SPEED 5, STATUS, OFF" onkeydown="if(event.key==='Enter')sendRawInput()">
         <button class="btn-primary btn-sm" onclick="sendRawInput()">Gửi</button>
       </div>
     </div>
   </div>
 
-  <!-- RIGHT COLUMN: 3-TAB FULL WORKFLOW -->
+  <!-- RIGHT COLUMN: 4-TAB APP WORKFLOW -->
   <div>
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('control', this)">🎮 Điều khiển & AI</button>
-      <button class="tab-btn" onclick="switchTab('calib', this)">📐 Calibrate (5 bước)</button>
-      <button class="tab-btn" onclick="switchTab('diag', this)">🛡️ Bảo vệ & Kiểm tra</button>
+      <button class="tab-btn active" data-tab="ai" onclick="switchTab('ai')">🤖 AI &amp; Lệnh</button>
+      <button class="tab-btn" data-tab="manual" onclick="switchTab('manual')">🕹️ 6 Khớp</button>
+      <button class="tab-btn locked-tab" data-tab="calib" onclick="switchTab('calib')"><span class="lock-ic">🔒</span> Calib</button>
+      <button class="tab-btn locked-tab" data-tab="admin" onclick="switchTab('admin')"><span class="lock-ic">🔒</span> Quản trị</button>
     </div>
 
-    <!-- TAB 1: CONTROL & DUAL AI -->
-    <div id="tab-control" class="tab-pane active">
-      <!-- VOICE AI -->
+    <!-- TAB 1: GUEST AI & QUICK COMMANDS -->
+    <div id="tab-ai" class="tab-pane active">
       <div class="card">
         <div class="card-title">
-          <span>🎙️ Điều khiển Giọng nói (VoiceCmdNet v1 Offline)</span>
-          <select id="voice-mode" onchange="cmd('SET_VOICE_MODE', {mode: this.value})" style="padding:3px 8px;font-size:12px;">
-            <option value="ptt">Chế độ: Bấm nút (PTT)</option>
-            <option value="both">Bấm nút + Tự nghe (VAD)</option>
-            <option value="vad">Chỉ tự nghe (VAD)</option>
-          </select>
+          <span>🎙️ Giọng nói Tiếng Việt (VoiceCmdNet v1)</span>
+          <span id="voice-mode-lbl" style="font-size:11.5px;color:#15803d;font-weight:700;text-transform:none;">Tự nghe liên tục</span>
         </div>
-        <button id="btn-ptt" class="btn-voice" onclick="cmd('VOICE_PTT')">🎤 Bấm để nói lệnh tiếng Việt (2.5 giây) [Phím V]</button>
-        <div class="voice-box" id="voice-banner">Sẵn sàng...</div>
+        <div class="grid-2" style="margin-bottom:7px;">
+          <button id="btn-voice-auto" class="active-toggle" style="min-height:46px;font-size:13.5px;" onclick="toggleContinuousVoice()">🟢 Tự nghe liên tục: BẬT</button>
+          <button id="btn-ptt" class="btn-voice" style="min-height:46px;padding:10px 12px;font-size:13.5px;" onclick="cmd('VOICE_PTT')">🎤 Nói ngay (2.5s)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;color:#475569;">
+          <span>Mức Mic:</span>
+          <div style="flex:1;height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;position:relative;">
+            <div id="mic-meter-fill" style="height:100%;width:0%;background:#16a34a;transition:width 0.12s;"></div>
+            <div id="mic-meter-thr" style="position:absolute;top:0;bottom:0;left:25%;width:2px;background:#dc2626;" title="Ngưỡng tự kích hoạt nhận lệnh"></div>
+          </div>
+          <span id="mic-rms-lbl" style="font-family:monospace;min-width:44px;text-align:right;">0.000</span>
+        </div>
+        <div class="voice-box" id="voice-banner" style="margin-top:0;">Sẵn sàng...</div>
       </div>
 
-      <!-- AUTO PICK & SORT -->
       <div class="card">
-        <div class="card-title">
-          <span>🤖 Tự động Gắp vật & Phân loại</span>
-          <span id="busy-lbl" style="color:#fbbf24;font-size:12px;"></span>
-        </div>
+        <div class="card-title"><span>🤖 Gắp vật &amp; Phân loại tự động</span></div>
         <div class="grid-2" style="margin-bottom:8px;">
           <select id="sel-shape">
             <option value="all">Hình: Tất cả</option>
@@ -491,17 +961,40 @@
           <button class="btn-green" onclick="pickSelected()">🎯 Gắp vật đã chọn</button>
           <button class="btn-purple" onclick="cmd('SORT_ALL')">♻️ Phân loại tất cả</button>
         </div>
-        <div class="grid-4">
-          <button id="btn-track" onclick="toggleTrack()">👁️ Bám vật</button>
-          <button onclick="cmd('FLIP_BASE')">🔄 Đảo đế</button>
+        <div class="grid-3">
+          <button id="btn-track" onclick="toggleTrack()">👁️ Bám 6 khớp</button>
           <button class="btn-primary" onclick="cmd('HOME')">🏠 Về gốc</button>
           <button onclick="cmd('OBSERVE')">👀 Nhìn khay</button>
         </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding:5px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;font-size:12px;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#0f172a;">
+            <input id="chk-track-autopick" type="checkbox" checked onchange="cmd('SET_TRACK_AUTO_PICK', {enabled: this.checked})">
+            🤖 Vật đứng yên 1.6s → Tự động tiến tới GẮP
+          </label>
+          <span id="track-lock-lbl" style="font-family:monospace;font-weight:700;color:#15803d;"></span>
+        </div>
+        <div style="margin-top:9px;padding-top:8px;border-top:1px dashed #cbd5e1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#334155;font-weight:700;">
+            <span>📈 So sánh Điều khiển Thị giác Vòng kín (Kalman + IBVS):</span>
+            <span id="pid-live-lbl" style="font-family:monospace;color:#0369a1;">e = 0 px | u = 0.00°</span>
+          </div>
+          <div class="mode-switch">
+            <button id="mbtn-fuzzy_pid" class="mode-pill active" onclick="setCtrlMode('fuzzy_pid')">🧠 Fuzzy-PID (49 luật)</button>
+            <button id="mbtn-pid" class="mode-pill" onclick="setCtrlMode('pid')">📐 PID Kinh điển</button>
+            <button id="mbtn-smc" class="mode-pill" onclick="setCtrlMode('smc')">⚡ Trượt KSMC</button>
+          </div>
+          <canvas id="pid-chart" class="pid-canvas" width="440" height="98"></canvas>
+          <div class="metric-strip">
+            <div class="metric-chip">RMSE<strong id="m-rmse">0.0 px</strong></div>
+            <div class="metric-chip">Sai số xác lập<strong id="m-ess">0.0 px</strong></div>
+            <div class="metric-chip">Độ vọt lố<strong id="m-os">0.0%</strong></div>
+            <div class="metric-chip">T.gian xác lập<strong id="m-ts">0.00 s</strong></div>
+          </div>
+        </div>
       </div>
 
-      <!-- QUICK VOICE-EQUIVALENT COMMANDS -->
       <div class="card">
-        <div class="card-title"><span>⚡ Lệnh nhanh (bấm như ra lệnh giọng nói)</span></div>
+        <div class="card-title"><span>⚡ Lệnh điều khiển nhanh</span></div>
         <div class="grid-4">
           <button onclick="simVoice('sang_trai')">⬅ Sang trái</button>
           <button onclick="simVoice('sang_phai')">➡ Sang phải</button>
@@ -513,96 +1006,267 @@
           <button class="btn-amber" onclick="cmd('CLOSE_GRIP')">✊ Đóng kẹp</button>
         </div>
       </div>
+    </div>
 
-      <!-- 6-DOF MANUAL SLIDERS -->
+    <!-- TAB 2: GUEST 6-DOF MANUAL CONTROL + DH FORWARD/INVERSE KINEMATICS -->
+    <div id="tab-manual" class="tab-pane">
+      <div class="card" style="border-color: #7dd3fc;">
+        <div class="card-title">
+          <span>📐 Động học Thuận Denavit–Hartenberg (TCP Thực)</span>
+          <button class="btn-sm" onclick="toggleDhTable()">Bảng DH</button>
+        </div>
+        <div class="fk-grid">
+          <div class="fk-cell"><span class="lbl">X (Tiến/Lùi)</span><span id="fk-x" class="val">-- mm</span></div>
+          <div class="fk-cell"><span class="lbl">Y (Trái/Phải)</span><span id="fk-y" class="val">-- mm</span></div>
+          <div class="fk-cell"><span class="lbl">Z (Độ cao)</span><span id="fk-z" class="val">-- mm</span></div>
+          <div class="fk-cell"><span class="lbl">Bán kính R</span><span id="fk-r" class="val">-- mm</span></div>
+          <div class="fk-cell"><span class="lbl">Góc Pitch</span><span id="fk-p" class="val">--°</span></div>
+          <div class="fk-cell"><span class="lbl">Yoshikawa w(q)</span><span id="fk-w" class="val">--</span></div>
+        </div>
+        <div id="dh-wrap" style="display:none;">
+          <table class="dh-table">
+            <thead><tr><th>Khâu i</th><th>θᵢ (°)</th><th>dᵢ (mm)</th><th>aᵢ (mm)</th><th>αᵢ (°)</th></tr></thead>
+            <tbody id="dh-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">
-          <span>🎛️ Điều khiển thủ công 6 khớp (Manual 6-DOF)</span>
-          <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;text-transform:none;">
-            Tốc độ an toàn:
-            <input id="spd-slider" type="range" min="1" max="12" value="3" style="width:72px;" onchange="cmd('SPEED', {value: +this.value})">
+          <span>🕹️ Điều khiển 6 khớp (Không gian khớp q)</span>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#334155;text-transform:none;">
+            Tốc độ:
+            <input id="spd-slider" type="range" min="1" max="12" value="3" style="width:76px;" onchange="cmd('SPEED', {value: +this.value})">
             <span id="spd-val" style="color:var(--accent);font-family:monospace;">3</span>
           </label>
         </div>
         <div id="joints-container"></div>
+        <div class="grid-3" style="margin-top:10px;">
+          <button class="btn-primary" onclick="cmd('HOME')">🏠 Về 90°</button>
+          <button class="btn-green" onclick="cmd('OPEN_GRIP')">👐 Mở kẹp</button>
+          <button class="btn-amber" onclick="cmd('OFF')">🔓 Thả lực</button>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: #c4b5fd;">
+        <div class="card-title">
+          <span style="color:#6d28d9;">🧮 Động học Nghịch (Cartesian IK + Quỹ đạo bậc 5)</span>
+          <button class="btn-sm" onclick="fillIkFromFk()">📍 Lấy từ FK</button>
+        </div>
+        <div class="grid-4" style="margin-bottom:8px;">
+          <label style="font-size:11px;color:var(--muted);">X (mm)<input id="ik-x" type="number" value="210" style="width:100%;margin-top:2px;"></label>
+          <label style="font-size:11px;color:var(--muted);">Y (mm)<input id="ik-y" type="number" value="0" style="width:100%;margin-top:2px;"></label>
+          <label style="font-size:11px;color:var(--muted);">Z (mm)<input id="ik-z" type="number" value="120" style="width:100%;margin-top:2px;"></label>
+          <label style="font-size:11px;color:var(--muted);">Pitch (°)<input id="ik-pitch" type="number" value="-45" style="width:100%;margin-top:2px;"></label>
+        </div>
+        <div class="grid-2">
+          <button class="btn-sm btn-primary" onclick="solveIk(false)">🧮 Giải thử nghiệm IK</button>
+          <button class="btn-sm btn-purple" onclick="solveIk(true)">🚀 Chạy IK (Quintic bậc 5)</button>
+        </div>
+        <div id="ik-res-lbl" style="font-size:12px;font-family:monospace;color:#334155;margin-top:7px;">Nhập tọa độ Đề-các (X, Y, Z, Pitch) để giải nghiệm khớp q1..q6.</div>
       </div>
     </div>
 
-    <!-- TAB 2: INTERACTIVE 5-STEP CALIBRATION -->
+    <!-- TAB 3: ADMIN-ONLY 5-STEP CALIBRATION -->
     <div id="tab-calib" class="tab-pane">
       <div class="card">
         <div class="card-title">
-          <span>📐 Calibrate Bàn làm việc (Từ đầu đến cuối)</span>
+          <span>📐 Calibrate 5 bước (Quyền Quản trị)</span>
           <span id="cal-ready-lbl" style="font-size:12px;"></span>
         </div>
 
-        <!-- Mini Jog right inside Calib tab -->
-        <div class="step-box" style="background:#0f1724;">
-          <div class="step-head"><span>🕹️ Lái nhanh 6 khớp (hoặc dùng phím A/D W/S I/K J/L U/O Z/X / Tay PS2)</span></div>
+        <div id="dup-px-warn" class="warn-box danger">
+          <span>🚨 Có ít nhất 2 góc C1–C4 bị <strong>TRÙNG tọa độ ảnh (px)</strong>! Bấm nút <strong>🎯 Chấm nhanh 4 điểm ảnh</strong> bên dưới rồi click lần lượt 4 góc trên ảnh camera là hết ngay.</span>
+        </div>
+
+        <div id="bowtie-warn" class="warn-box danger">
+          <span id="bowtie-warn-txt">⚠️ 4 góc C1–C4 đang bị bắt chéo hoặc ngược trái–phải! Bấm để đổi C3 ↔ C4 theo chiều kim đồng hồ:</span>
+          <button class="btn-sm btn-amber" onclick="calibFixCorners()">🔄 Hoán đổi C3 ↔ C4</button>
+        </div>
+
+        <div id="limit-warn" class="warn-box">
+          <span id="limit-warn-txt">⚠️ Một số góc đang sát cữ cơ khí 0° — nên đặt khối mẫu lùi vào gần đế robot hơn 2–4 cm để kẹp gắp thoải mái.</span>
+        </div>
+
+        <div class="step-box" style="background:#f1f5f9;">
+          <div class="step-head"><span>🕹️ Lái nhanh 6 khớp &amp; Kẹp thử tại chỗ</span></div>
+          <div class="grid-3" style="margin-bottom:7px;">
+            <button class="btn-sm" onclick="coupledJog('down')">⬇ Hạ thấp kẹp</button>
+            <button class="btn-sm" onclick="coupledJog('up')">⬆ Nâng cao kẹp</button>
+            <button class="btn-sm btn-amber" onclick="cmd('CLOSE_GRIP')" title="Kẹp thử vào khối gỗ để tự căn tâm trước khi bấm Lưu Góc!">✊ Kẹp thử khối</button>
+            <button class="btn-sm" onclick="coupledJog('out')">↗ Vươn xa thêm</button>
+            <button class="btn-sm" onclick="coupledJog('in')">↙ Thu gần lại</button>
+            <button class="btn-sm btn-green" onclick="cmd('OPEN_GRIP')">👐 Mở kẹp ra</button>
+          </div>
           <div id="calib-mini-jog"></div>
         </div>
 
-        <!-- Step 1: Gripper -->
         <div class="step-box">
-          <div class="step-head"><span>Bước 1: Lưu góc Mở & Đóng kẹp (J6)</span></div>
-          <div class="step-hint">Chỉnh J6 mở rộng hết cỡ → bấm Lưu Mở; kẹp thử 1 khối gỗ ôm chặt → bấm Lưu Đóng.</div>
+          <div class="step-head"><span>Bước 1: Lưu góc Mở &amp; Đóng kẹp (J6)</span></div>
           <div class="grid-2">
-            <button onclick="calibSave('grip_open')">💾 Lưu Mở kẹp (<span id="cal-go">120</span>°)</button>
-            <button onclick="calibSave('grip_close')">💾 Lưu Đóng kẹp (<span id="cal-gc">35</span>°)</button>
+            <button onclick="calibSave('grip_open')">💾 Mở kẹp (<span id="cal-go">120</span>°)</button>
+            <button onclick="calibSave('grip_close')">💾 Đóng kẹp (<span id="cal-gc">35</span>°)</button>
           </div>
         </div>
 
-        <!-- Step 2: Observe -->
         <div class="step-box">
           <div class="step-head"><span>Bước 2: Lưu tư thế Nhìn trọn khay (OBSERVE)</span></div>
-          <div class="step-hint">Lái cánh tay lên cao để camera bên trái thấy toàn bộ 4 góc khay gỗ, rồi bấm Lưu.</div>
           <div class="calib-item">
             <span id="cal-obs" class="calib-val">[90, 90, 90, 90, 90, 120]</span>
             <div class="row">
-              <button class="btn-sm btn-primary" onclick="calibSave('observe')">💾 Lưu OBSERVE</button>
+              <button class="btn-sm btn-primary" onclick="calibSave('observe')">💾 Lưu</button>
               <button class="btn-sm" onclick="calibGoto('observe')">▶ Tới</button>
             </div>
           </div>
         </div>
 
-        <!-- Step 3: 4 Tray Corners -->
         <div class="step-box">
-          <div class="step-head"><span>Bước 3: Lưu 4 góc khay C1 → C4 (theo chiều kim đồng hồ)</span></div>
-          <div class="step-hint">⚠️ Ở tư thế <strong>OBSERVE</strong> → <strong>click chuột lên ảnh camera bên trái</strong> đúng dấu góc → KHÔNG click nữa, lái ngàm kẹp hạ chạm đúng góc đó → bấm Lưu!</div>
-          <div class="calib-item">
-            <span><strong>C1</strong> (Trên–Trái) <span id="cal-C1" class="calib-val">Chưa lưu</span></span>
-            <div class="row">
-              <button class="btn-sm btn-primary" onclick="calibSave('corner','C1')">💾 Lưu C1</button>
-              <button class="btn-sm" onclick="calibGoto('corner','C1')">▶</button>
+          <div class="step-head">
+            <span>Bước 3: Lưu 4 góc vùng gắp C1 → C4 (chiều kim đồng hồ)</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <button class="btn-primary" onclick="startPickAllCorners()" title="Tự về OBSERVE rồi click 4 lần trực tiếp lên ảnh camera C1 → C2 → C3 → C4">🎯 Chấm nhanh 4 ảnh C1→C4</button>
+            <button class="btn-amber" onclick="calibClearCorners()" title="Chỉ xóa 4 góc C1–C4 (giữ nguyên Kẹp, OBSERVE và 4 Ô thả)">🔄 Xóa riêng 4 góc</button>
+          </div>
+          <div class="step-hint">
+            <strong>Siêu nhanh — không bao giờ lưu điểm cũ:</strong><br>
+            1) Bấm <strong>🎯 Chấm nhanh 4 ảnh</strong> → click 4 cái thẳng lên 4 góc khay trên ảnh camera (lưu ngay vào file, xong trong 5 giây!).<br>
+            2) Lần lượt lái 6 khớp đưa ngàm mở ôm vật tại từng góc rồi bấm <strong>🤖 Góc</strong> (không bao giờ đụng vào tọa độ ảnh!).
+          </div>
+          <div class="tip-box">
+            💡 <strong>Mẹo cho 2 góc xa (C1 &amp; C2):</strong> Kéo khay gỗ lại gần đế robot 3–5 cm, hoặc đặt khối mẫu C1/C2 ở đúng vạch xa nhất mà ngàm kẹp vươn chéo vẫn ôm chắc được thân khối (tránh ép J2=0°).
+          </div>
+
+          <div class="corner-card">
+            <div class="corner-head">
+              <span><strong>C1</strong> <span style="color:var(--muted);font-size:11.5px;">(Xa–Trái)</span></span>
+              <div class="row">
+                <button class="btn-sm btn-primary" onclick="startPickSingleCorner('C1')" title="Click 1 cái thẳng lên ảnh camera để lưu C1">🎯 Chấm</button>
+                <button class="btn-sm" onclick="calibSnapAI('C1')" title="Bắt đúng chấm đỏ AI của khối đang nằm ở C1">🔴 AI</button>
+                <button class="btn-sm btn-green" onclick="calibSaveCornerAng('C1')" title="Lưu 6 góc servo hiện tại (không ghi đè ảnh)">🤖 Góc</button>
+                <button class="btn-sm" onclick="calibGoto('corner','C1')" title="Đi tới góc đã lưu">▶</button>
+              </div>
+            </div>
+            <div class="corner-pills">
+              <span id="cal-px-C1" class="pill-mini">Ảnh: Chưa lấy</span>
+              <span id="cal-ang-C1" class="pill-mini">Góc: Chưa lưu</span>
             </div>
           </div>
-          <div class="calib-item">
-            <span><strong>C2</strong> (Trên–Phải) <span id="cal-C2" class="calib-val">Chưa lưu</span></span>
-            <div class="row">
-              <button class="btn-sm btn-primary" onclick="calibSave('corner','C2')">💾 Lưu C2</button>
-              <button class="btn-sm" onclick="calibGoto('corner','C2')">▶</button>
+
+          <div class="corner-card">
+            <div class="corner-head">
+              <span><strong>C2</strong> <span style="color:var(--muted);font-size:11.5px;">(Xa–Phải)</span></span>
+              <div class="row">
+                <button class="btn-sm btn-primary" onclick="startPickSingleCorner('C2')" title="Click 1 cái thẳng lên ảnh camera để lưu C2">🎯 Chấm</button>
+                <button class="btn-sm" onclick="calibSnapAI('C2')" title="Bắt đúng chấm đỏ AI của khối đang nằm ở C2">🔴 AI</button>
+                <button class="btn-sm btn-green" onclick="calibSaveCornerAng('C2')" title="Lưu 6 góc servo hiện tại (không ghi đè ảnh)">🤖 Góc</button>
+                <button class="btn-sm" onclick="calibGoto('corner','C2')" title="Đi tới góc đã lưu">▶</button>
+              </div>
+            </div>
+            <div class="corner-pills">
+              <span id="cal-px-C2" class="pill-mini">Ảnh: Chưa lấy</span>
+              <span id="cal-ang-C2" class="pill-mini">Góc: Chưa lưu</span>
             </div>
           </div>
-          <div class="calib-item">
-            <span><strong>C3</strong> (Dưới–Phải) <span id="cal-C3" class="calib-val">Chưa lưu</span></span>
-            <div class="row">
-              <button class="btn-sm btn-primary" onclick="calibSave('corner','C3')">💾 Lưu C3</button>
-              <button class="btn-sm" onclick="calibGoto('corner','C3')">▶</button>
+
+          <div class="corner-card">
+            <div class="corner-head">
+              <span><strong>C3</strong> <span style="color:var(--muted);font-size:11.5px;">(Gần–Phải)</span></span>
+              <div class="row">
+                <button class="btn-sm btn-primary" onclick="startPickSingleCorner('C3')" title="Click 1 cái thẳng lên ảnh camera để lưu C3">🎯 Chấm</button>
+                <button class="btn-sm" onclick="calibSnapAI('C3')" title="Bắt đúng chấm đỏ AI của khối đang nằm ở C3">🔴 AI</button>
+                <button class="btn-sm btn-green" onclick="calibSaveCornerAng('C3')" title="Lưu 6 góc servo hiện tại (không ghi đè ảnh)">🤖 Góc</button>
+                <button class="btn-sm" onclick="calibGoto('corner','C3')" title="Đi tới góc đã lưu">▶</button>
+              </div>
+            </div>
+            <div class="corner-pills">
+              <span id="cal-px-C3" class="pill-mini">Ảnh: Chưa lấy</span>
+              <span id="cal-ang-C3" class="pill-mini">Góc: Chưa lưu</span>
             </div>
           </div>
-          <div class="calib-item">
-            <span><strong>C4</strong> (Dưới–Trái) <span id="cal-C4" class="calib-val">Chưa lưu</span></span>
-            <div class="row">
-              <button class="btn-sm btn-primary" onclick="calibSave('corner','C4')">💾 Lưu C4</button>
-              <button class="btn-sm" onclick="calibGoto('corner','C4')">▶</button>
+
+          <div class="corner-card">
+            <div class="corner-head">
+              <span><strong>C4</strong> <span style="color:var(--muted);font-size:11.5px;">(Gần–Trái)</span></span>
+              <div class="row">
+                <button class="btn-sm btn-primary" onclick="startPickSingleCorner('C4')" title="Click 1 cái thẳng lên ảnh camera để lưu C4">🎯 Chấm</button>
+                <button class="btn-sm" onclick="calibSnapAI('C4')" title="Bắt đúng chấm đỏ AI của khối đang nằm ở C4">🔴 AI</button>
+                <button class="btn-sm btn-green" onclick="calibSaveCornerAng('C4')" title="Lưu 6 góc servo hiện tại (không ghi đè ảnh)">🤖 Góc</button>
+                <button class="btn-sm" onclick="calibGoto('corner','C4')" title="Đi tới góc đã lưu">▶</button>
+              </div>
             </div>
+            <div class="corner-pills">
+              <span id="cal-px-C4" class="pill-mini">Ảnh: Chưa lấy</span>
+              <span id="cal-ang-C4" class="pill-mini">Góc: Chưa lưu</span>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:8px;">
+            <button class="btn-sm" onclick="calibGoto('observe')">👀 Về OBSERVE</button>
+            <button class="btn-sm btn-purple" onclick="calibTestPoint()" title="Hạ ngàm mở thử vào khối đang thấy để kiểm tra độ chuẩn C1–C4">🎯 Thử hạ kẹp mở</button>
           </div>
         </div>
 
-        <!-- Step 4: 4 Sorting Bins -->
+        <div class="step-box" style="border-color: #c4b5fd; background: #faf5ff;">
+          <div class="step-head">
+            <span style="color:#6d28d9;">🎯 Bước 3B: Tinh chỉnh siêu chuẩn TPS (Giảm lệch 4 cm → &lt; 4 mm!)</span>
+            <span id="tps-badge" class="pill-mini">4 góc cơ bản</span>
+          </div>
+          <div class="step-hint" style="line-height:1.5;">
+            <strong>1) Khử lệch độ cao khối (20 giây, không cần lái tay):</strong> Bấm <strong>▶</strong> của C1 → đặt 1 khối gỗ vào giữa 2 ngàm mở → bấm <strong>👀 Về OBSERVE</strong> → bấm <strong>🔴 AI</strong> của C1 <em>(làm giống vậy cho C2, C3, C4)</em>.<br>
+            <strong>2) Bù độ cong cung tròn giữa khay (thêm 1–3 điểm TPS):</strong> Đặt khối tại <strong>Giữa khay</strong> (và Giữa–Xa, Giữa–Gần) → ở <strong>OBSERVE</strong> bấm <strong>🔴 1. Chụp tâm AI</strong> → lái ngàm mở ôm đúng khối đó → bấm <strong>➕ 2. Lưu điểm bù</strong>!
+          </div>
+          <div class="grid-2" style="margin-bottom:7px;">
+            <button class="btn-sm btn-primary" onclick="calibTpsGrabAI()">🔴 1. Chụp tâm AI</button>
+            <button class="btn-sm btn-purple" onclick="calibTpsSave()">➕ 2. Lưu điểm bù TPS</button>
+          </div>
+          <div id="tps-pending-lbl" style="font-size:11.5px;color:#6d28d9;font-weight:700;margin-bottom:6px;"></div>
+          <div id="tps-list"></div>
+        </div>
+
+        <div class="step-box" style="border-color: #7dd3fc; background: #f0f9ff;">
+          <div class="step-head">
+            <span style="color:#0369a1;">🎚️ Bước 3C: Bù lệch nhanh toàn khay (Không cần chấm lại 4 góc!)</span>
+            <button class="btn-sm" onclick="trimReset()">↺ Reset 0°</button>
+          </div>
+          <div class="step-hint">Thấy robot gắp hơi cao, hơi lệch trái/phải hay chưa vươn tới? Bấm nhích nhẹ ở đây là dịch cả mặt phẳng gắp ngay:</div>
+          <div id="trim-lbl" style="font-family:monospace;font-size:12px;font-weight:700;color:#0369a1;margin-bottom:7px;">ΔJ1..J5 = [0, 0, 0, 0, 0]°</div>
+          <div class="grid-4">
+            <button class="btn-sm" onclick="trimDelta([2,0,0,0,0,0])">⬅ Qua trái (+2° J1)</button>
+            <button class="btn-sm" onclick="trimDelta([-2,0,0,0,0,0])">➡ Qua phải (-2° J1)</button>
+            <button class="btn-sm btn-green" onclick="trimDelta([0,-2,0,0,0,0])">⬇ Sâu hơn (-2° J2)</button>
+            <button class="btn-sm" onclick="trimDelta([0,2,0,0,0,0])">⬆ Cao hơn (+2° J2)</button>
+            <button class="btn-sm" onclick="trimDelta([0,0,-2,0,0,0])">↗ Vươn xa (-2° J3)</button>
+            <button class="btn-sm" onclick="trimDelta([0,0,2,0,0,0])">↙ Thu gần (+2° J3)</button>
+            <button class="btn-sm" onclick="trimDelta([0,0,0,0,-3,0])">⤵ Cúi kẹp (-3° J5)</button>
+            <button class="btn-sm" onclick="trimDelta([0,0,0,0,3,0])">⤴ Ngẩng kẹp (+3° J5)</button>
+          </div>
+        </div>
+
+        <div class="step-box" style="border-color: #86efac; background: #f0fdf4;">
+          <div class="step-head">
+            <span style="color:#15803d;">✨ Bước 3D: Sửa Lệch 1-Chạm (Tự Học TPS) &amp; Khóa Ô Chuẩn 100%</span>
+            <span id="snap-badge" class="pill-mini ok">Chống rơ 1 chiều</span>
+          </div>
+          <div class="step-hint" style="line-height:1.5;">
+            <strong>1) Khóa Khay Thị Giác (Chống rơ camera ở OBSERVE):</strong> Tự đo độ lệch <code>(Δx, Δy)</code> của thành khay gỗ mỗi lần về OBSERVE rồi bù ngược 100% trước khi gắp!<br>
+            <strong>2) Sửa lệch siêu nhanh (5 giây):</strong> Sau khi bấm <strong>🎯 Thử hạ kẹp mở</strong> mà thấy lệch 1–2 cm → <strong>KHÔNG cần về OBSERVE</strong>, cứ nhích 6 khớp vào đúng giữa khối rồi bấm nút xanh bên dưới!<br>
+            <strong>3) Khóa Ô Chuẩn 100% (Bảo vệ Đồ án):</strong> Khi BẬT, trên camera hiện các <strong>vòng tròn xanh lá</strong> tại điểm đã dạy — đặt khối vào trong vòng là bay thẳng góc chuẩn 100%!
+          </div>
+          <div class="grid-2" style="margin-bottom:6px;">
+            <button class="btn-green" onclick="calibCorrectLast()">✨ Sửa lệch chỗ vừa thử (Tự học TPS)</button>
+            <button id="btn-snap-toggle" onclick="toggleSlotSnap()">📌 Khóa Ô Chuẩn 100%: TẮT</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:6px;">
+            <button class="btn-primary" onclick="calibLockTrayRef()">🔒 Chụp Khóa Khay (khay trống)</button>
+            <button id="btn-tray-lock-toggle" onclick="toggleTrayLock()">🔓 Tray-Lock: TẮT</button>
+          </div>
+          <div id="tray-lock-lbl" class="pill-mini" style="margin-bottom:4px;display:inline-block;">Tray-Lock: TẮT (TPS thuần)</div>
+          <div id="snap-detail-lbl" style="font-family:monospace;font-size:11.5px;color:#166534;font-weight:700;">Điểm vừa thử: Chưa có (bấm 🎯 Thử hạ kẹp mở trước)</div>
+        </div>
+
         <div class="step-box">
-          <div class="step-head"><span>Bước 4: Lưu 4 vòng tròn thả phân loại</span></div>
-          <div class="step-hint">Lái tay tới trên từng vòng tròn (cách mặt bàn ~2 cm) rồi bấm Lưu.</div>
+          <div class="step-head"><span>Bước 4: Lưu 4 ô thả phân loại</span></div>
           <div class="calib-item">
             <span>🟥 <strong>Vuông</strong> <span id="cal-bin-vuong" class="calib-val">Chưa lưu</span></span>
             <div class="row">
@@ -633,91 +1297,222 @@
           </div>
         </div>
 
-        <!-- Step 5: Save to disk -->
         <div class="step-box">
-          <div class="step-head"><span>Bước 5: Độ nhấc an toàn & Lưu file robot_calib.json</span></div>
+          <div class="step-head"><span>Bước 5: Độ nhấc &amp; Trạng thái lưu (Tự động lưu file!)</span></div>
+          <div class="step-hint">Mỗi thao tác ở trên đều <strong>tự động lưu ngay</strong> vào <code>robot_calib.json</code> — không bao giờ mất điểm đã lưu.</div>
           <div class="row" style="margin-bottom:8px;">
-            <label>Nhấc J2 (độ): <input id="lift-j2" type="number" value="-22" style="width:68px;" onchange="saveLift()"></label>
-            <label>Nhấc J3 (độ): <input id="lift-j3" type="number" value="15" style="width:68px;" onchange="saveLift()"></label>
+            <label>Nhấc J2: <input id="lift-j2" type="number" value="18" style="width:68px;" onchange="saveLift()"></label>
+            <label>Nhấc J3: <input id="lift-j3" type="number" value="-10" style="width:68px;" onchange="saveLift()"></label>
+            <label title="Kẹp siết thêm vượt điểm chạm để chống trơn tuột khối (6–12° là chuẩn)">✊ Siết thêm: <input id="grip-squeeze" type="number" min="0" max="20" value="8" style="width:62px;" onchange="saveLift()">°</label>
           </div>
           <div class="grid-2">
-            <button class="btn-green" onclick="calibCommit()">💾 LƯU robot_calib.json</button>
-            <button onclick="calibReset()">🗑 Xóa Calib làm lại</button>
+            <button class="btn-green" onclick="calibCommit()">💾 LƯU Calib</button>
+            <button onclick="calibReset()">🗑 Xóa làm lại</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 3: SERVO PROTECTION & DIAGNOSTICS -->
-    <div id="tab-diag" class="tab-pane">
-      <div class="card" style="border-color: rgba(34, 197, 94, 0.5);">
-        <div class="card-title" style="color:#4ade80;">
-          <span>🛡️ Lá chắn bảo vệ Servo (Chống kẹt cữ & chống nóng cháy)</span>
+    <!-- TAB 4: ADMIN-ONLY MANAGEMENT & SERVO PROTECTION -->
+    <div id="tab-admin" class="tab-pane">
+      <!-- Multi-user Access Control -->
+      <div class="card" style="border-color: #7dd3fc;">
+        <div class="card-title">
+          <span>👥 Quản lý Kết nối &amp; Phân quyền Khách</span>
+          <button class="btn-sm btn-amber" onclick="adminLogout()">🔒 Khóa về Khách</button>
         </div>
-        <div class="step-hint" style="margin-bottom:8px;">
-          Mọi lệnh từ Web, Voice AI và Tự động gắp đều bị khóa cứng trong vùng <strong>Min° → Max°</strong> bên dưới (không bao giờ ép kịch 0°/180°).
+        <div class="grid-2" style="margin-bottom:10px;">
+          <button id="btn-guest-ro" onclick="toggleGuestReadOnly()">🟢 Khách: ĐƯỢC ĐIỀU KHIỂN</button>
+          <button class="btn-primary" onclick="openQRModal()">📱 Mở mã QR mời kết nối</button>
         </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Thiết bị đang kết nối:</div>
+        <div id="clients-list" style="margin-bottom:10px;"></div>
+
+        <div class="step-box" style="margin-bottom:0;">
+          <div class="step-head"><span>🔑 Đổi mã PIN Quản trị (4–12 chữ số)</span></div>
+          <div class="grid-3">
+            <input id="pin-old" type="password" inputmode="numeric" placeholder="PIN cũ">
+            <input id="pin-new" type="password" inputmode="numeric" placeholder="PIN mới">
+            <button class="btn-primary" onclick="changeAdminPin()">Đổi PIN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Control Parameters: Multi-Mode IBVS + Kalman + Quintic + Closed-Loop Retry -->
+      <div class="card" style="border-color: #c4b5fd;">
+        <div class="card-title" style="color:#6d28d9;">
+          <span>🎛️ Điều khiển Học thuật: Fuzzy-PID / PID / KSMC &amp; Kalman</span>
+          <button class="btn-sm" onclick="resetPidHistory()">Xóa đồ thị</button>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label style="font-size:12px;color:#334155;font-weight:600;display:block;margin-bottom:3px;">Thuật toán Visual Servoing (IBVS):</label>
+          <select id="ctrl-mode-sel" style="width:100%;" onchange="setCtrlMode(this.value)">
+            <option value="fuzzy_pid">🧠 Mamdani Self-Tuning Fuzzy-PID (49 luật mờ)</option>
+            <option value="pid">📐 Discrete PID Kinh điển (Anti-Windup + LPF)</option>
+            <option value="smc">⚡ Kinematic Sliding Mode Control (Lyapunov KSMC)</option>
+          </select>
+        </div>
+        <div class="grid-4" style="margin-bottom:8px;">
+          <label style="font-size:11px;color:#334155;font-weight:600;">Kp0<input id="pid-kp" type="number" step="0.002" value="0.026" style="width:100%;margin-top:2px;"></label>
+          <label style="font-size:11px;color:#334155;font-weight:600;">Ki0<input id="pid-ki" type="number" step="0.001" value="0.004" style="width:100%;margin-top:2px;"></label>
+          <label style="font-size:11px;color:#334155;font-weight:600;">Kd0<input id="pid-kd" type="number" step="0.001" value="0.005" style="width:100%;margin-top:2px;"></label>
+          <label style="font-size:11px;color:#334155;font-weight:600;">Deadband<input id="pid-db" type="number" step="2" value="24" style="width:100%;margin-top:2px;"></label>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;font-size:12px;color:#1e293b;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="chk-kalman" type="checkbox" checked> Bộ lọc Kalman 2D (ước lượng vận tốc &amp; bù trễ)
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="chk-quintic" type="checkbox" checked> Quỹ đạo mượt bậc 5 (Minimum-Jerk Quintic)
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="chk-retry" type="checkbox" checked> Phản hồi thị giác tự gắp lại (Closed-Loop Retry)
+          </label>
+        </div>
+        <div class="grid-2">
+          <button class="btn-purple" onclick="saveControlSettings()">💾 Áp dụng tham số</button>
+          <button onclick="resetExperimentStats()">↺ Reset số liệu CSV</button>
+        </div>
+      </div>
+
+      <!-- Servo Safety Shield -->
+      <div class="card" style="border-color: #86efac;">
+        <div class="card-title" style="color:#15803d;"><span>🛡️ Lá chắn Bảo vệ Servo</span></div>
         <div id="limits-container" style="margin-bottom:10px;"></div>
         <div class="grid-2" style="margin-bottom:10px;">
-          <label style="font-size:12.5px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
-            Tự thả lực khi không thao tác (Auto-OFF):
+          <label style="font-size:12px;color:#334155;font-weight:600;display:flex;flex-direction:column;gap:4px;">
+            Tự thả lực Auto-OFF:
             <select id="sel-idle-off">
               <option value="30">30 giây (siêu an toàn)</option>
-              <option value="60" selected>60 giây (khuyên dùng)</option>
-              <option value="90">90 giây</option>
-              <option value="180">3 phút</option>
-              <option value="0">Tắt Auto-OFF</option>
+              <option value="60">60 giây</option>
+              <option value="120">2 phút</option>
+              <option value="180" selected>3 phút (khuyên dùng, không xụi)</option>
+              <option value="0">Tắt Auto-OFF (giữ lực liên tục)</option>
             </select>
           </label>
-          <label style="font-size:12.5px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
-            Tự nhả giảm nóng kẹp MG90S sau khi kẹp:
+          <label style="font-size:12px;color:#334155;font-weight:600;display:flex;flex-direction:column;gap:4px;">
+            Nhả kẹp chống nóng MG90S:
             <select id="sel-grip-relax">
               <option value="0">0° (không nhả)</option>
               <option value="2" selected>2° (khuyên dùng)</option>
-              <option value="3">3° (mát hơn)</option>
+              <option value="3">3°</option>
               <option value="4">4°</option>
             </select>
           </label>
         </div>
-        <button class="btn-green" style="width:100%;" onclick="saveSafety()">💾 Áp dụng lá chắn bảo vệ ngay</button>
+        <button class="btn-green" style="width:100%;" onclick="saveSafety()">💾 Áp dụng lá chắn bảo vệ</button>
       </div>
 
+      <!-- Vision / Voice / Speaker Tuning -->
       <div class="card">
-        <div class="card-title"><span>🔧 Test an toàn từng khớp (±10° rồi quay về)</span></div>
+        <div class="card-title"><span>⚙️ Cài đặt AI Camera, Micro &amp; Loa</span></div>
+        <div class="row" style="margin-bottom:8px;">
+          <label style="display:flex;align-items:center;gap:6px;flex:1;min-width:190px;white-space:nowrap;" title="Kéo sang trái (0.35–0.48) để bắt vật nhạy hơn; sang phải (0.65+) để lọc chặt hơn">
+            <span>Ngưỡng AI (thấp=nhạy):</span>
+            <input id="thr-slider" type="range" min="0.25" max="0.85" step="0.02" value="0.48" onchange="setVision()">
+            <span id="thr-val" style="font-family:monospace;">0.48</span>
+          </label>
+          <select id="voice-mode" onchange="cmd('SET_VOICE_MODE', {mode: this.value})">
+            <option value="ptt">Mic: Bấm nút (PTT)</option>
+            <option value="both">Mic: Nút + Tự nghe</option>
+            <option value="vad">Mic: Chỉ tự nghe</option>
+          </select>
+        </div>
         <div class="grid-3">
-          <button onclick="cmd('TEST_JOINT',{idx:1})">Test J1 Đế</button>
-          <button onclick="cmd('TEST_JOINT',{idx:2})">Test J2 Vai</button>
-          <button onclick="cmd('TEST_JOINT',{idx:3})">Test J3 Khuỷu</button>
-          <button onclick="cmd('TEST_JOINT',{idx:4})">Test J4 Xoay</button>
-          <button onclick="cmd('TEST_JOINT',{idx:5})">Test J5 Gập</button>
-          <button onclick="cmd('TEST_JOINT',{idx:6})">Test J6 Kẹp</button>
+          <button id="btn-flip180" onclick="toggleFlip180()">🔄 Lật 180°</button>
+          <button onclick="cmd('FLIP_BASE')">🔁 Đảo đế</button>
+          <button id="btn-spk-toggle" class="active-toggle" onclick="toggleSpeaker()">🔊 Loa: BẬT</button>
         </div>
       </div>
 
+      <!-- Hardware Diagnostics -->
       <div class="card">
-        <div class="card-title"><span>🔊 Test Loa MAX98357A (Giọng tiếng Việt offline)</span></div>
-        <div class="grid-3">
-          <button onclick="cmd('SPEAKER_TEST',{clip:'ready'})">▶ Sẵn sàng</button>
-          <button onclick="cmd('SPEAKER_TEST',{clip:'mo_kep'})">▶ Mở kẹp</button>
-          <button onclick="cmd('SPEAKER_TEST',{clip:'dong_kep'})">▶ Đóng kẹp</button>
-          <button onclick="cmd('SPEAKER_TEST',{clip:'gap_chu_nhat'})">▶ Gắp chữ nhật</button>
-          <button onclick="cmd('SPEAKER_TEST',{clip:'dung_lai'})">▶ Dừng khẩn cấp</button>
-          <button onclick="cmd('SPEAKER_TEST',{clip:'hoan_thanh'})">▶ Hoàn thành</button>
+        <div class="card-title"><span>🔧 Test từng khớp (±10°) &amp; Test Loa</span></div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <button class="btn-sm" onclick="cmd('TEST_JOINT',{idx:1})">Test J1</button>
+          <button class="btn-sm" onclick="cmd('TEST_JOINT',{idx:2})">Test J2</button>
+          <button class="btn-sm" onclick="cmd('TEST_JOINT',{idx:3})">Test J3</button>
+          <button class="btn-sm" onclick="cmd('TEST_JOINT',{idx:4})">Test J4</button>
+          <button class="btn-sm" onclick="cmd('TEST_JOINT',{idx:5})">Test J5</button>
+          <button class="btn-sm" onclick="cmd('TEST_JOINT',{idx:6})">Test J6</button>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>⌨️ Phím tắt bàn phím (điều khiển nhanh trên Laptop)</span></div>
-        <div style="font-size:12.5px; color:var(--muted); line-height:1.8;">
-          • <code>Space</code> : <strong>Dừng khẩn cấp (STOP)</strong> &nbsp;|&nbsp; <code>0</code> : Thả lực (OFF) &nbsp;|&nbsp; <code>H</code> : Về gốc (HOME)<br>
-          • <code>V</code> : Bấm nói giọng nói (Push-to-Talk 2.5s)<br>
-          • <code>A / D</code> : J1 Đế &nbsp;|&nbsp; <code>W / S</code> : J2 Vai &nbsp;|&nbsp; <code>I / K</code> : J3 Khuỷu<br>
-          • <code>J / L</code> : J4 Xoay cổ tay &nbsp;|&nbsp; <code>U / O</code> : J5 Gập cổ tay &nbsp;|&nbsp; <code>Z / X</code> : J6 Kẹp
+        <div class="grid-3">
+          <button class="btn-sm" onclick="cmd('SPEAKER_TEST',{clip:'ready'})">▶ Sẵn sàng</button>
+          <button class="btn-sm" onclick="cmd('SPEAKER_TEST',{clip:'mo_kep'})">▶ Mở kẹp</button>
+          <button class="btn-sm" onclick="cmd('SPEAKER_TEST',{clip:'hoan_thanh'})">▶ Xong</button>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav">
+  <button class="mnav-btn active" data-tab="ai" onclick="switchTab('ai')"><span class="ico">🤖</span>AI &amp; Lệnh</button>
+  <button class="mnav-btn" data-tab="manual" onclick="switchTab('manual')"><span class="ico">🕹️</span>6 Khớp</button>
+  <button class="mnav-btn" data-tab="calib" onclick="switchTab('calib')"><span class="ico"><span class="lock-ic">🔒</span></span>Calib</button>
+  <button class="mnav-btn" data-tab="admin" onclick="switchTab('admin')"><span class="ico"><span class="lock-ic">🔒</span></span>Quản trị</button>
+</nav>
+
+<!-- MODAL: ADMIN PIN UNLOCK -->
+<div id="pin-modal" class="modal-backdrop" onclick="if(event.target===this)closePinModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span>🔐 Mở khóa Quản trị (Admin)</span>
+      <button class="btn-sm" onclick="closePinModal()">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+      Nhập mã PIN Quản trị (mặc định: <code>1234</code>) để mở <strong>Calib 5 bước</strong> &amp; <strong>Bảo vệ Servo</strong>.
+    </p>
+    <div class="pin-display" id="pin-display">••••</div>
+    <div id="pin-err" style="color:#dc2626;font-weight:700;font-size:12.5px;text-align:center;min-height:18px;margin-bottom:8px;"></div>
+    <div class="pin-pad">
+      <button onclick="pinKey('1')">1</button>
+      <button onclick="pinKey('2')">2</button>
+      <button onclick="pinKey('3')">3</button>
+      <button onclick="pinKey('4')">4</button>
+      <button onclick="pinKey('5')">5</button>
+      <button onclick="pinKey('6')">6</button>
+      <button onclick="pinKey('7')">7</button>
+      <button onclick="pinKey('8')">8</button>
+      <button onclick="pinKey('9')">9</button>
+      <button onclick="pinClear()">Xóa</button>
+      <button onclick="pinKey('0')">0</button>
+      <button class="btn-green" onclick="submitPin()">OK</button>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);cursor:pointer;">
+      <input id="pin-remember" type="checkbox" checked> Ghi nhớ quyền Admin trên thiết bị này
+    </label>
+  </div>
+</div>
+
+<!-- MODAL: QR CODE CONNECT -->
+<div id="qr-modal" class="modal-backdrop" onclick="if(event.target===this)closeQRModal()">
+  <div class="modal-card light-qr">
+    <div class="modal-head" style="color:#0f172a;">
+      <span>📱 Mã QR Kết Nối Robot</span>
+      <button class="btn-sm" style="background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;" onclick="closeQRModal()">✕</button>
+    </div>
+    <p style="font-size:13px;color:#475569;">Quét bằng Camera iPhone / Android (cùng Wi-Fi hoặc Hotspot) để điều khiển ngay:</p>
+    <div class="qr-frame">
+      <img id="qr-svg-img" src="/api/qr.svg" alt="QR Code kết nối">
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;">
+      <select id="qr-url-select" onchange="refreshQRImg()" style="flex:1;background:#f8fafc;color:#0f172a;border-color:#cbd5e1;font-family:monospace;font-size:12.5px;"></select>
+      <button class="btn-sm btn-primary" onclick="copyConnectUrl()">📋 Copy</button>
+    </div>
+    <div style="text-align:left;font-size:12.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;line-height:1.55;">
+      <strong>Cài thành App trên điện thoại:</strong><br>
+      • <strong>Android (Chrome):</strong> bấm <em>"Cài ngay"</em> hoặc Menu ⋮ → <em>Cài đặt ứng dụng</em>.<br>
+      • <strong>iPhone (Safari):</strong> bấm nút <em>Chia sẻ (↑)</em> → <em>Thêm vào MH chính</em>.
+    </div>
+    <a href="/qr" target="_blank" style="display:block;width:100%;padding:10px;border-radius:9px;background:#0f172a;color:#fff;font-weight:700;text-decoration:none;font-size:13px;">
+      🖨️ Mở trang mã QR toàn màn hình / In thẻ
+    </a>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
 
 <script>
 const JOINTS = [
@@ -729,65 +1524,110 @@ const JOINTS = [
   { idx: 6, name: "J6 Kẹp (CH15)" },
 ];
 
+// Client ID & Admin Token storage
+const CLIENT_ID = sessionStorage.getItem("r6_cid") || (() => {
+  const id = "c_" + Math.random().toString(36).slice(2, 10);
+  sessionStorage.setItem("r6_cid", id);
+  return id;
+})();
+
+function getAdminToken() {
+  return sessionStorage.getItem("r6_admin_tok") || localStorage.getItem("r6_admin_tok") || "";
+}
+function setAdminToken(tok, remember) {
+  sessionStorage.removeItem("r6_admin_tok");
+  localStorage.removeItem("r6_admin_tok");
+  if (!tok) return;
+  if (remember) localStorage.setItem("r6_admin_tok", tok);
+  else sessionStorage.setItem("r6_admin_tok", tok);
+}
+
+let isAdmin = false;
+let authEpoch = 0;
+let currentTab = "ai";
+let pendingTab = null;
+let pinBuffer = "";
 let draggingJoint = 0;
 let lastState = null;
+let safetySyncedOnce = false;
+let calibLiftSyncedOnce = false;
+let controlSyncedOnce = false;
+let ikSeededOnce = false;
+let toastTimer = null;
 
-function postJSON(url, body = {}) {
-  return fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  }).then(r => r.json()).catch(err => console.error(err));
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
-function cmd(action, extra = {}) {
-  return postJSON("/api/cmd", { action, ...extra });
+function authHeaders(extra = {}) {
+  const h = { "X-Client-Id": CLIENT_ID, ...extra };
+  const tok = getAdminToken();
+  if (tok) h["X-Admin-Token"] = tok;
+  return h;
 }
 
-function setServo(idx, angle) {
-  postJSON("/api/servo", { idx, angle: parseInt(angle, 10) });
+async function postJSON(url, body = {}) {
+  try {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: authHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify(body),
+    });
+    const data = await r.json();
+    if (!data.ok) {
+      if (data.need_admin) {
+        showToast("🔒 Cần mã PIN Quản trị để dùng mục này!");
+        openPinModal();
+      } else if (data.error) {
+        showToast("⚠️ " + data.error);
+      }
+    }
+    return data;
+  } catch (err) {
+    console.error(err);
+    return { ok: false };
+  }
 }
 
-function jog(idx, delta) {
-  postJSON("/api/servo", { idx, delta });
-}
-
-function simVoice(intent) {
-  cmd("VOICE_SIM", { intent });
-}
+function cmd(action, extra = {}) { return postJSON("/api/cmd", { action, ...extra }); }
+function setServo(idx, angle) { postJSON("/api/servo", { idx, angle: parseInt(angle, 10) }); }
+function jog(idx, delta) { postJSON("/api/servo", { idx, delta }); }
+function simVoice(intent) { cmd("VOICE_SIM", { intent }); }
 
 function pickSelected() {
-  const shape = document.getElementById("sel-shape").value;
-  const color = document.getElementById("sel-color").value;
-  cmd("PICK", { shape, color });
+  cmd("PICK", {
+    shape: document.getElementById("sel-shape").value,
+    color: document.getElementById("sel-color").value,
+  });
 }
-
 function toggleTrack() {
-  const shape = document.getElementById("sel-shape").value;
-  const color = document.getElementById("sel-color").value;
-  cmd("TOGGLE_TRACK", { shape, color });
+  cmd("TOGGLE_TRACK", {
+    shape: document.getElementById("sel-shape").value,
+    color: document.getElementById("sel-color").value,
+  });
 }
-
+function toggleContinuousVoice() {
+  const autoOn = lastState && (lastState.voice_mode === "both" || lastState.voice_mode === "vad");
+  cmd("SET_VOICE_MODE", { mode: autoOn ? "ptt" : "both" });
+}
 function toggleFlip180() {
   const cur = lastState ? !!lastState.flip180 : true;
   cmd("SET_VISION", { flip180: !cur });
 }
-
 function setVision() {
   const thr = parseFloat(document.getElementById("thr-slider").value);
   document.getElementById("thr-val").textContent = thr.toFixed(2);
   cmd("SET_VISION", { threshold: thr });
 }
-
 function toggleSpeaker() {
   const cur = lastState ? !!lastState.speaker_enabled : true;
   cmd("SET_SPEAKER", { enabled: !cur });
 }
-
-function sendRaw(text) {
-  cmd("RAW", { cmd: text });
-}
-
+function sendRaw(text) { cmd("RAW", { cmd: text }); }
 function sendRawInput() {
   const el = document.getElementById("raw-input");
   if (!el.value.trim()) return;
@@ -795,48 +1635,406 @@ function sendRawInput() {
   el.value = "";
 }
 
-function switchTab(name, btn) {
+// Navigation with Admin Gate
+function switchTab(name) {
+  if ((name === "calib" || name === "admin") && !isAdmin) {
+    pendingTab = name;
+    openPinModal();
+    return;
+  }
+  currentTab = name;
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.getElementById("tab-" + name).classList.add("active");
-  btn.classList.add("active");
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-tab") === name);
+  });
 }
 
-// Calibration actions
-function calibSave(kind, name) {
-  postJSON("/api/calib/save", name ? { kind, name } : { kind });
-}
-function calibGoto(kind, name) {
-  postJSON("/api/calib/goto", name ? { kind, name } : { kind });
-}
-function saveLift() {
-  const j2 = parseInt(document.getElementById("lift-j2").value, 10);
-  const j3 = parseInt(document.getElementById("lift-j3").value, 10);
-  postJSON("/api/calib/save", { kind: "lift", lift_j2_delta: j2, lift_j3_delta: j3 });
-}
-function calibCommit() {
-  postJSON("/api/calib/commit");
-}
-function calibReset() {
-  if (confirm("Bạn chắc chắn muốn xóa dữ liệu Calibrate để làm lại từ đầu?")) {
-    postJSON("/api/calib/reset");
+function onRoleClick() {
+  if (isAdmin) {
+    if (confirm("Khóa lại về Chế độ Khách (cần PIN mới mở lại được Calib & Bảo vệ)?")) {
+      adminLogout();
+    }
+  } else {
+    openPinModal();
   }
 }
 
-let safetySyncedOnce = false;
+// PIN Modal
+function openPinModal() {
+  pinBuffer = "";
+  updatePinDisplay();
+  document.getElementById("pin-err").textContent = "";
+  document.getElementById("pin-modal").classList.add("open");
+}
+function closePinModal() {
+  document.getElementById("pin-modal").classList.remove("open");
+  pendingTab = null;
+}
+function updatePinDisplay() {
+  document.getElementById("pin-display").textContent = pinBuffer ? "•".repeat(pinBuffer.length) : "— — — —";
+}
+function pinKey(d) {
+  if (pinBuffer.length >= 12) return;
+  pinBuffer += d;
+  updatePinDisplay();
+}
+function pinClear() {
+  pinBuffer = pinBuffer.slice(0, -1);
+  updatePinDisplay();
+}
+async function submitPin() {
+  if (!pinBuffer) return;
+  const r = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ pin: pinBuffer }),
+  });
+  const data = await r.json();
+  if (data.ok && data.token) {
+    authEpoch++;
+    const rem = document.getElementById("pin-remember").checked;
+    setAdminToken(data.token, rem);
+    isAdmin = true;
+    updateRoleUI();
+    const go = pendingTab;
+    closePinModal();
+    showToast("🔓 Đã mở khóa quyền Quản trị!");
+    if (go) switchTab(go);
+  } else {
+    document.getElementById("pin-err").textContent = data.error || "Sai mã PIN!";
+    pinBuffer = "";
+    updatePinDisplay();
+  }
+}
+async function adminLogout() {
+  authEpoch++;
+  await postJSON("/api/auth/logout", {});
+  setAdminToken("", false);
+  isAdmin = false;
+  updateRoleUI();
+  if (currentTab === "calib" || currentTab === "admin") switchTab("ai");
+  showToast("🔒 Đã khóa về Chế độ Khách");
+}
+
+function updateRoleUI() {
+  const btn = document.getElementById("btn-role");
+  const rawRow = document.getElementById("raw-cmd-row");
+  if (isAdmin) {
+    btn.className = "role-pill admin";
+    btn.textContent = "🔓 Admin • Khóa";
+    if (rawRow) rawRow.style.display = "flex";
+  } else {
+    btn.className = "role-pill";
+    btn.textContent = "👤 Khách • PIN 🔒";
+    if (rawRow) rawRow.style.display = "none";
+  }
+  document.querySelectorAll(".lock-ic").forEach(el => {
+    el.textContent = isAdmin ? (el.closest("[data-tab='calib']") ? "📐" : "🛡️") : "🔒";
+  });
+}
+
+async function changeAdminPin() {
+  const old_pin = document.getElementById("pin-old").value.trim();
+  const new_pin = document.getElementById("pin-new").value.trim();
+  const res = await postJSON("/api/admin/pin", { old_pin, new_pin });
+  if (res.ok) {
+    document.getElementById("pin-old").value = "";
+    document.getElementById("pin-new").value = "";
+    showToast("✅ Đã đổi mã PIN Quản trị thành công!");
+  }
+}
+
+async function toggleGuestReadOnly() {
+  const cur = lastState ? !!lastState.guest_readonly : false;
+  const res = await postJSON("/api/admin/settings", { guest_readonly: !cur });
+  if (res.ok) {
+    showToast(res.guest_readonly ? "👀 Đã khóa Khách sang chế độ Chỉ Xem" : "🟢 Đã mở lại quyền điều khiển cho Khách");
+  }
+}
+
+// QR Connect Modal
+async function openQRModal() {
+  document.getElementById("qr-modal").classList.add("open");
+  try {
+    const r = await fetch("/api/connect_info", { cache: "no-store" });
+    const info = await r.json();
+    const sel = document.getElementById("qr-url-select");
+    sel.innerHTML = (info.urls || [location.origin]).map(u => `<option value="${u}">${u}</option>`).join("");
+    refreshQRImg();
+  } catch (_) {}
+}
+function closeQRModal() { document.getElementById("qr-modal").classList.remove("open"); }
+function refreshQRImg() {
+  const u = document.getElementById("qr-url-select").value || location.origin;
+  document.getElementById("qr-svg-img").src = "/api/qr.svg?url=" + encodeURIComponent(u);
+}
+function copyConnectUrl() {
+  const u = document.getElementById("qr-url-select").value || location.origin;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(u).then(() => showToast("📋 Đã sao chép: " + u));
+  } else {
+    prompt("Sao chép link kết nối:", u);
+  }
+}
+
+// Direct 1-Click Camera Corner Picker Wizard (eliminates stale clicked_px completely!)
+const CORNER_LABEL = {
+  C1: "C1 (Xa–Trái)",
+  C2: "C2 (Xa–Phải)",
+  C3: "C3 (Gần–Phải)",
+  C4: "C4 (Gần–Trái)",
+};
+let pickQueue = [];
+
+function updatePickBanner() {
+  const banner = document.getElementById("cam-pick-banner");
+  const wrap = document.getElementById("cam-wrap");
+  ["C1", "C2", "C3", "C4"].forEach(k => {
+    const g = document.getElementById("gq-" + k);
+    if (g) g.classList.toggle("active-q", pickQueue[0] === k);
+  });
+  if (pickQueue.length > 0) {
+    const cur = pickQueue[0];
+    const step = pickQueue.length > 1 ? ` (còn ${pickQueue.length} góc)` : "";
+    document.getElementById("cam-pick-txt").textContent =
+      `🎯 ĐANG CHẤM ${CORNER_LABEL[cur]}${step}: Giữ robot ở OBSERVE, click vào vùng sáng góc đó trên ảnh!`;
+    banner.classList.add("show");
+    wrap.classList.add("picking");
+    banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } else {
+    banner.classList.remove("show");
+    wrap.classList.remove("picking");
+  }
+}
+
+async function startPickAllCorners() {
+  await postJSON("/api/calib/mode", { active: true });
+  await calibGoto("observe");
+  pickQueue = ["C1", "C2", "C3", "C4"];
+  updatePickBanner();
+  showToast("🎯 Robot đang về OBSERVE — click lần lượt C1 → C2 → C3 → C4 trên ảnh camera!");
+}
+
+async function startPickSingleCorner(name) {
+  await postJSON("/api/calib/mode", { active: true });
+  pickQueue = [name];
+  updatePickBanner();
+  showToast(`🎯 Click thẳng lên ảnh camera tại góc ${CORNER_LABEL[name]}!`);
+}
+
+async function cancelPickWizard() {
+  pickQueue = [];
+  updatePickBanner();
+  await postJSON("/api/calib/mode", { active: false });
+}
+
+// Calibration & Safety actions
+function calibSave(kind, name) { postJSON("/api/calib/save", name ? { kind, name } : { kind }); }
+async function calibSnapAI(name) {
+  const r = await postJSON("/api/calib/save", { kind: "corner_px", name, source: "ai" });
+  if (r.ok) showToast(`🔴 Đã bắt AI ${name} = [${r.pixel[0]}, ${r.pixel[1]}] (${r.source})`);
+}
+async function calibSaveCornerAng(name) {
+  const r = await postJSON("/api/calib/save", { kind: "corner_angles", name });
+  if (r.ok) {
+    if (r.warning) showToast("⚠️ " + r.warning);
+    else showToast(`🤖 Đã lưu góc tay ${name} = [${r.angles.join(",")}]`);
+  }
+}
+async function calibClearCorners() {
+  if (!confirm("Xóa riêng 4 góc C1–C4 để chấm lại? (Vẫn giữ nguyên Kẹp, OBSERVE và 4 Ô thả!)")) return;
+  const r = await postJSON("/api/calib/clear_corners", {});
+  if (r.ok) showToast("🔄 Đã xóa riêng 4 góc C1–C4 — sẵn sàng chấm lại!");
+}
+async function calibTestPoint() {
+  const r = await postJSON("/api/calib/test_point", { source: "auto" });
+  if (r.ok) showToast(`🎯 Hạ ngàm mở thử vào [${r.pixel[0]}, ${r.pixel[1]}] (${r.source})...`);
+}
+async function calibTpsGrabAI() {
+  const r = await postJSON("/api/calib/extra_px", { source: "ai" });
+  if (r.ok) showToast(`🔴 Đã khóa tâm khối [${r.pixel[0]}, ${r.pixel[1]}] (${r.source}) — giờ lái kẹp ôm khối rồi bấm Lưu điểm bù!`);
+}
+async function calibTpsSave() {
+  const r = await postJSON("/api/calib/extra_save", {});
+  if (r.ok) showToast(`✨ Đã lưu điểm bù TPS ${r.name} = [${r.angles.join(",")}]!`);
+}
+async function calibTpsDelete(name) {
+  const r = await postJSON("/api/calib/extra_delete", { name });
+  if (r.ok) showToast(`🗑 Đã xóa điểm bù ${name}`);
+}
+function calibGoto(kind, name) { postJSON("/api/calib/goto", name ? { kind, name } : { kind }); }
+function coupledJog(dir) { cmd("COUPLED_JOG", { dir, step: 4 }); }
+async function trimDelta(delta) {
+  const r = await postJSON("/api/calib/trim", { delta });
+  if (r.ok) showToast(`🎚️ Bù gắp toàn khay: [${r.grasp_trim.slice(0,5).join(", ")}]°`);
+}
+async function trimReset() {
+  const r = await postJSON("/api/calib/trim", { reset: true });
+  if (r.ok) showToast("↺ Đã đưa bù gắp toàn khay về 0°");
+}
+async function calibCorrectLast() {
+  const r = await postJSON("/api/calib/correct_last", {});
+  if (r.ok) showToast(`✨ Đã tự học sửa lệch ${r.name} tại [${r.pixel[0]}, ${r.pixel[1]}] — thử gắp lại ngay!`);
+}
+async function calibLockTrayRef() {
+  const r = await postJSON("/api/calib/lock_tray_ref", {});
+  if (r.ok) showToast("🔒 Đã chụp ảnh Khóa Khay Chuẩn & BẬT Tray-Lock!");
+}
+async function toggleTrayLock() {
+  const cur = lastState && lastState.calib ? !!lastState.calib.tray_lock_enabled : false;
+  const r = await postJSON("/api/calib/tray_lock_toggle", { enabled: !cur });
+  if (r.ok) showToast(r.tray_lock_enabled ? "🔒 Đã BẬT Tray-Lock (ngưỡng khóa >= 78%)!" : "🔓 Đã TẮT Tray-Lock (chạy TPS thuần không nhiễu)!");
+}
+async function toggleSlotSnap() {
+  const cur = lastState && lastState.calib ? !!lastState.calib.slot_snap_enabled : false;
+  const r = await postJSON("/api/calib/slot_snap", { enabled: !cur, radius_px: 85 });
+  if (r.ok) showToast(r.slot_snap_enabled ? "📌 Đã BẬT Khóa Ô Chuẩn 100% (vòng xanh lá trên camera)!" : "🎯 Đã chuyển sang chế độ Gắp Tự Do TPS toàn khay!");
+}
+function toggleDhTable() {
+  const w = document.getElementById("dh-wrap");
+  if (w) w.style.display = w.style.display === "none" ? "block" : "none";
+}
+function fillIkFromFk() {
+  if (!lastState || !lastState.fk) return;
+  document.getElementById("ik-x").value = Math.round(lastState.fk.x_mm);
+  document.getElementById("ik-y").value = Math.round(lastState.fk.y_mm);
+  document.getElementById("ik-z").value = Math.round(lastState.fk.z_mm);
+  document.getElementById("ik-pitch").value = Math.round(lastState.fk.pitch_deg);
+  showToast("📍 Đã lấy tọa độ TCP hiện tại từ Động học thuận DH!");
+}
+async function solveIk(move) {
+  const body = {
+    x_mm: parseFloat(document.getElementById("ik-x").value),
+    y_mm: parseFloat(document.getElementById("ik-y").value),
+    z_mm: parseFloat(document.getElementById("ik-z").value),
+    pitch_deg: parseFloat(document.getElementById("ik-pitch").value),
+  };
+  const r = await postJSON(move ? "/api/ik/goto" : "/api/ik/preview", body);
+  const lbl = document.getElementById("ik-res-lbl");
+  if (r.ok) {
+    lbl.style.color = "#15803d";
+    lbl.textContent = `✅ Nghiệm IK: q = [${r.servo_angles.join(", ")}]° | Sai số FK↔IK = ${r.pos_err_mm} mm` + (move ? " (Đang di chuyển Quintic...)" : "");
+  } else if (r.error) {
+    lbl.style.color = "#dc2626";
+    lbl.textContent = `❌ ${r.error}`;
+  }
+}
+async function setCtrlMode(mode) {
+  const r = await cmd("SET_CTRL_MODE", { mode });
+  if (r.ok) {
+    const names = { fuzzy_pid: "Fuzzy-PID Tự chỉnh (49 luật)", pid: "PID Kinh điển", smc: "Trượt Động học KSMC (Lyapunov)" };
+    showToast("🎛️ Đã chuyển sang: " + (names[mode] || mode));
+  }
+}
+async function saveControlSettings() {
+  const r = await postJSON("/api/control/pid", {
+    mode: document.getElementById("ctrl-mode-sel").value,
+    kp: parseFloat(document.getElementById("pid-kp").value),
+    ki: parseFloat(document.getElementById("pid-ki").value),
+    kd: parseFloat(document.getElementById("pid-kd").value),
+    deadband_px: parseInt(document.getElementById("pid-db").value, 10),
+    kalman_enabled: document.getElementById("chk-kalman").checked,
+    use_quintic: document.getElementById("chk-quintic").checked,
+    closed_loop_retry: document.getElementById("chk-retry").checked,
+  });
+  if (r.ok) showToast("🎛️ Đã cập nhật bộ điều khiển, Kalman & Quỹ đạo bậc 5!");
+}
+async function resetExperimentStats() {
+  const r = await postJSON("/api/control/pid", { reset_exp: true });
+  if (r.ok) showToast("↺ Đã làm mới bảng thống kê thực nghiệm CSV!");
+}
+async function resetPidHistory() {
+  const r = await postJSON("/api/control/pid", { reset_pid: true });
+  if (r.ok) showToast("📈 Đã làm mới đồ thị đáp ứng IBVS");
+}
+function drawPidChart(pid) {
+  const cv = document.getElementById("pid-chart");
+  if (!cv || !pid) return;
+  const cw = Math.round(cv.clientWidth || 440);
+  if (cw > 120 && cv.width !== cw) cv.width = cw;
+  const ctx = cv.getContext("2d");
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+
+  const midY = h / 2;
+  const maxE = 240;
+  const dbH = Math.round((pid.deadband_px / maxE) * (h / 2));
+  // Subtle academic gridlines
+  ctx.strokeStyle = "#f1f5f9";
+  ctx.lineWidth = 1;
+  for (let gx = 40; gx < w; gx += 50) {
+    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+  }
+  // Deadband green safe zone
+  ctx.fillStyle = "rgba(22, 163, 74, 0.12)";
+  ctx.fillRect(0, midY - dbH, w, dbH * 2);
+  ctx.strokeStyle = "#94a3b8";
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(0, midY);
+  ctx.lineTo(w, midY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const hist = pid.history || [];
+  if (hist.length < 2) {
+    const msg = "Bật '👁️ Bám vật (IBVS)' để vẽ đường hội tụ sai số e(t)";
+    ctx.font = "600 11.5px -apple-system, Segoe UI, sans-serif";
+    const tw = ctx.measureText(msg).width;
+    const bx = Math.max(8, (w - tw) / 2 - 8);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.fillRect(bx, midY - 11, tw + 16, 22);
+    ctx.fillStyle = "#475569";
+    ctx.textAlign = "center";
+    ctx.fillText(msg, w / 2, midY + 4);
+    ctx.textAlign = "start";
+    return;
+  }
+  const colorMap = { fuzzy_pid: "#7c3aed", pid: "#0284c7", smc: "#ea580c" };
+  ctx.strokeStyle = colorMap[pid.mode] || "#0284c7";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  hist.forEach((pt, idx) => {
+    const x = (idx / Math.max(1, hist.length - 1)) * (w - 14) + 7;
+    const clamped = Math.max(-maxE, Math.min(maxE, pt.e));
+    const y = midY - (clamped / maxE) * (h / 2 - 7);
+    if (idx === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+function calibFixCorners() {
+  postJSON("/api/calib/fix_corners", { mode: "auto" }).then(r => r.ok && showToast("✅ Đã sửa thứ tự C3 ↔ C4!"));
+}
+function saveLift() {
+  postJSON("/api/calib/save", {
+    kind: "lift",
+    lift_j2_delta: parseInt(document.getElementById("lift-j2").value, 10),
+    lift_j3_delta: parseInt(document.getElementById("lift-j3").value, 10),
+    grip_squeeze_deg: parseInt(document.getElementById("grip-squeeze").value, 10),
+  });
+}
+function calibCommit() { postJSON("/api/calib/commit").then(r => r.ok && showToast("💾 Đã lưu robot_calib.json!")); }
+function calibReset() {
+  if (confirm("Xóa dữ liệu Calibrate để làm lại từ đầu?")) postJSON("/api/calib/reset");
+}
 function saveSafety() {
   const limits = [];
   for (let i = 1; i <= 6; i++) {
-    const lo = parseInt(document.getElementById("lim-lo-" + i).value, 10) || 15;
-    const hi = parseInt(document.getElementById("lim-hi-" + i).value, 10) || 165;
-    limits.push([lo, hi]);
+    const lo = parseInt(document.getElementById("lim-lo-" + i).value, 10);
+    const hi = parseInt(document.getElementById("lim-hi-" + i).value, 10);
+    limits.push([isNaN(lo) ? 0 : lo, isNaN(hi) ? 180 : hi]);
   }
-  const idle_off_sec = parseInt(document.getElementById("sel-idle-off").value, 10);
-  const grip_relax_deg = parseInt(document.getElementById("sel-grip-relax").value, 10);
-  postJSON("/api/safety", { joint_limits: limits, idle_off_sec, grip_relax_deg });
+  postJSON("/api/safety", {
+    joint_limits: limits,
+    idle_off_sec: parseInt(document.getElementById("sel-idle-off").value, 10),
+    grip_relax_deg: parseInt(document.getElementById("sel-grip-relax").value, 10),
+  }).then(r => r.ok && showToast("🛡️ Đã áp dụng lá chắn bảo vệ Servo!"));
 }
 
-// Build 6-joint controls dynamically
 function initJointsUI() {
   const cont = document.getElementById("joints-container");
   const mini = document.getElementById("calib-mini-jog");
@@ -858,9 +2056,9 @@ function initJointsUI() {
     cont.appendChild(row);
 
     const mrow = document.createElement("div");
-    mrow.style.cssText = "display:grid;grid-template-columns:130px 44px 44px 44px 44px 44px;gap:4px;align-items:center;margin-bottom:4px;";
+    mrow.style.cssText = "display:grid;grid-template-columns:110px 42px 38px 42px 38px 42px;gap:4px;align-items:center;margin-bottom:4px;";
     mrow.innerHTML = `
-      <span style="font-size:12px;color:#cbd5e1;">${j.name}</span>
+      <span style="font-size:11.5px;color:#1e293b;font-weight:600;">${j.name}</span>
       <button class="btn-sm" onclick="jog(${j.idx}, -10)">-10</button>
       <button class="btn-sm" onclick="jog(${j.idx}, -3)">-3</button>
       <span id="mjv-${j.idx}" class="joint-val" style="text-align:center;">90°</span>
@@ -870,51 +2068,163 @@ function initJointsUI() {
     mini.appendChild(mrow);
 
     const lrow = document.createElement("div");
-    lrow.style.cssText = "display:grid;grid-template-columns:145px 1fr 1fr 68px;gap:6px;align-items:center;margin-bottom:5px;";
+    lrow.style.cssText = "display:grid;grid-template-columns:125px 1fr 1fr 56px;gap:5px;align-items:center;margin-bottom:5px;";
     lrow.innerHTML = `
-      <span style="font-size:12px;color:#cbd5e1;">${j.name}</span>
-      <label style="font-size:11.5px;color:#94a3b8;display:flex;align-items:center;gap:4px;">Min <input id="lim-lo-${j.idx}" type="number" min="0" max="175" value="0" style="width:60px;padding:4px 6px;"></label>
-      <label style="font-size:11.5px;color:#94a3b8;display:flex;align-items:center;gap:4px;">Max <input id="lim-hi-${j.idx}" type="number" min="5" max="180" value="180" style="width:60px;padding:4px 6px;"></label>
+      <span style="font-size:11.5px;color:#1e293b;font-weight:600;">${j.name}</span>
+      <label style="font-size:11px;color:#475569;display:flex;align-items:center;gap:3px;">Min <input id="lim-lo-${j.idx}" type="number" min="0" max="175" value="0" style="width:54px;padding:4px 5px;min-height:30px;"></label>
+      <label style="font-size:11px;color:#475569;display:flex;align-items:center;gap:3px;">Max <input id="lim-hi-${j.idx}" type="number" min="5" max="180" value="180" style="width:54px;padding:4px 5px;min-height:30px;"></label>
       <button class="btn-sm" onclick="cmd('RELEASE_JOINT',{idx:${j.idx}})" title="Thả lực riêng khớp này">OFF</button>
     `;
     limc.appendChild(lrow);
   });
 }
 
-// Click on live camera image -> send exact 640x480 coordinate
-document.getElementById("cam-wrap").addEventListener("click", ev => {
+function camEventToXY(ev) {
   const img = document.getElementById("cam-img");
   const rect = img.getBoundingClientRect();
-  if (rect.width <= 0 || rect.height <= 0) return;
-  const x = Math.round(((ev.clientX - rect.left) / rect.width) * 640);
-  const y = Math.round(((ev.clientY - rect.top) / rect.height) * 480);
+  if (rect.width <= 0 || rect.height <= 0) return null;
+  const x = Math.max(0, Math.min(639, Math.round(((ev.clientX - rect.left) / rect.width) * 640)));
+  const y = Math.max(0, Math.min(479, Math.round(((ev.clientY - rect.top) / rect.height) * 480)));
+  return { x, y, relX: ev.clientX - rect.left, relY: ev.clientY - rect.top, w: rect.width, h: rect.height };
+}
+
+const camWrapEl = document.getElementById("cam-wrap");
+const camCursorTag = document.getElementById("cam-cursor-tag");
+
+function pickExactBlock(shape, color, gx, gy) {
+  if (lastState && lastState.busy_task) {
+    showToast("⏳ Robot đang bận thực hiện thao tác khác!");
+    return;
+  }
+  cmd("PICK", { shape: shape || "all", color: color || "all", gx: gx, gy: gy }).then(r => {
+    if (r && r.ok) showToast(`🎯 Đang gắp đúng khối ${shape} (${color}) tại [${gx}, ${gy}]!`);
+  });
+}
+
+camWrapEl.addEventListener("mousemove", ev => {
+  const p = camEventToXY(ev);
+  if (!p) return;
+  if (pickQueue.length > 0 && isAdmin) {
+    camCursorTag.textContent = `🎯 ${pickQueue[0]}: x=${p.x}, y=${p.y}`;
+    camCursorTag.style.display = "block";
+    camWrapEl.style.cursor = "crosshair";
+  } else if (currentTab === "ai" && lastState && Array.isArray(lastState.detections)) {
+    let hit = null, bestD = 55;
+    for (const d of lastState.detections) {
+      const dist = Math.hypot(p.x - d.gx, p.y - d.gy);
+      if (dist < bestD) { bestD = dist; hit = d; }
+    }
+    if (hit) {
+      camCursorTag.textContent = `🎯 Bấm để gắp: ${hit.shape} (${hit.color})`;
+      camCursorTag.style.display = "block";
+      camWrapEl.style.cursor = "pointer";
+    } else if (isAdmin) {
+      camCursorTag.textContent = `x=${p.x}, y=${p.y}`;
+      camCursorTag.style.display = "block";
+      camWrapEl.style.cursor = "crosshair";
+    } else {
+      camCursorTag.style.display = "none";
+      camWrapEl.style.cursor = "default";
+      return;
+    }
+  } else if (isAdmin) {
+    camCursorTag.textContent = `x=${p.x}, y=${p.y}`;
+    camCursorTag.style.display = "block";
+    camWrapEl.style.cursor = "crosshair";
+  } else {
+    camCursorTag.style.display = "none";
+    camWrapEl.style.cursor = "default";
+    return;
+  }
+  const left = p.relX > p.w - 175 ? Math.max(6, p.relX - 172) : p.relX + 12;
+  const top = p.relY < 34 ? p.relY + 14 : p.relY - 28;
+  camCursorTag.style.left = left + "px";
+  camCursorTag.style.top = top + "px";
+});
+camWrapEl.addEventListener("mouseleave", () => { camCursorTag.style.display = "none"; });
+
+camWrapEl.addEventListener("click", async ev => {
+  const p = camEventToXY(ev);
+  if (!p) return;
+  const { x, y } = p;
+  if (isAdmin && pickQueue.length > 0) {
+    const target = pickQueue[0];
+    const r = await postJSON("/api/calib/save", { kind: "corner_px", name: target, x, y });
+    if (r.ok) {
+      pickQueue.shift();
+      updatePickBanner();
+      if (pickQueue.length === 0) {
+        await postJSON("/api/calib/mode", { active: false });
+        showToast(`✅ Đã chấm ${target} = [${x}, ${y}] — Xong tọa độ ảnh!`);
+      } else {
+        showToast(`✅ Đã chấm ${target} = [${x}, ${y}] → tiếp tục click ${CORNER_LABEL[pickQueue[0]]}!`);
+      }
+    }
+    return;
+  }
+  // Tap/Click directly on any detected block in Tab 1 (AI & Lệnh) to pick THAT EXACT block!
+  if (currentTab === "ai" && lastState && Array.isArray(lastState.detections) && lastState.detections.length > 0) {
+    let hit = null, bestD = 55;
+    for (const d of lastState.detections) {
+      const dist = Math.hypot(x - d.gx, y - d.gy);
+      if (dist < bestD) { bestD = dist; hit = d; }
+    }
+    if (hit) {
+      pickExactBlock(hit.shape, hit.color, hit.gx, hit.gy);
+      return;
+    }
+  }
+  if (!isAdmin) return;
   postJSON("/api/calib/click", { x, y });
 });
 
 function setBadge(id, cls, text) {
   const el = document.getElementById(id);
+  if (!el) return;
   el.className = "badge " + cls;
   el.innerHTML = `<span class="dot"></span>${text}`;
 }
 
 function renderState(s) {
   lastState = s;
-  setBadge("b-stm32", s.stm32_connected ? "ok" : "warn", s.stm32_connected ? "STM32 OK" : "STM32 SIM");
-  setBadge("b-pca", s.pca_ok ? "ok" : (s.stm32_connected ? "err" : "warn"), s.pca_ok ? "PCA9685" : "PCA OFF");
-  setBadge("b-ps2", s.ps2_ok ? "ok" : "warn", s.ps2_ok ? (s.ps2_armed ? "PS2 ARMED" : "PS2 OK") : "PS2 OFF");
-  setBadge("b-cam", s.camera_ok ? "ok" : "warn", s.camera_ok ? "CAM OK" : (s.demo_mode ? "DEMO CAM" : "NO CAM"));
-  setBadge("b-mic", s.voice_ok ? "ok" : "warn", s.voice_ok ? "MIC OK" : "MIC OFF");
-  setBadge("b-spk", s.speaker_enabled ? "ok" : "warn", s.speaker_enabled ? "LOA ON" : "LOA MUTE");
-  setBadge("b-cal", s.calib && s.calib.ready ? "ok" : "warn", s.calib && s.calib.ready ? "CALIB OK" : "CHƯA CALIB");
-  if (!s.servos_energized) {
-    setBadge("b-safe", "ok", "❄️ SERVO OFF");
-  } else if (s.idle_off_sec > 0) {
-    setBadge("b-safe", s.idle_remaining_sec <= 12 ? "warn" : "ok", `🛡️ Auto-OFF ${s.idle_remaining_sec}s`);
-  } else {
-    setBadge("b-safe", "warn", "⚡ ĐANG GIỮ LỰC");
+  if (!!s.is_admin !== isAdmin) {
+    isAdmin = !!s.is_admin;
+    if (!isAdmin && getAdminToken()) setAdminToken("", false);
+    updateRoleUI();
+    if (!isAdmin && (currentTab === "calib" || currentTab === "admin")) switchTab("ai");
   }
 
-  // Sync slider bounds & safety tab inputs
+  document.getElementById("b-online").textContent = `👥 ${s.online_count || 1}`;
+  setBadge("b-stm32", s.stm32_connected ? "ok" : "warn", s.stm32_connected ? "STM32 OK" : "SIM");
+  setBadge("b-cam", s.camera_ok ? "ok" : "warn", s.camera_ok ? "CAM OK" : (s.demo_mode ? "DEMO" : "NO CAM"));
+  setBadge("b-mic", s.voice_ok ? "ok" : "warn", s.voice_ok ? "MIC OK" : "MIC OFF");
+  setBadge("b-cal", s.calib && s.calib.ready ? "ok" : "warn", s.calib && s.calib.ready ? "CALIB OK" : "CHƯA CALIB");
+  if (!s.servos_energized) {
+    setBadge("b-safe", "ok", "❄️ OFF");
+  } else if (s.idle_off_sec > 0) {
+    setBadge("b-safe", s.idle_remaining_sec <= 12 ? "warn" : "ok", `🛡️ ${s.idle_remaining_sec}s`);
+  } else {
+    setBadge("b-safe", "warn", "⚡ ON");
+  }
+
+  // Guest Read-Only banner
+  document.getElementById("readonly-banner").classList.toggle("show", !!s.guest_readonly && !isAdmin);
+
+  const roBtn = document.getElementById("btn-guest-ro");
+  if (roBtn) {
+    roBtn.className = s.guest_readonly ? "btn-amber" : "btn-green";
+    roBtn.textContent = s.guest_readonly ? "👀 Khách: CHỈ XEM" : "🟢 Khách: ĐƯỢC ĐIỀU KHIỂN";
+  }
+
+  // Connected devices list (Admin)
+  const cl = document.getElementById("clients-list");
+  if (cl && s.clients && s.clients.length) {
+    cl.innerHTML = s.clients.map(c =>
+      `<div class="client-row"><span>📱 <strong>${c.device}</strong> <span style="color:#64748b;">(${c.ip})</span></span><span class="badge ${c.role==='Admin'?'ok':''}">${c.role}</span></div>`
+    ).join("");
+  }
+
+  // Sync slider limits & safety controls
   if (s.joint_limits && s.joint_limits.length === 6) {
     for (let i = 1; i <= 6; i++) {
       const sl = document.getElementById("sl-" + i);
@@ -943,24 +2253,55 @@ function renderState(s) {
   const pttBtn = document.getElementById("btn-ptt");
   if (s.voice_listening) {
     pttBtn.classList.add("listening");
-    pttBtn.textContent = "🔴 ĐANG GHI ÂM (2.5s) — NÓI NGAY...";
+    pttBtn.textContent = "🔴 ĐANG NGHE (2.5s)...";
   } else {
     pttBtn.classList.remove("listening");
-    pttBtn.textContent = "🎤 Bấm để nói lệnh tiếng Việt (2.5 giây) [Phím V]";
+    pttBtn.textContent = "🎤 Nói ngay (2.5s)";
+  }
+
+  const autoOn = (s.voice_mode === "both" || s.voice_mode === "vad");
+  const autoBtn = document.getElementById("btn-voice-auto");
+  if (autoBtn) {
+    autoBtn.className = autoOn ? "active-toggle" : "";
+    autoBtn.textContent = autoOn ? "🟢 Tự nghe liên tục: BẬT" : "⚪ Tự nghe liên tục: TẮT";
+  }
+  const vLbl = document.getElementById("voice-mode-lbl");
+  if (vLbl) {
+    vLbl.textContent = autoOn ? "Rảnh tay 24/7 (VAD)" : "Chỉ bấm nút (PTT)";
+    vLbl.style.color = autoOn ? "#15803d" : "#64748b";
+  }
+  const rmsVal = Number(s.voice_rms || 0);
+  const thrVal = Math.max(0.01, Number(s.voice_trigger_rms || 0.025));
+  const maxScale = Math.max(0.12, thrVal * 3.0);
+  const mFill = document.getElementById("mic-meter-fill");
+  const mThr = document.getElementById("mic-meter-thr");
+  const mLbl = document.getElementById("mic-rms-lbl");
+  if (mFill && mThr && mLbl) {
+    const pct = Math.min(100, Math.round((rmsVal / maxScale) * 100));
+    const thrPct = Math.min(95, Math.round((thrVal / maxScale) * 100));
+    mFill.style.width = pct + "%";
+    mFill.style.background = rmsVal >= thrVal ? "#dc2626" : "#16a34a";
+    mThr.style.left = thrPct + "%";
+    mLbl.textContent = rmsVal.toFixed(3);
   }
 
   const trkBtn = document.getElementById("btn-track");
   trkBtn.className = s.ai_track ? "active-toggle" : "";
-  trkBtn.textContent = s.ai_track ? "👁️ Đang bám" : "👁️ Bám vật";
+  trkBtn.textContent = s.ai_track ? "👁️ Đang bám 6 khớp" : "👁️ Bám 6 khớp";
+  const chkAp = document.getElementById("chk-track-autopick");
+  if (chkAp && typeof s.track_auto_pick === "boolean") chkAp.checked = s.track_auto_pick;
+  const tlLbl = document.getElementById("track-lock-lbl");
+  if (tlLbl) tlLbl.textContent = (s.ai_track && s.track_lock_pct > 0) ? `🔒 ${s.track_lock_pct}%` : "";
 
   const spkBtn = document.getElementById("btn-spk-toggle");
-  spkBtn.className = "btn-sm " + (s.speaker_enabled ? "active-toggle" : "");
-  spkBtn.textContent = s.speaker_enabled ? "🔊 Loa: BẬT" : "🔇 Loa: TẮT";
+  if (spkBtn) {
+    spkBtn.className = s.speaker_enabled ? "active-toggle" : "";
+    spkBtn.textContent = s.speaker_enabled ? "🔊 Loa: BẬT" : "🔇 Loa: TẮT";
+  }
 
   const vm = document.getElementById("voice-mode");
-  if (document.activeElement !== vm) vm.value = s.voice_mode || "ptt";
+  if (vm && document.activeElement !== vm) vm.value = s.voice_mode || "ptt";
 
-  // Joint sliders
   for (let i = 1; i <= 6; i++) {
     const a = s.angles[i - 1];
     document.getElementById("mjv-" + i).textContent = a + "°";
@@ -970,61 +2311,288 @@ function renderState(s) {
     }
   }
 
-  // Detections
   const dl = document.getElementById("det-list");
   if (!s.detections || s.detections.length === 0) {
     dl.innerHTML = '<span style="color:#64748b;font-size:12px;">Chưa thấy khối nào trong vùng nhận diện</span>';
   } else {
     dl.innerHTML = s.detections.map(d =>
-      `<span class="det-chip">${d.shape} ${(d.score * 100).toFixed(0)}% • ${d.color} (${d.gx},${d.gy})</span>`
+      `<button type="button" class="det-chip" style="cursor:pointer;border:1px solid #38bdf8;min-height:28px;padding:3px 10px;" title="Bấm để gắp đúng khối này tại [${d.gx}, ${d.gy}]" onclick="pickExactBlock('${d.shape}','${d.color}',${d.gx},${d.gy})">🎯 ${d.shape} ${(d.score * 100).toFixed(0)}% • ${d.color}</button>`
     ).join("");
   }
 
-  // Calibration info
   if (s.calib) {
     const c = s.calib;
-    document.getElementById("cal-ready-lbl").textContent = c.ready ? "✅ Đủ điểm gắp thả" : "⚠️ Chưa đủ C1–C4 & Ô thả";
-    document.getElementById("cal-ready-lbl").style.color = c.ready ? "#4ade80" : "#fbbf24";
+    document.getElementById("cal-ready-lbl").textContent = c.ready ? "✅ Đủ điểm gắp thả" : "⚠️ Chưa đủ / cần kiểm tra C1–C4";
+    document.getElementById("cal-ready-lbl").style.color = c.ready ? "#15803d" : "#b45309";
+
+    document.getElementById("dup-px-warn").classList.toggle("show", !!c.corners_duplicate_px);
+
+    const needSwap = !!c.corners_crossed || !!c.corners_j1_swapped;
+    document.getElementById("bowtie-warn").classList.toggle("show", needSwap);
+    if (needSwap) {
+      const btxt = document.getElementById("bowtie-warn-txt");
+      if (c.corners_crossed && c.corners_j1_swapped) {
+        btxt.textContent = "⚠️ C3 và C4 đang bị chéo cả Ảnh & Góc tay (như kiểu chữ Z)! Bấm để đổi C3 ↔ C4:";
+      } else if (c.corners_crossed) {
+        btxt.textContent = "⚠️ 4 chấm ảnh C1–C4 đang bị bắt chéo hình nơ! Bấm để đổi tọa độ ảnh C3 ↔ C4:";
+      } else {
+        btxt.textContent = "⚠️ Góc xoay đế J1 của C3 và C4 đang bị ngược trái–phải so với C1–C2! Bấm để đổi góc tay C3 ↔ C4:";
+      }
+    }
+
+    const nearLim = Array.isArray(c.corners_near_limit) ? c.corners_near_limit : [];
+    document.getElementById("limit-warn").classList.toggle("show", nearLim.length > 0);
+    if (nearLim.length > 0) {
+      document.getElementById("limit-warn-txt").textContent =
+        `⚠️ Góc sát cữ cơ khí: ${nearLim.join(", ")} — nên đặt khối mẫu C1/C2 lùi gần đế robot hơn 2–4 cm (hoặc kéo khay lại gần) để kẹp gắp thoải mái!`;
+    }
+
     document.getElementById("cal-go").textContent = c.grip_open;
     document.getElementById("cal-gc").textContent = c.grip_close;
     document.getElementById("cal-obs").textContent = JSON.stringify(c.observe);
+    if (!calibLiftSyncedOnce && typeof c.lift_j2_delta === "number") {
+      document.getElementById("lift-j2").value = c.lift_j2_delta;
+      document.getElementById("lift-j3").value = c.lift_j3_delta;
+      document.getElementById("grip-squeeze").value = (typeof c.grip_squeeze_deg === "number") ? c.grip_squeeze_deg : 8;
+      calibLiftSyncedOnce = true;
+    }
+
     ["C1", "C2", "C3", "C4"].forEach(k => {
-      const el = document.getElementById("cal-" + k);
-      if (c.corners && c.corners[k]) {
-        el.textContent = `✅ px=${JSON.stringify(c.corners[k].pixel)} ang=${JSON.stringify(c.corners[k].angles)}`;
+      const entry = (c.corners && c.corners[k]) || {};
+      const pxEl = document.getElementById("cal-px-" + k);
+      const angEl = document.getElementById("cal-ang-" + k);
+      if (Array.isArray(entry.pixel) && entry.pixel.length === 2) {
+        pxEl.className = "pill-mini " + (c.corners_duplicate_px ? "warn" : "ok");
+        pxEl.textContent = `📍 [${entry.pixel[0]}, ${entry.pixel[1]}]`;
       } else {
-        el.textContent = "Chưa lưu";
+        pxEl.className = "pill-mini";
+        pxEl.textContent = "📍 Ảnh: Chưa lấy";
+      }
+      if (Array.isArray(entry.angles) && entry.angles.length === 6) {
+        const hitLim = entry.angles[1] <= 8 || entry.angles[1] >= 172 || entry.angles[4] <= 8 || entry.angles[4] >= 172;
+        angEl.className = "pill-mini " + (hitLim ? "warn" : "ok");
+        angEl.textContent = (hitLim ? "⚠️ " : "🤖 ") + `[${entry.angles.join(",")}]`;
+      } else {
+        angEl.className = "pill-mini";
+        angEl.textContent = "🤖 Góc: Chưa lưu";
       }
     });
     ["vuong", "tam_giac", "tru_tron", "chu_nhat"].forEach(k => {
       const el = document.getElementById("cal-bin-" + k);
-      if (c.bins && c.bins[k]) {
-        el.textContent = `✅ ${JSON.stringify(c.bins[k])}`;
+      el.textContent = (c.bins && c.bins[k]) ? `✅ ${JSON.stringify(c.bins[k])}` : "Chưa lưu";
+    });
+
+    const ex = Array.isArray(c.extra_points) ? c.extra_points : [];
+    const tpsBadge = document.getElementById("tps-badge");
+    if (tpsBadge) {
+      tpsBadge.className = "pill-mini " + (ex.length > 0 ? "ok" : "");
+      tpsBadge.textContent = ex.length > 0 ? `✨ TPS (${4 + ex.length} điểm)` : "4 góc (chưa có TPS)";
+    }
+    const pend = document.getElementById("tps-pending-lbl");
+    if (pend) {
+      pend.textContent = c.tps_pending_px
+        ? `🟣 Đang chờ lưu góc tay cho tâm khối [${c.tps_pending_px[0]}, ${c.tps_pending_px[1]}] — hãy lái kẹp ôm khối rồi bấm "➕ 2. Lưu điểm bù TPS"!`
+        : "";
+    }
+    const tlist = document.getElementById("tps-list");
+    if (tlist) {
+      if (ex.length === 0) {
+        tlist.innerHTML = '<div style="font-size:11.5px;color:#64748b;">Chưa có điểm bù TPS nào (thêm 1 điểm Giữa khay là độ chính xác tăng gấp 4 lần!).</div>';
       } else {
-        el.textContent = "Chưa lưu";
+        tlist.innerHTML = ex.map(ep => `
+          <div class="calib-item">
+            <span>🟣 <strong>${ep.name}</strong> <span class="calib-val">px=${JSON.stringify(ep.pixel)} • [${ep.angles.join(",")}]</span></span>
+            <div class="row">
+              <button class="btn-sm" onclick="calibGoto('extra','${ep.name}')">▶</button>
+              <button class="btn-sm" onclick="calibTpsDelete('${ep.name}')">✕</button>
+            </div>
+          </div>
+        `).join("");
       }
+    }
+    if (Array.isArray(c.grasp_trim)) {
+      const tl = document.getElementById("trim-lbl");
+      if (tl) tl.textContent = `ΔJ1..J5 = [${c.grasp_trim.slice(0, 5).map(v => (v >= 0 ? "+" + v : v)).join(", ")}]°`;
+    }
+    const snapBadge = document.getElementById("snap-badge");
+    const snapLbl = document.getElementById("snap-detail-lbl");
+    const snapBtn = document.getElementById("btn-snap-toggle");
+    const snapOn = !!c.slot_snap_enabled;
+    const lastPx = Array.isArray(c.last_pick_px) && c.last_pick_px.length === 2 ? c.last_pick_px : null;
+    if (snapBadge) {
+      snapBadge.className = "pill-mini " + (snapOn ? "ok" : "");
+      snapBadge.textContent = snapOn ? "📌 Khóa Ô 100%" : "🎯 Tự do TPS + Chống rơ";
+    }
+    if (snapBtn) {
+      snapBtn.className = snapOn ? "active-toggle" : "";
+      snapBtn.textContent = snapOn ? "📌 Khóa Ô Chuẩn 100%: BẬT" : "📌 Khóa Ô Chuẩn 100%: TẮT";
+    }
+    if (snapLbl) {
+      snapLbl.textContent = lastPx
+        ? `Điểm vừa thử gần nhất: [${lastPx[0]}, ${lastPx[1]}] — nhích kẹp ôm đúng khối rồi bấm nút xanh để tự học!`
+        : "Điểm vừa thử: Chưa có (về OBSERVE -> bấm 🎯 Thử hạ kẹp mở trước)";
+    }
+    const tlLbl = document.getElementById("tray-lock-lbl");
+    const tlBtn = document.getElementById("btn-tray-lock-toggle");
+    const tlEn = !!c.tray_lock_enabled;
+    if (tlBtn) {
+      tlBtn.className = tlEn ? "active-toggle" : "";
+      tlBtn.textContent = tlEn ? "🔒 Tray-Lock: BẬT" : "🔓 Tray-Lock: TẮT";
+    }
+    if (tlLbl) {
+      const tlOk = !!c.tray_lock_ready;
+      const sh = Array.isArray(c.tray_lock_shift) && c.tray_lock_shift.length >= 3 ? c.tray_lock_shift : [0, 0, 0];
+      if (!tlEn) {
+        tlLbl.className = "pill-mini";
+        tlLbl.textContent = "🔓 Tray-Lock: TẮT (TPS thuần — không nhiễu)";
+      } else if (!tlOk) {
+        tlLbl.className = "pill-mini";
+        tlLbl.textContent = "⏳ Tray-Lock: Hãy bấm Chụp Khóa Khay khi khay trống";
+      } else if (sh[2] >= 0.78) {
+        tlLbl.className = "pill-mini ok";
+        tlLbl.textContent = `🔒 Bù Δ=(${sh[0]>=0?'+':''}${sh[0]}, ${sh[1]>=0?'+':''}${sh[1]})px (${Math.round(sh[2]*100)}%)`;
+      } else {
+        tlLbl.className = "pill-mini";
+        tlLbl.textContent = `🔒 Tray-Lock chờ khớp cao (${Math.round(sh[2]*100)}%)`;
+      }
+    }
+  }
+
+  // Forward Kinematics (DH) real-time readout
+  if (s.fk) {
+    const fk = s.fk;
+    document.getElementById("fk-x").textContent = `${fk.x_mm} mm`;
+    document.getElementById("fk-y").textContent = `${fk.y_mm} mm`;
+    document.getElementById("fk-z").textContent = `${fk.z_mm} mm`;
+    document.getElementById("fk-r").textContent = `${fk.radius_mm} mm`;
+    document.getElementById("fk-p").textContent = `${fk.pitch_deg}°`;
+    const wEl = document.getElementById("fk-w");
+    wEl.textContent = fk.near_singularity ? `⚠️ ${fk.manipulability}` : String(fk.manipulability);
+    wEl.style.color = fk.near_singularity ? "#b45309" : "#15803d";
+    if (!ikSeededOnce) {
+      document.getElementById("ik-x").value = Math.round(fk.x_mm);
+      document.getElementById("ik-y").value = Math.round(fk.y_mm);
+      document.getElementById("ik-z").value = Math.round(fk.z_mm);
+      document.getElementById("ik-pitch").value = Math.round(fk.pitch_deg);
+      ikSeededOnce = true;
+    }
+    const tb = document.getElementById("dh-tbody");
+    if (tb && Array.isArray(fk.dh_table)) {
+      tb.innerHTML = fk.dh_table.map(r =>
+        `<tr><td>${r.joint}</td><td>${r.theta_deg}</td><td>${r.d_mm}</td><td>${r.a_mm}</td><td>${r.alpha_deg}</td></tr>`
+      ).join("");
+    }
+  }
+
+  // Multi-Mode IBVS chart, metrics & Admin sync
+  if (s.pid) {
+    const t = s.pid.terms || {};
+    const m = s.pid.metrics || {};
+    const pl = document.getElementById("pid-live-lbl");
+    if (pl) {
+      const kpTag = s.pid.mode === "fuzzy_pid" ? ` Kp=${t.eff_kp || s.pid.kp}` : "";
+      pl.textContent = `e=${t.err_px || 0}px | u=${t.u_deg || 0}°${kpTag}`;
+    }
+    ["fuzzy_pid", "pid", "smc"].forEach(md => {
+      const b = document.getElementById("mbtn-" + md);
+      if (b) b.classList.toggle("active", s.pid.mode === md);
+    });
+    const mSel = document.getElementById("ctrl-mode-sel");
+    if (mSel && document.activeElement !== mSel) mSel.value = s.pid.mode || "fuzzy_pid";
+    document.getElementById("m-rmse").textContent = `${m.rmse_px ?? 0} px`;
+    document.getElementById("m-ess").textContent = `${m.ess_px ?? 0} px`;
+    document.getElementById("m-os").textContent = `${m.overshoot_pct ?? 0}%`;
+    document.getElementById("m-ts").textContent = `${m.settling_s ?? 0} s`;
+    drawPidChart(s.pid);
+    if (!controlSyncedOnce) {
+      document.getElementById("pid-kp").value = s.pid.kp;
+      document.getElementById("pid-ki").value = s.pid.ki;
+      document.getElementById("pid-kd").value = s.pid.kd;
+      document.getElementById("pid-db").value = s.pid.deadband_px;
+      if (s.control) {
+        document.getElementById("chk-kalman").checked = s.control.kalman_enabled !== false;
+        document.getElementById("chk-quintic").checked = !!s.control.use_quintic;
+        document.getElementById("chk-retry").checked = !!s.control.closed_loop_retry;
+      }
+      controlSyncedOnce = true;
+    }
+  }
+
+  if (s.experiment) {
+    const eTot = document.getElementById("exp-tot");
+    const eOk1 = document.getElementById("exp-ok1");
+    const eRet = document.getElementById("exp-ret");
+    if (eTot) eTot.textContent = s.experiment.total || 0;
+    if (eOk1) eOk1.textContent = s.experiment.ok_first || 0;
+    if (eRet) eRet.textContent = s.experiment.ok_retry || 0;
+    const bs = s.experiment.by_shape || {};
+    ["vuong", "tam_giac", "tru_tron", "chu_nhat"].forEach(k => {
+      const el = document.getElementById("cnt-" + k);
+      if (el) el.textContent = bs[k] || 0;
     });
   }
 
-  // Logs
   const lb = document.getElementById("log-box");
-  const txt = (s.logs || []).join("\n");
-  if (lb.textContent !== txt) {
-    lb.textContent = txt;
-    lb.scrollTop = lb.scrollHeight;
+  if (lb) {
+    const txt = (s.logs || []).join("\n");
+    if (lb.textContent !== txt) {
+      lb.textContent = txt;
+      lb.scrollTop = lb.scrollHeight;
+    }
   }
 }
 
 async function poll() {
+  const epoch = authEpoch;
   try {
-    const r = await fetch("/api/state", { cache: "no-store" });
-    if (r.ok) renderState(await r.json());
+    const r = await fetch("/api/state", { cache: "no-store", headers: authHeaders() });
+    if (r.ok && epoch === authEpoch) renderState(await r.json());
   } catch (_) {}
-  setTimeout(poll, 260);
+  setTimeout(poll, 280);
 }
 
-// Keyboard shortcuts when not typing in input
+// PWA Install Banner + Service Worker
+let deferredPrompt = null;
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+window.addEventListener("beforeinstallprompt", ev => {
+  ev.preventDefault();
+  deferredPrompt = ev;
+  if (!isStandalone && !sessionStorage.getItem("r6_inst_dismiss")) {
+    document.getElementById("install-banner").classList.add("show");
+  }
+});
+if (isIOS && !isStandalone && !sessionStorage.getItem("r6_inst_dismiss")) {
+  document.getElementById("install-text").textContent = "📲 iPhone: Bấm nút Chia sẻ (↑) ở Safari → 'Thêm vào MH chính' để cài thành App!";
+  document.getElementById("btn-install-now").style.display = "none";
+  document.getElementById("install-banner").classList.add("show");
+}
+async function triggerInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById("install-banner").classList.remove("show");
+}
+function dismissInstall() {
+  sessionStorage.setItem("r6_inst_dismiss", "1");
+  document.getElementById("install-banner").classList.remove("show");
+}
+
+// Keyboard shortcuts (Laptop + PIN keypad)
 document.addEventListener("keydown", ev => {
+  const pinOpen = document.getElementById("pin-modal").classList.contains("open");
+  if (pinOpen) {
+    if (/^[0-9]$/.test(ev.key)) pinKey(ev.key);
+    else if (ev.key === "Backspace") pinClear();
+    else if (ev.key === "Enter") submitPin();
+    else if (ev.key === "Escape") closePinModal();
+    return;
+  }
   if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
   const k = ev.key.toLowerCase();
   if (ev.code === "Space") { ev.preventDefault(); cmd("STOP"); }
@@ -1046,6 +2614,7 @@ document.addEventListener("keydown", ev => {
 });
 
 initJointsUI();
+updateRoleUI();
 poll();
 </script>
 </body>

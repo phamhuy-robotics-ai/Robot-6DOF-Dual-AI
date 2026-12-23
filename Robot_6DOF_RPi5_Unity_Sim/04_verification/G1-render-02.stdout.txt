@@ -1,0 +1,4 @@
+
+Aborting batchmode due to failure:
+executeMethod method HuyRobotics.Sim.Editor.Phase1VisualVerification.Capture threw exception.
+

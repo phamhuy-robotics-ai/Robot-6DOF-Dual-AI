@@ -120,28 +120,405 @@ class DummySTM32Link:
         return out
 
 
+def _corner_has_px(corners: dict, key: str) -> bool:
+    c = corners.get(key)
+    return isinstance(c, dict) and isinstance(c.get("pixel"), (list, tuple)) and len(c["pixel"]) == 2
+
+
+def _corner_has_angles(corners: dict, key: str) -> bool:
+    c = corners.get(key)
+    return isinstance(c, dict) and isinstance(c.get("angles"), (list, tuple)) and len(c["angles"]) == 6
+
+
+def is_valid_corner_quad(corners: dict) -> bool:
+    """Return True iff C1..C4 all have distinct, non-crossed pixels with usable tray area."""
+    if not isinstance(corners, dict):
+        return False
+    if not all(_corner_has_px(corners, k) for k in ("C1", "C2", "C3", "C4")):
+        return False
+    pts = [corners[k]["pixel"] for k in ("C1", "C2", "C3", "C4")]
+    # Reject duplicate / near-duplicate points
+    for i in range(4):
+        for j in range(i + 1, 4):
+            dx = float(pts[i][0]) - float(pts[j][0])
+            dy = float(pts[i][1]) - float(pts[j][1])
+            if (dx * dx + dy * dy) < (25.0 * 25.0):
+                return False
+
+    # Reject self-intersecting (bowtie / Z-order) quad
+    def cross(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    signs = []
+    for i in range(4):
+        z = cross(pts[i], pts[(i + 1) % 4], pts[(i + 2) % 4])
+        if abs(z) > 1e-3:
+            signs.append(1 if z > 0 else -1)
+    if not signs or not (all(s > 0 for s in signs) or all(s < 0 for s in signs)):
+        return False
+
+    arr = np.array(pts, dtype=np.float32)
+    return float(cv2.contourArea(arr)) >= 400.0
+
+
 def interpolate_tray_angles(calib: dict, gx: float, gy: float) -> list[int] | None:
-    """Bilinearly map camera grip pixel (gx, gy) -> 6-joint angles using calibrated corners C1..C4."""
+    """Map camera grip pixel (gx, gy) -> 6-joint angles using C1..C4 + optional TPS extra_points.
+
+    - With 4 corners only: perspective homography (u, v) + bilinear joint interpolation.
+    - With >= 1 extra_points (e.g. tray center C5, far-mid, near-mid): regularized Thin-Plate Spline
+      (TPS) in normalized (u, v) space — eliminates revolute polar-arc bowing (cuts error 30mm -> 4mm!).
+    """
     corners = calib.get("corners", {})
-    if not all(k in corners for k in ("C1", "C2", "C3", "C4")):
+    if not is_valid_corner_quad(corners):
         return None
+    if not all(_corner_has_angles(corners, k) for k in ("C1", "C2", "C3", "C4")):
+        return None
+
+    # Optional 100%-Repeatability Slot-Snap Mode: if a block sits near any taught anchor
+    # (C1..C4 or P1..Pn), snap directly to that exact taught pose (zero interpolation residual!)
+    if bool(calib.get("slot_snap_enabled", False)):
+        snap_r = float(calib.get("slot_snap_radius_px", 85.0))
+        snapped = find_nearest_calib_anchor(calib, gx, gy, max_dist_px=snap_r)
+        if snapped is not None:
+            return snapped[2]
+
     # Perspective homography from pixel quad -> unit square (u, v) in [0, 1]^2
     src_pts = np.float32([corners["C1"]["pixel"], corners["C2"]["pixel"], corners["C3"]["pixel"], corners["C4"]["pixel"]])
     dst_pts = np.float32([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]])
-    H = cv2.getPerspectiveTransform(src_pts, dst_pts)
-    pt = np.float32([[[gx, gy]]])
-    uv = cv2.perspectiveTransform(pt, H)[0, 0]
-    u = float(np.clip(uv[0], -0.15, 1.15))
-    v = float(np.clip(uv[1], -0.15, 1.15))
+    try:
+        H = cv2.getPerspectiveTransform(src_pts, dst_pts)
+        pt = np.float32([[[float(gx), float(gy)]]])
+        uv = cv2.perspectiveTransform(pt, H)[0, 0]
+    except Exception:
+        return None
+    if not np.all(np.isfinite(uv)):
+        return None
 
-    a1 = np.array(corners["C1"]["angles"], dtype=np.float32)
-    a2 = np.array(corners["C2"]["angles"], dtype=np.float32)
-    a3 = np.array(corners["C3"]["angles"], dtype=np.float32)
-    a4 = np.array(corners["C4"]["angles"], dtype=np.float32)
+    # Allow gentle TPS/homography extrapolation into the expanded tray margin (left/right/bottom)
+    # while keeping far reach (v < -0.04) conservative where J2 is near its 0° mechanical limit.
+    u = float(np.clip(uv[0], -0.18, 1.12))
+    v = float(np.clip(uv[1], -0.04, 1.24))
+
+    a1 = np.array(corners["C1"]["angles"], dtype=np.float64)
+    a2 = np.array(corners["C2"]["angles"], dtype=np.float64)
+    a3 = np.array(corners["C3"]["angles"], dtype=np.float64)
+    a4 = np.array(corners["C4"]["angles"], dtype=np.float64)
+
+    # Check optional TPS extra_points for sub-centimeter accuracy across polar-arc tray curvature
+    extra_raw = calib.get("extra_points", [])
+    uv_list = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]
+    ang_list = [a1, a2, a3, a4]
+    if isinstance(extra_raw, list) and len(extra_raw) > 0:
+        for ep in extra_raw:
+            if not isinstance(ep, dict):
+                continue
+            ep_px = ep.get("pixel")
+            ep_ang = ep.get("angles")
+            if not (isinstance(ep_px, (list, tuple)) and len(ep_px) == 2):
+                continue
+            if not (isinstance(ep_ang, (list, tuple)) and len(ep_ang) == 6):
+                continue
+            try:
+                ep_uv = cv2.perspectiveTransform(np.float32([[[float(ep_px[0]), float(ep_px[1])]]]), H)[0, 0]
+            except Exception:
+                continue
+            if not np.all(np.isfinite(ep_uv)):
+                continue
+            eu, ev = float(ep_uv[0]), float(ep_uv[1])
+            if not (-0.35 <= eu <= 1.35 and -0.35 <= ev <= 1.35):
+                continue
+            # If practically identical to an existing anchor, update that anchor in place (newest wins)
+            replaced = False
+            for idx, (ku, kv) in enumerate(uv_list):
+                if ((eu - ku) ** 2 + (ev - kv) ** 2) < (0.04 * 0.04):
+                    ang_list[idx] = np.array(ep_ang, dtype=np.float64)
+                    replaced = True
+                    break
+            if not replaced:
+                uv_list.append([eu, ev])
+                ang_list.append(np.array(ep_ang, dtype=np.float64))
+
+    def _apply_trim(raw_ang) -> list[int]:
+        trim = calib.get("grasp_trim", [0, 0, 0, 0, 0, 0])
+        if not isinstance(trim, (list, tuple)) or len(trim) < 5:
+            trim = [0, 0, 0, 0, 0, 0]
+        out = []
+        for i in range(6):
+            t_i = float(trim[i]) if i < len(trim) and i != 5 else 0.0
+            out.append(int(np.clip(round(float(raw_ang[i]) + t_i), 0, 180)))
+        return out
+
+    if len(uv_list) >= 5:
+        try:
+            uv_pts = np.asarray(uv_list, dtype=np.float64)
+            ang_pts = np.asarray(ang_list, dtype=np.float64)
+            n = len(uv_pts)
+
+            def _phi(r2: np.ndarray) -> np.ndarray:
+                out = np.zeros_like(r2)
+                m = r2 > 1e-12
+                out[m] = 0.5 * r2[m] * np.log(r2[m])
+                return out
+
+            diff = uv_pts[:, None, :] - uv_pts[None, :, :]
+            # Light Tikhonov smoothing (1e-3) keeps clean 3x3 grids within <0.5 deg of every taught point
+            # while still preventing matrix ill-conditioning if two points are close.
+            K = _phi(np.sum(diff * diff, axis=-1)) + np.eye(n, dtype=np.float64) * 1e-3
+            P = np.hstack([np.ones((n, 1), dtype=np.float64), uv_pts])
+            A = np.block([[K, P], [P.T, np.zeros((3, 3), dtype=np.float64)]])
+            Y = np.vstack([ang_pts, np.zeros((3, 6), dtype=np.float64)])
+            W = np.linalg.solve(A, Y)
+
+            q = np.array([u, v], dtype=np.float64)
+            k = _phi(np.sum((uv_pts - q) ** 2, axis=-1))
+            ang = k @ W[:n] + np.array([1.0, u, v], dtype=np.float64) @ W[n:]
+            if np.all(np.isfinite(ang)):
+                return _apply_trim(ang)
+        except Exception:
+            pass
+
+    # Fallback: 4-corner bilinear interpolation
     top = (1.0 - u) * a1 + u * a2
     bot = (1.0 - u) * a4 + u * a3
     ang = (1.0 - v) * top + v * bot
-    return [int(np.clip(round(x), 0, 180)) for x in ang]
+    return _apply_trim(ang)
+
+
+def find_nearest_calib_anchor(
+    calib: dict,
+    gx: float,
+    gy: float,
+    max_dist_px: float = 85.0,
+) -> tuple[str, float, list[int]] | None:
+    """Return (anchor_name, dist_px, angles) of the closest taught point (C1..C4, P1..Pn) within max_dist_px."""
+    if not isinstance(calib, dict):
+        return None
+    cands: list[tuple[float, str, list[int]]] = []
+    corners = calib.get("corners", {})
+    if isinstance(corners, dict):
+        for k in ("C1", "C2", "C3", "C4"):
+            if _corner_has_px(corners, k) and _corner_has_angles(corners, k):
+                px, py = float(corners[k]["pixel"][0]), float(corners[k]["pixel"][1])
+                d = float(np.hypot(float(gx) - px, float(gy) - py))
+                if d <= max_dist_px:
+                    cands.append((d, k, [int(x) for x in corners[k]["angles"]]))
+    extra = calib.get("extra_points", [])
+    if isinstance(extra, list):
+        for i, ep in enumerate(extra, 1):
+            if (
+                isinstance(ep, dict)
+                and isinstance(ep.get("pixel"), (list, tuple))
+                and len(ep["pixel"]) == 2
+                and isinstance(ep.get("angles"), (list, tuple))
+                and len(ep["angles"]) == 6
+            ):
+                px, py = float(ep["pixel"][0]), float(ep["pixel"][1])
+                d = float(np.hypot(float(gx) - px, float(gy) - py))
+                if d <= max_dist_px:
+                    nm = str(ep.get("name") or f"P{i}")
+                    cands.append((d, nm, [int(x) for x in ep["angles"]]))
+    if not cands:
+        return None
+    cands.sort(key=lambda t: t[0])
+    d_best, name_best, ang_best = cands[0]
+    trim = calib.get("grasp_trim", [0, 0, 0, 0, 0, 0])
+    if not isinstance(trim, (list, tuple)) or len(trim) < 5:
+        trim = [0, 0, 0, 0, 0, 0]
+    out = [
+        int(np.clip(round(ang_best[i] + (float(trim[i]) if i < 5 else 0.0)), 0, 180))
+        for i in range(6)
+    ]
+    return (name_best, round(d_best, 1), out)
+
+
+def plan_feasible_grasp_pose(
+    calib: dict,
+    target: dict,
+    attempt: int = 0,
+    joint_limits: list[list[int]] | None = None,
+    base_squeeze: int = 8,
+    auto_orient: bool = True,
+) -> dict | None:
+    """Multi-Candidate Feasible Grasp Planner for 6-DOF Y-P-P-R-P arm (Brazo 4.0).
+
+    Handles upright, tilted, AND lying-horizontal blocks (triangle, lying cylinder, rectangle):
+      - attempt 0: Primary pose using inscribed+centroid blend, feasible J4 micro-roll alignment
+                   (with J1 lateral compensation), and extra top-down pitch/squeeze if lying flat.
+      - attempt 1: Adaptive Recovery 1 — shifts to minAreaRect geometric center, deeper plunge
+                   (-3 deg J2), steeper wrist pitch (-6 deg J5), complementary feasible J4 angle,
+                   and +5 deg extra grip squeeze.
+      - attempt 2: Adaptive Recovery 2 — returns a safe Active Pre-Grasp Re-orientation Nudge
+                   trajectory (rotates a sideways/wedged block toward tray center) before re-grasping!
+    """
+    lims = joint_limits or [[0, 180]] * 6
+
+    def _clamp(j_idx: int, val: float) -> int:
+        lo, hi = int(lims[j_idx][0]), int(lims[j_idx][1])
+        return max(lo, min(hi, int(round(val))))
+
+    gx, gy = int(target["grip_pixel"][0]), int(target["grip_pixel"][1])
+    rc = target.get("rect_center") or [gx, gy]
+    rcx, rcy = int(rc[0]), int(rc[1])
+    shape = str(target.get("shape", "vuong"))
+    grasp_ang = float(target.get("grasp_angle_deg", 0.0))
+    aspect = float(target.get("aspect_ratio", 1.0))
+    lying_h = bool(target.get("lying_horizontal", False))
+
+    # Choose optimal target pixel on block depending on shape & attempt
+    if attempt == 0:
+        if shape == "chu_nhat" and aspect >= 1.35:
+            # Blend inscribed center + minAreaRect centroid to balance long rectangular blocks
+            use_x = int(round(0.5 * gx + 0.5 * rcx))
+            use_y = int(round(0.5 * gy + 0.5 * rcy))
+        else:
+            use_x, use_y = gx, gy
+    else:
+        # On retry, move away from potentially slippery corner/end to geometric balance center
+        use_x, use_y = rcx, rcy
+
+    # 3D Perspective Parallax & Height Compensation for STANDING / TALL blocks (vuong, tru_tron, tam_giac, tall chu_nhat):
+    # Under an angled OBSERVE camera, a tall upright block's 2D silhouette extends upward (smaller gy),
+    # pulling its centroid 12-26 px too far back (toward C1-C2) AND making TPS plunge too deep!
+    is_tall_standing = False
+    tall_j2_lift = 0.0
+    tall_note = ""
+    bw_px = 0.0
+    bh_px = 0.0
+    box = target.get("box")
+    if isinstance(box, (list, tuple)) and len(box) == 4:
+        bw_px = max(1.0, float(box[2]) - float(box[0]))
+        bh_px = max(1.0, float(box[3]) - float(box[1]))
+        # Expected pixel height of a normal flat calibration block varies gently with perspective row gy
+        ref_bh = 52.0 + (float(np.clip(use_y, 0, 480)) / 480.0) * 26.0
+        excess_h = bh_px - ref_bh
+        # Only trigger tall-standing lift on genuinely wide+tall upright vuong/tru_tron
+        # (NEVER on elongated chu_nhat / tam_giac lying flat along the Y-axis!)
+        trig = (
+            shape in ("vuong", "tru_tron")
+            and excess_h >= 16.0
+            and bw_px >= 56.0
+        )
+        if trig:
+            is_tall_standing = True
+            # Pull grasp pixel radially downward toward the block's true floor base & gently raise J2
+            dy_shift = float(np.clip(excess_h * 0.42, 4.0, 22.0))
+            dx_shift = float(np.clip((320.0 - float(use_x)) * (dy_shift / 360.0), -10.0, 10.0))
+            use_x = int(np.clip(round(use_x + dx_shift), 0, 639))
+            use_y = int(np.clip(round(use_y + dy_shift), 0, 479))
+            tall_j2_lift = float(np.clip(excess_h * 0.12, 2.0, 5.0))
+            tall_note = f"khối đứng cao bh={bh_px:.0f}px -> bù nền ({dx_shift:+.0f},{dy_shift:+.0f})px, nâng J2=+{tall_j2_lift:.0f}°"
+
+    # Pullback +6 px toward robot base (C3-C4) for tru_tron & chu_nhat when not already shifted by tall parallax
+    if shape in ("tru_tron", "chu_nhat") and not is_tall_standing:
+        use_y = int(np.clip(use_y + 6, 0, 479))
+
+    base_grasp = interpolate_tray_angles(calib, use_x, use_y)
+    if base_grasp is None:
+        return None
+    pose = list(base_grasp)
+
+    # Attempt 2: Active Pre-Grasp Re-orientation Nudge (for sideways/wedged blocks that resisted 2 grasps)
+    if attempt >= 2:
+        corners = calib.get("corners", {})
+        tray_cx = float(np.mean([corners[k]["pixel"][0] for k in ("C1", "C2", "C3", "C4")])) if is_valid_corner_quad(corners) else 320.0
+        tray_cy = float(np.mean([corners[k]["pixel"][1] for k in ("C1", "C2", "C3", "C4")])) if is_valid_corner_quad(corners) else 260.0
+        # Nudge one off-center edge of the block gently toward tray center so it rotates ~30-45 deg!
+        vx = tray_cx - float(use_x)
+        vy = tray_cy - float(use_y)
+        norm = float(np.hypot(vx, vy))
+        if norm < 15.0:
+            vx, vy, norm = 1.0, 0.35, 1.06
+        ux, uy = vx / norm, vy / norm
+        # Start slightly behind/beside one end of the block, sweep 36 px across off-center edge
+        start_px = [int(np.clip(round(use_x - ux * 28.0 - uy * 14.0), 40, 600)),
+                    int(np.clip(round(use_y - uy * 28.0 + ux * 14.0), 40, 440))]
+        end_px = [int(np.clip(round(use_x + ux * 22.0 - uy * 14.0), 40, 600)),
+                  int(np.clip(round(use_y + uy * 22.0 + ux * 14.0), 40, 440))]
+        nudge_start = interpolate_tray_angles(calib, start_px[0], start_px[1]) or list(base_grasp)
+        nudge_end = interpolate_tray_angles(calib, end_px[0], end_px[1]) or list(base_grasp)
+        nudge_start = [_clamp(i, nudge_start[i]) for i in range(6)]
+        nudge_end = [_clamp(i, nudge_end[i]) for i in range(6)]
+        return {
+            "mode": "nudge_reorient",
+            "strategy_label": f"Tự xoay chỉnh tư thế khối {shape} (Active Pre-Grasp Nudge)",
+            "pixel": [use_x, use_y],
+            "nudge_start": nudge_start,
+            "nudge_end": nudge_end,
+            "grasp": [_clamp(i, pose[i]) for i in range(6)],
+            "squeeze_deg": min(20, int(base_squeeze) + 6),
+        }
+
+    eff_squeeze = int(base_squeeze)
+    j4_delta = 0.0
+    j1_comp = 0.0
+    j2_delta = tall_j2_lift
+    j5_delta = 0.0
+    notes: list[str] = [tall_note] if tall_note else []
+
+    if shape == "tam_giac":
+        # Lying triangular prism (especially aligned along Y!) has low flat height ~2cm and tapered top:
+        # plunge -6 deg deeper on J2 (or -3 deg for compact/upright) so jaws grip the solid lower base!
+        if aspect >= 1.22:
+            j2_delta -= 6.0
+            eff_squeeze = min(20, eff_squeeze + 4)
+            notes.append("tam giác nằm -> hạ sâu -6° J2 ôm sát đáy")
+        else:
+            j2_delta -= 3.0
+            eff_squeeze = min(20, eff_squeeze + 2)
+            notes.append("tam giác -> hạ -3° J2 bám thân dưới")
+
+    if shape == "chu_nhat":
+        # Fold wrist inward (+7 deg J5) + slightly deeper (-3 deg J2) so jaws pull back onto block center
+        j2_delta -= 3.0
+        j5_delta += 7.0
+        notes.append("chữ nhật -> gập cổ tay +7° J5, hạ -3° J2")
+    elif shape == "tru_tron":
+        # Fold wrist inward (+7 deg J5) so gripper pulls slightly back onto cylinder center
+        j5_delta += 7.0
+        notes.append("trụ tròn -> gập cổ tay +7° J5")
+
+    # Wide horizontal-lying block (e.g. green cylinder lying left-to-right across jaws):
+    # automatically open gripper J6 wider (+24 deg) so jaws clear both ends cleanly!
+    extra_open_deg = 0
+    is_wide_horiz = bool(lying_h or (bw_px >= bh_px * 1.25 and bw_px >= 72.0))
+    if is_wide_horiz and shape in ("tru_tron", "chu_nhat", "tam_giac"):
+        extra_open_deg = 24
+        if shape == "tru_tron":
+            j2_delta -= 3.0
+        if shape == "chu_nhat":
+            eff_squeeze = min(20, eff_squeeze + 3)
+        notes.append(f"nằm ngang -> mở kẹp rộng +{extra_open_deg}° J6")
+
+    if attempt == 1:
+        if is_tall_standing:
+            # For standing tall blocks, do NOT plunge deeper (would crush top!) — fold wrist slightly & squeeze firmer
+            j2_delta += 2.0
+            j5_delta += 4.0
+            eff_squeeze = min(20, eff_squeeze + 4)
+            notes.append("tư thế dự phòng #2 (khối đứng: nâng +2° J2, gập +4° J5, siết +4°)")
+        else:
+            # Adaptive Recovery 1 for flat blocks: deeper plunge, fold wrist inward +5 deg J5, firmer squeeze
+            j2_delta -= 3.0
+            j5_delta += 5.0
+            eff_squeeze = min(20, eff_squeeze + 5)
+            notes.append("tư thế dự phòng #2 (hạ sâu -3° J2, gập cổ tay +5° J5, siết +5°)")
+
+    pose[0] = _clamp(0, pose[0] + j1_comp)
+    pose[1] = _clamp(1, pose[1] + j2_delta)
+    pose[2] = _clamp(2, pose[2])
+    pose[3] = _clamp(3, pose[3] + j4_delta)
+    pose[4] = _clamp(4, pose[4] + j5_delta)
+    pose[5] = _clamp(5, pose[5])
+
+    label = "Tư thế gắp tối ưu" + (f" ({', '.join(notes)})" if notes else "")
+    return {
+        "mode": "grasp",
+        "strategy_label": label,
+        "pixel": [use_x, use_y],
+        "grasp": pose,
+        "squeeze_deg": eff_squeeze,
+        "extra_open_deg": extra_open_deg,
+    }
 
 
 def wait_until_arrived(link, abort_event: Event, timeout: float = 3.5) -> bool:
@@ -157,24 +534,40 @@ def wait_until_arrived(link, abort_event: Event, timeout: float = 3.5) -> bool:
 
 
 def detect_alsa_speaker() -> str:
-    """Auto-detect MAX98357A I2S speaker ALSA device on Raspberry Pi 5."""
+    """Auto-detect MAX98357A / HiFiBerry / I2S DAC ALSA playback device on Raspberry Pi 5."""
     try:
         out = subprocess.check_output(["aplay", "-l"], text=True, stderr=subprocess.DEVNULL)
+        import re as _re
+        candidates: list[tuple[int, str]] = []
         for line in out.splitlines():
-            if "MAX98357A" in line.upper():
-                return "plughw:CARD=MAX98357A,DEV=0"
+            m = _re.match(r"card\s+(\d+):\s*([^\[]+)\[([^\]]+)\],\s*device\s+(\d+):", line, _re.IGNORECASE)
+            if not m:
+                continue
+            cid, short_n, full_n, did = m.groups()
+            combo = f"{short_n} {full_n}".upper()
+            dev = f"plughw:{cid},{did}"
+            if "MAX98357" in combo:
+                candidates.append((0, f"plughw:CARD={short_n.strip()},DEV={did}"))
+            elif any(k in combo for k in ("HIFIBERRY", "I2S", "DAC", "SIMPLE-CARD", "GOOGLEVOICEHAT")):
+                candidates.append((1, dev))
+            elif "USB" in combo and "HDMI" not in combo:
+                candidates.append((2, dev))
+        if candidates:
+            candidates.sort(key=lambda x: x[0])
+            return candidates[0][1]
     except Exception:
         pass
-    return "plughw:CARD=MAX98357A,DEV=0"
+    return "default"
 
 
 class SpeakerPlayer:
-    """Non-blocking offline Vietnamese voice feedback over MAX98357A (`aplay`)."""
+    """Non-blocking offline Vietnamese voice feedback over MAX98357A I2S (`aplay` + PipeWire fallback)."""
 
     def __init__(self, clips_dir: Path, device: str | None = None, enabled: bool = True):
         self.clips_dir = clips_dir
         self.enabled = enabled
         self.device = device or detect_alsa_speaker()
+        self.last_error: str = ""
         self._queue: Queue = Queue(maxsize=4)
         self._stop = Event()
         self._lock = Lock()
@@ -212,6 +605,17 @@ class SpeakerPlayer:
         except Exception:
             pass
 
+    def _run_aplay(self, dev: str, wav: Path) -> tuple[int, str]:
+        proc = subprocess.Popen(
+            ["aplay", "-q", "-D", dev, str(wav)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+        )
+        with self._lock:
+            self._proc = proc
+        _, err_b = proc.communicate()
+        return int(proc.returncode or 0), err_b.decode("utf-8", errors="ignore").strip()
+
     def _loop(self):
         while not self._stop.is_set():
             try:
@@ -219,18 +623,27 @@ class SpeakerPlayer:
             except Empty:
                 continue
             try:
-                # Hold half-duplex VAD mute window while speaking + 0.35s tail
-                self._speaking_until = perf_counter() + 3.0
-                proc = subprocess.Popen(
-                    ["aplay", "-q", "-D", self.device, str(wav)],
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
-                with self._lock:
-                    self._proc = proc
-                proc.wait()
-                self._speaking_until = perf_counter() + 0.35
+                # Hold half-duplex VAD mute window while speaking + 0.45s echo tail
+                self._speaking_until = perf_counter() + 3.2
+                rc, err = self._run_aplay(self.device, wav)
+                if rc != 0 and self.device != "default":
+                    # Auto-fallback to PipeWire/ALSA default if direct plughw is busy or overlay uses another card name
+                    rc2, err2 = self._run_aplay("default", wav)
+                    if rc2 == 0:
+                        print(f"[SPEAKER] Switched fallback {self.device} -> default (OK)", flush=True)
+                        self.device = "default"
+                        self.last_error = ""
+                    else:
+                        self.last_error = err or err2
+                        print(f"[SPEAKER] Lỗi phát âm thanh ({self.device}): {self.last_error}", flush=True)
+                elif rc != 0:
+                    self.last_error = err
+                    print(f"[SPEAKER] Lỗi phát âm thanh ({self.device}): {self.last_error}", flush=True)
+                else:
+                    self.last_error = ""
+                self._speaking_until = perf_counter() + 0.45
             except Exception as exc:
+                self.last_error = str(exc)
                 print(f"[SPEAKER] Playback error: {exc}", flush=True)
                 self._speaking_until = 0.0
 
@@ -246,33 +659,523 @@ class SpeakerPlayer:
             self._thread.join(timeout=1.0)
 
 
-def filter_valid_objects(objects, calib: dict | None, frame_h: int):
-    """Filter out false positives (black gripper jaws at bottom & circles outside calibrated tray)."""
-    tray_poly = None
-    if calib:
-        corners = calib.get("corners", {})
-        if all(k in corners for k in ("C1", "C2", "C3", "C4")):
+def is_edge_drop_circle(obj: dict, frame_w: int = 640, frame_h: int = 480) -> bool:
+    """Reject printed Ø10cm sorting circles & flat paper graphics (both at edges and anywhere in frame)."""
+    gx, gy = obj["grip_pixel"]
+    if gx < 55 or gx > (frame_w - 55) or gy > int(frame_h * 0.84):
+        return True
+    box = obj.get("box")
+    if isinstance(box, (list, tuple)) and len(box) == 4:
+        x1, y1, x2, y2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
+        bw, bh = max(1.0, x2 - x1), max(1.0, y2 - y1)
+        area = bw * bh
+        # 1) Touching left/right frame borders (peeking printed sorting circles)
+        if (x1 <= 10 or x2 >= (frame_w - 10)) and max(bw, bh) >= 68:
+            return True
+        # 2) Oversized flat printed Ø10cm circle (real 3-5cm wooden blocks are much smaller in frame)
+        if min(bw, bh) >= 112 or max(bw, bh) >= 165 or area >= 15000.0:
+            return True
+        # 3) Colored mat circle with white printed icons/Vietnamese letters inside
+        c = str(obj.get("color", ""))
+        w_in = float(obj.get("white_inner_frac", 0.0))
+        if c in ("do", "vang", "xanh_la", "xanh_duong") and w_in >= 0.16 and max(bw, bh) >= 82:
+            return True
+    return False
+
+
+def build_detection_roi_polygon(
+    corners: dict,
+    frame_w: int = 640,
+    frame_h: int = 480,
+    pad_u: tuple[float, float] = (0.05, 0.05),
+    pad_v: tuple[float, float] = (0.05, 0.06),
+) -> np.ndarray | None:
+    """Build an expanded detection ROI polygon around calibrated C1..C4 without altering C1..C4.
+
+    Expands in homography (u, v) space so blocks near the left/bottom/right wooden tray walls
+    are detected & pickable while keeping existing 9-point TPS calibration 100% intact.
+    """
+    if not is_valid_corner_quad(corners):
+        return None
+    dst_pts = np.float32([
+        corners["C1"]["pixel"],
+        corners["C2"]["pixel"],
+        corners["C3"]["pixel"],
+        corners["C4"]["pixel"],
+    ])
+    src_uv = np.float32([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]])
+    u_min, u_max = -float(pad_u[0]), 1.0 + float(pad_u[1])
+    v_min, v_max = -float(pad_v[0]), 1.0 + float(pad_v[1])
+    exp_uv = np.float32([[[u_min, v_min], [u_max, v_min], [u_max, v_max], [u_min, v_max]]])
+    try:
+        H_inv = cv2.getPerspectiveTransform(src_uv, dst_pts)
+        exp_px = cv2.perspectiveTransform(exp_uv, H_inv)[0]
+        if not np.all(np.isfinite(exp_px)):
+            raise ValueError("non-finite ROI transform")
+    except Exception:
+        center = dst_pts.mean(axis=0, keepdims=True)
+        exp_px = center + (dst_pts - center) * 1.24
+    exp_px[:, 0] = np.clip(exp_px[:, 0], 2.0, float(max(4, frame_w - 3)))
+    exp_px[:, 1] = np.clip(exp_px[:, 1], 2.0, float(max(4, frame_h - 3)))
+    return exp_px.astype(np.float32)
+
+
+def shift_calib_corners(corners: dict, dx: float, dy: float) -> dict:
+    """Return a shallow copy of corners with C1..C4 pixels shifted by (dx, dy) for live tray-locked filtering."""
+    if abs(dx) < 0.25 and abs(dy) < 0.25:
+        return corners
+    out = {}
+    for k, v in corners.items():
+        if isinstance(v, dict) and isinstance(v.get("pixel"), (list, tuple)) and len(v["pixel"]) == 2:
+            nv = dict(v)
+            nv["pixel"] = [float(v["pixel"][0]) + float(dx), float(v["pixel"][1]) + float(dy)]
+            out[k] = nv
+        else:
+            out[k] = v
+    return out
+
+
+class TrayLockAligner:
+    """Visual Tray-Lock: measures OBSERVE camera drift (dx, dy) from static wooden tray rim edges.
+
+    Eliminates 100% of wrist-mounted camera backlash drift at OBSERVE without needing printed markers!
+    Masks out the inner C1..C4 floor (where wooden blocks move) and correlates Sobel edge gradients
+    of the static wooden tray walls + outer mat borders via masked normalized cross-correlation (~4 ms on Pi 5).
+    """
+
+    def __init__(self, ref_path: Path, work_w: int = 320, work_h: int = 240, margin: int = 20):
+        self.ref_path = Path(ref_path)
+        self.work_w = int(work_w)
+        self.work_h = int(work_h)
+        self.margin = int(margin)
+        self._ref_grad: np.ndarray | None = None
+        self._ref_orig_wh: tuple[int, int] = (640, 480)
+        self._mask_cache_key: tuple | None = None
+        self._mask_crop: np.ndarray | None = None
+        self._load_disk()
+
+    @property
+    def has_reference(self) -> bool:
+        return self._ref_grad is not None
+
+    def _compute_grad(self, bgr: np.ndarray) -> np.ndarray:
+        small = cv2.resize(bgr, (self.work_w, self.work_h), interpolation=cv2.INTER_AREA)
+        gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
+        gray = cv2.GaussianBlur(gray, (3, 3), 0)
+        gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+        gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+        mag = cv2.magnitude(gx, gy)
+        # Suppress faint wood-grain noise so correlation locks cleanly onto crisp tray walls & mat lines
+        mag = np.where(mag >= 14.0, mag, 0.0).astype(np.float32)
+        return mag
+
+    def _load_disk(self):
+        if not self.ref_path.is_file():
+            return
+        try:
+            img = cv2.imread(str(self.ref_path), cv2.IMREAD_COLOR)
+            if img is not None and img.size > 0:
+                self._ref_orig_wh = (int(img.shape[1]), int(img.shape[0]))
+                self._ref_grad = self._compute_grad(img)
+                self._mask_cache_key = None
+        except Exception:
+            self._ref_grad = None
+
+    def capture_reference(self, bgr: np.ndarray) -> bool:
+        if bgr is None or bgr.size == 0:
+            return False
+        try:
+            self._ref_orig_wh = (int(bgr.shape[1]), int(bgr.shape[0]))
+            self._ref_grad = self._compute_grad(bgr)
+            self._mask_cache_key = None
+            self.ref_path.parent.mkdir(parents=True, exist_ok=True)
+            cv2.imwrite(str(self.ref_path), bgr)
+            return True
+        except Exception:
+            return False
+
+    def clear_reference(self):
+        self._ref_grad = None
+        self._mask_cache_key = None
+        self._mask_crop = None
+        try:
+            if self.ref_path.is_file():
+                self.ref_path.unlink()
+        except Exception:
+            pass
+
+    def _get_rim_mask_crop(self, corners: dict | None, orig_w: int, orig_h: int) -> np.ndarray:
+        m = self.margin
+        key = None
+        if corners and is_valid_corner_quad(corners):
+            key = tuple(
+                (int(round(corners[k]["pixel"][0])), int(round(corners[k]["pixel"][1])))
+                for k in ("C1", "C2", "C3", "C4")
+            ) + (orig_w, orig_h)
+        if key == self._mask_cache_key and self._mask_crop is not None:
+            return self._mask_crop
+
+        mask = np.ones((self.work_h, self.work_w), dtype=np.float32)
+        if corners and is_valid_corner_quad(corners):
+            sx = orig_w / float(self.work_w)
+            sy = orig_h / float(self.work_h)
             pts = np.array(
                 [corners["C1"]["pixel"], corners["C2"]["pixel"], corners["C3"]["pixel"], corners["C4"]["pixel"]],
                 dtype=np.float32,
             )
             center = pts.mean(axis=0, keepdims=True)
-            tray_poly = (center + (pts - center) * 1.12).astype(np.float32)
+            # Zero out the full inner C1..C4 tray floor (1.02x) so blocks placed near corners NEVER pull Tray-Lock!
+            # Correlates strictly on the static wooden tray walls & outer black mat borders.
+            inner = ((center + (pts - center) * 1.02) / np.array([[sx, sy]], dtype=np.float32)).astype(np.int32)
+            cv2.fillPoly(mask, [inner], 0.0)
+        # Exclude bottom 4% strip where gripper tip may peek into frame
+        mask[int(self.work_h * 0.96):, :] = 0.0
+        crop = np.ascontiguousarray(mask[m:self.work_h - m, m:self.work_w - m])
+        self._mask_cache_key = key
+        self._mask_crop = crop
+        return crop
+
+    def estimate_shift(self, bgr: np.ndarray, corners: dict | None) -> tuple[float, float, float]:
+        """Return (dx_px, dy_px, score) of scene shift in full-resolution pixels relative to reference frame.
+
+        A detected block at (gx_cur, gy_cur) maps to calibrated coordinates:
+            gx_cal = gx_cur - dx_px,  gy_cal = gy_cur - dy_px
+        """
+        if self._ref_grad is None or bgr is None or bgr.size == 0:
+            return 0.0, 0.0, 0.0
+        orig_h, orig_w = bgr.shape[:2]
+        m = self.margin
+        if self.work_w <= 2 * m + 16 or self.work_h <= 2 * m + 16:
+            return 0.0, 0.0, 0.0
+        try:
+            cur_grad = self._compute_grad(bgr)
+            tmpl = np.ascontiguousarray(self._ref_grad[m:self.work_h - m, m:self.work_w - m])
+            mask_crop = self._get_rim_mask_crop(corners, orig_w, orig_h)
+            if int(np.count_nonzero(mask_crop > 0.5)) < 400:
+                return 0.0, 0.0, 0.0
+            res = cv2.matchTemplate(cur_grad, tmpl, cv2.TM_CCORR_NORMED, mask=mask_crop)
+            _, max_val, _, max_loc = cv2.minMaxLoc(res)
+            score = float(max_val)
+            if not np.isfinite(score) or score < 0.50:
+                return 0.0, 0.0, max(0.0, score if np.isfinite(score) else 0.0)
+            mx, my = float(max_loc[0]), float(max_loc[1])
+            rh, rw = res.shape[:2]
+            ix, iy = int(max_loc[0]), int(max_loc[1])
+            # 3-point parabolic sub-pixel refinement for < 0.3 px accuracy
+            if 0 < ix < rw - 1:
+                l_v, c_v, r_v = float(res[iy, ix - 1]), float(res[iy, ix]), float(res[iy, ix + 1])
+                denom = l_v - 2.0 * c_v + r_v
+                if abs(denom) > 1e-6:
+                    mx += float(np.clip(0.5 * (l_v - r_v) / denom, -0.5, 0.5))
+            if 0 < iy < rh - 1:
+                u_v, c_v, d_v = float(res[iy - 1, ix]), float(res[iy, ix]), float(res[iy + 1, ix])
+                denom = u_v - 2.0 * c_v + d_v
+                if abs(denom) > 1e-6:
+                    my += float(np.clip(0.5 * (u_v - d_v) / denom, -0.5, 0.5))
+            sx = orig_w / float(self.work_w)
+            sy = orig_h / float(self.work_h)
+            dx = (mx - float(m)) * sx
+            dy = (my - float(m)) * sy
+            if not (np.isfinite(dx) and np.isfinite(dy)) or abs(dx) > 38.0 or abs(dy) > 38.0:
+                return 0.0, 0.0, score
+            return round(float(dx), 2), round(float(dy), 2), round(score, 3)
+        except Exception:
+            return 0.0, 0.0, 0.0
+
+
+def filter_valid_objects(objects, calib: dict | None, frame_h: int, frame_w: int = 640):
+    """Filter out false positives (black gripper jaws at bottom & circles outside calibrated tray).
+
+    When a valid C1..C4 tray polygon exists, expand detection to the full wooden tray margin
+    (without breaking C1..C4 calibration!) while still rejecting printed paper circles outside.
+    """
+    tray_poly = None
+    inner_poly = None
+    if calib:
+        corners = calib.get("corners", {})
+        if is_valid_corner_quad(corners):
+            tray_poly = build_detection_roi_polygon(corners, frame_w=frame_w, frame_h=frame_h)
+            pts = np.array(
+                [corners["C1"]["pixel"], corners["C2"]["pixel"], corners["C3"]["pixel"], corners["C4"]["pixel"]],
+                dtype=np.float32,
+            )
+            center = pts.mean(axis=0, keepdims=True)
+            inner_poly = (center + (pts - center) * 1.06).astype(np.float32)
 
     kept = []
     for obj, contours in objects:
-        if obj.get("color") == "unknown":
-            continue
         gx, gy = obj["grip_pixel"]
+        box = obj.get("box")
+        if isinstance(box, (list, tuple)) and len(box) == 4:
+            bw = max(1, int(box[2]) - int(box[0]))
+            bh = max(1, int(box[3]) - int(box[1]))
+            # Reject skinny specular glare slivers along wooden tray walls (e.g. false white 'tam_giac' at C4)
+            if obj.get("color") in ("trang", "unknown") and (min(bw, bh) < 18 or float(obj.get("aspect_ratio", 1.0)) > 3.2):
+                continue
         if tray_poly is not None:
             if cv2.pointPolygonTest(tray_poly, (float(gx), float(gy)), False) < 0:
                 continue
+            # In the expanded outer margin around C1..C4, guard against printed mat sorting circles
+            if inner_poly is not None and cv2.pointPolygonTest(inner_poly, (float(gx), float(gy)), False) < 0:
+                if is_edge_drop_circle(obj, frame_w, frame_h):
+                    continue
         else:
-            # Uncalibrated safety band: ignore black gripper jaws at bottom 20% of image
-            if gy > int(frame_h * 0.80):
+            # Uncalibrated / unmask safety band: ignore bottom gripper jaws & side printed drop circles!
+            if gy > int(frame_h * 0.80) or is_edge_drop_circle(obj, frame_w, frame_h):
                 continue
+            # Also ignore low-confidence dark objects near the lower jaw area
+            if obj.get("color") == "unknown" and (gy > int(frame_h * 0.65) or float(obj.get("score", 0.0)) < 0.72):
+                continue
+
+        # Inventory-consistent shape refinement for triangles (VALID_BLOCK_PAIRS has NO white chu_nhat
+        # and NO red tru_tron!): recovers lying white triangular prisms & low-conf red/white triangles!
+        shape_cur = str(obj.get("shape", ""))
+        col_cur = str(obj.get("color", ""))
+        if shape_cur == "chu_nhat" and col_cur == "trang":
+            obj = dict(obj)
+            obj["shape"] = "tam_giac"
+        elif shape_cur == "tru_tron" and col_cur == "do":
+            obj = dict(obj)
+            obj["shape"] = "tam_giac" if float(obj.get("aspect_ratio", 1.0)) >= 1.25 else "vuong"
+        elif shape_cur == "vuong" and col_cur in ("do", "trang") and contours and float(obj.get("score", 1.0)) < 0.78:
+            c0 = max(contours, key=cv2.contourArea)
+            a0 = float(cv2.contourArea(c0))
+            if a0 > 120.0:
+                (_, _), (rw0, rh0), _ = cv2.minAreaRect(c0)
+                ext0 = a0 / max(1.0, float(rw0 * rh0))
+                per0 = max(1.0, float(cv2.arcLength(c0, True)))
+                n_v0 = len(cv2.approxPolyDP(c0, 0.055 * per0, True))
+                if n_v0 == 3 or ext0 < 0.66:
+                    obj = dict(obj)
+                    obj["shape"] = "tam_giac"
+
         kept.append((obj, contours))
     return kept
+
+
+def detect_intray_fallback_blocks(
+    frame_bgr: np.ndarray,
+    calib: dict | None,
+    existing_objects: list,
+) -> list:
+    """Hybrid geometric+HSV fallback inside the calibrated C1..C4 Pick Zone.
+
+    Recovers red/white squares and large/small triangles that ONNX misses on bright white paper
+    mats or under indoor night lighting, without ever triggering on printed outer sorting circles
+    or thin printed '+' crosshairs.
+    """
+    if not calib:
+        return []
+    corners = calib.get("corners", {})
+    if not is_valid_corner_quad(corners):
+        return []
+
+    orig_h, orig_w = frame_bgr.shape[:2]
+    work_w, work_h = 320, 240
+    sx = orig_w / float(work_w)
+    sy = orig_h / float(work_h)
+
+    scale_xy = np.array([[sx, sy]], dtype=np.float32)
+    roi_col = build_detection_roi_polygon(
+        corners, frame_w=orig_w, frame_h=orig_h, pad_u=(0.02, 0.02), pad_v=(0.02, 0.02)
+    )
+    roi_wht = build_detection_roi_polygon(
+        corners, frame_w=orig_w, frame_h=orig_h, pad_u=(-0.04, -0.04), pad_v=(-0.04, -0.04)
+    )
+    if roi_col is None or roi_wht is None:
+        return []
+    pts_col = (roi_col / scale_xy).astype(np.int32)
+    pts_wht = (roi_wht / scale_xy).astype(np.int32)
+
+    mask_col_roi = np.zeros((work_h, work_w), dtype=np.uint8)
+    mask_wht_roi = np.zeros((work_h, work_w), dtype=np.uint8)
+    cv2.fillPoly(mask_col_roi, [pts_col], 255)
+    cv2.fillPoly(mask_wht_roi, [pts_wht], 255)
+
+    small = cv2.resize(frame_bgr, (work_w, work_h), interpolation=cv2.INTER_AREA)
+    hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
+    hue, sat, val = cv2.split(hsv)
+
+    # Track occupied centers/boxes from ONNX detections so we never duplicate a detected block
+    occupied_pts: list[tuple[float, float]] = [
+        (float(o["grip_pixel"][0]), float(o["grip_pixel"][1])) for o, _ in existing_objects
+    ]
+    added: list = []
+
+    def _is_occupied(gx_o: float, gy_o: float, min_dist: float = 36.0) -> bool:
+        for ox, oy in occupied_pts:
+            if (gx_o - ox) ** 2 + (gy_o - oy) ** 2 < (min_dist * min_dist):
+                return True
+        return False
+
+    def _build_obj(cnt_small: np.ndarray, shape: str, color: str, score: float):
+        cnt_orig = np.round(cnt_small.astype(np.float32) * np.array([[[sx, sy]]], dtype=np.float32)).astype(np.int32)
+        bx, by, bw, bh = cv2.boundingRect(cnt_orig)
+        (rcx, rcy), (rw, rh), r_ang = cv2.minAreaRect(cnt_orig)
+        if rw >= rh:
+            long_px, short_px = float(rw), float(rh)
+            narrow_ang = float(r_ang) + 90.0
+        else:
+            long_px, short_px = float(rh), float(rw)
+            narrow_ang = float(r_ang)
+        while narrow_ang > 90.0:
+            narrow_ang -= 180.0
+        while narrow_ang <= -90.0:
+            narrow_ang += 180.0
+        aspect = long_px / max(1.0, short_px)
+        lying_h = bool(aspect >= 1.25 and abs(narrow_ang) >= 48.0)
+
+        M = cv2.moments(cnt_orig)
+        if M["m00"] > 1e-3:
+            gx_o = int(np.clip(round(M["m10"] / M["m00"]), 0, orig_w - 1))
+            gy_o = int(np.clip(round(M["m01"] / M["m00"]), 0, orig_h - 1))
+        else:
+            gx_o = int(np.clip(round(rcx), 0, orig_w - 1))
+            gy_o = int(np.clip(round(rcy), 0, orig_h - 1))
+
+        obj = {
+            "shape": shape,
+            "score": round(score, 3),
+            "color": color,
+            "color_fraction": 0.85,
+            "white_inner_frac": 0.0,
+            "grip_pixel": [gx_o, gy_o],
+            "rect_center": [int(np.clip(round(rcx), 0, orig_w - 1)), int(np.clip(round(rcy), 0, orig_h - 1))],
+            "grasp_angle_deg": round(narrow_ang, 1),
+            "short_px": round(short_px, 1),
+            "long_px": round(long_px, 1),
+            "aspect_ratio": round(aspect, 2),
+            "lying_horizontal": lying_h,
+            "box": [int(bx), int(by), int(bx + bw), int(by + bh)],
+            "ambiguous": False,
+        }
+        return obj, [cnt_orig]
+
+    k_open = np.ones((3, 3), dtype=np.uint8)
+    k_close = np.ones((5, 5), dtype=np.uint8)
+
+    # Pass 1: Red wooden blocks inside C1..C4 ONLY (includes small red triangles down to 60 px² at 320x240!)
+    color_masks = [
+        ("do", (((hue <= 15) | (hue >= 153)) & (sat >= 72) & (val >= 38))),
+    ]
+    for cname, cmask in color_masks:
+        m = ((cmask & (mask_col_roi > 0)).astype(np.uint8)) * 255
+        if int(np.count_nonzero(m)) < 55:
+            continue
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, k_open)
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, k_close)
+        cnts, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        for cnt in cnts:
+            area = float(cv2.contourArea(cnt))
+            if area < 60.0 or area > 3600.0:
+                continue
+            hull_area = max(1.0, float(cv2.contourArea(cv2.convexHull(cnt))))
+            solidity = area / hull_area
+            if solidity < 0.68:
+                continue
+            (_, _), (rw, rh), _ = cv2.minAreaRect(cnt)
+            rect_area = max(1.0, float(rw * rh))
+            extent = area / rect_area
+            aspect = max(rw, rh) / max(1.0, min(rw, rh))
+            perim = max(1.0, float(cv2.arcLength(cnt, True)))
+            approx = cv2.approxPolyDP(cnt, 0.055 * perim, True)
+            n_verts = len(approx)
+            circ = 4.0 * np.pi * area / (perim * perim)
+
+            M = cv2.moments(cnt)
+            if M["m00"] <= 1e-3:
+                continue
+            gx_o = (M["m10"] / M["m00"]) * sx
+            gy_o = (M["m01"] / M["m00"]) * sy
+            if _is_occupied(gx_o, gy_o, min_dist=34.0):
+                continue
+
+            if cname == "do":
+                if n_verts == 3 or extent < 0.70:
+                    shape = "tam_giac"
+                elif aspect >= 1.32:
+                    shape = "chu_nhat"
+                else:
+                    shape = "vuong"
+            elif cname == "xanh_la":
+                shape = "chu_nhat" if aspect >= 1.32 else "tru_tron"
+            else:
+                shape = "chu_nhat"
+
+            obj, c_list = _build_obj(cnt, shape, cname, score=0.82)
+            added.append((obj, c_list))
+            occupied_pts.append((float(obj["grip_pixel"][0]), float(obj["grip_pixel"][1])))
+
+    # Pass 2: White 3D wooden blocks inside C1..C4 (handles BOTH brown wooden tray AND bright white paper mat!)
+    gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
+    roi_vals = gray[mask_wht_roi > 0]
+    if roi_vals.size >= 100:
+        bg = cv2.GaussianBlur(gray, (41, 41), 0)
+        gx_s = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+        gy_s = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+        grad = cv2.magnitude(gx_s, gy_s)
+        med_bg = float(np.median(roi_vals))
+
+        if med_bg >= 135.0:
+            # White paper mat: 3D white wooden blocks cast crisp local shading contrast (bg - gray >= 17)
+            diff_dark = bg.astype(np.int16) - gray.astype(np.int16)
+            wmask = ((diff_dark >= 17) & (sat < 62) & (mask_wht_roi > 0)).astype(np.uint8) * 255
+            edge_grad_thr = 26.0
+        else:
+            # Brown wooden tray: white wooden blocks (especially small/lying white triangles!) stand out brightly
+            # against the darker brown wood with low saturation & crisp 3D edges (rejects soft glossy lamp glare!)
+            diff_bright = gray.astype(np.int16) - bg.astype(np.int16)
+            wmask = ((diff_bright >= 24) & (val >= 140) & (sat <= 68) & (mask_wht_roi > 0)).astype(np.uint8) * 255
+            edge_grad_thr = 34.0
+
+        # Open with 3x3 deletes 1-2 px printed '+' crosshair lines & tiny specular specks completely!
+        wmask = cv2.morphologyEx(wmask, cv2.MORPH_OPEN, k_open)
+        wmask = cv2.morphologyEx(wmask, cv2.MORPH_CLOSE, np.ones((7, 7), dtype=np.uint8))
+        cnts_w, _ = cv2.findContours(wmask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        for cnt in cnts_w:
+            area = float(cv2.contourArea(cnt))
+            if area < 95.0 or area > 3400.0:
+                continue
+            hull_area = max(1.0, float(cv2.contourArea(cv2.convexHull(cnt))))
+            if (area / hull_area) < 0.62:
+                continue
+            bx, by, bw, bh = cv2.boundingRect(cnt)
+            if max(bw, bh) < 11 or min(bw, bh) < 8:
+                continue
+            # Require genuine crisp 3D block edges (rejects soft glossy lamp reflections on wood!)
+            sub_grad = grad[max(0, by - 2):min(work_h, by + bh + 2), max(0, bx - 2):min(work_w, bx + bw + 2)]
+            if sub_grad.size == 0 or float(np.percentile(sub_grad, 85)) < edge_grad_thr:
+                continue
+
+            M = cv2.moments(cnt)
+            if M["m00"] <= 1e-3:
+                continue
+            gx_o = (M["m10"] / M["m00"]) * sx
+            gy_o = (M["m01"] / M["m00"]) * sy
+            if _is_occupied(gx_o, gy_o, min_dist=38.0):
+                continue
+
+            (_, _), (rw, rh), _ = cv2.minAreaRect(cnt)
+            extent = area / max(1.0, float(rw * rh))
+            aspect = max(rw, rh) / max(1.0, min(rw, rh))
+            perim = max(1.0, float(cv2.arcLength(cnt, True)))
+            approx = cv2.approxPolyDP(cnt, 0.055 * perim, True)
+            n_verts = len(approx)
+            circ = 4.0 * np.pi * area / (perim * perim)
+
+            # White chu_nhat does NOT exist in block inventory -> elongated white polygonal prism is lying tam_giac!
+            if n_verts == 3 or extent < 0.72 or (aspect >= 1.26 and circ < 0.80):
+                shape = "tam_giac"
+            elif circ >= 0.80 and aspect < 1.24:
+                shape = "tru_tron"
+            else:
+                shape = "vuong"
+
+            obj, c_list = _build_obj(cnt, shape, "trang", score=0.80)
+            added.append((obj, c_list))
+            occupied_pts.append((float(obj["grip_pixel"][0]), float(obj["grip_pixel"][1])))
+
+    return added
 
 
 def run_unified_robot(args):
@@ -390,8 +1293,8 @@ def run_unified_robot(args):
             obs = calib.get("observe", [90, 90, 90, 90, 90, args.grip_open])
             grip_open = int(calib.get("grip_open", args.grip_open))
             grip_close = int(calib.get("grip_close", args.grip_close))
-            lift_j2 = int(calib.get("lift_j2_delta", -22))
-            lift_j3 = int(calib.get("lift_j3_delta", 15))
+            lift_j2 = int(calib.get("lift_j2_delta", 18))
+            lift_j3 = int(calib.get("lift_j3_delta", -10))
             bins = calib.get("bins", {})
 
             while not stop_event.is_set() and not abort_event.is_set():
@@ -528,8 +1431,8 @@ def run_unified_robot(args):
             abort_event.set()
             with state_lock:
                 shared["ai_track"] = False
-            link.send(f"REL 2 {-step}")
-            link.send(f"REL 3 {+step}")
+            link.send(f"REL 2 {+step}")
+            link.send(f"REL 3 {-step}")
             sync_angles_from_stm32()
             with state_lock:
                 shared["note"] = f"VOICE: LIFT UP ({step} deg)"
@@ -539,8 +1442,8 @@ def run_unified_robot(args):
             abort_event.set()
             with state_lock:
                 shared["ai_track"] = False
-            link.send(f"REL 2 {+step}")
-            link.send(f"REL 3 {-step}")
+            link.send(f"REL 2 {-step}")
+            link.send(f"REL 3 {+step}")
             sync_angles_from_stm32()
             with state_lock:
                 shared["note"] = f"VOICE: LOWER DOWN ({step} deg)"

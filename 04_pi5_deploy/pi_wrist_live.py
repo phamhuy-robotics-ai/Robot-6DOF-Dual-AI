@@ -86,8 +86,17 @@ def paint(frame: np.ndarray, objects, caption: str):
         if contours:
             cv2.drawContours(view, contours, -1, bgr, 2, lineType=cv2.LINE_AA)
         gx, gy = obj["grip_pixel"]
+        # Draw narrow-axis grasp alignment line computed via minAreaRect
+        if "grasp_angle_deg" in obj and obj.get("aspect_ratio", 1.0) >= 1.18:
+            ang_rad = np.deg2rad(float(obj["grasp_angle_deg"]))
+            dx = int(round(16.0 * np.cos(ang_rad)))
+            dy = int(round(16.0 * np.sin(ang_rad)))
+            line_col = (0, 180, 255) if obj.get("lying_horizontal") else (255, 255, 0)
+            cv2.line(view, (gx - dx, gy - dy), (gx + dx, gy + dy), line_col, 2, lineType=cv2.LINE_AA)
         cv2.circle(view, (gx, gy), 4, (0, 0, 255), -1, lineType=cv2.LINE_AA)
         label = f"{obj['shape']} {obj['score']:.2f} | {obj['color']}"
+        if obj.get("lying_horizontal"):
+            label += " [NGANG]"
         if obj["ambiguous"]:
             label += " ?"
         origin = (min(gx + 6, max(0, view.shape[1] - 250)),

@@ -41,6 +41,7 @@ namespace HuyRobotics.Sim
         public PickPlaceState State { get; private set; } = PickPlaceState.AwaitingArm;
         public SafetyState Safety => protocol.Safety;
         public bool IsBusy => running;
+        public bool ExternalTwinSync { get; set; }
         public RobotArm6DOF Arm => arm;
         public BlockSpawner Spawner => spawner;
         public IReadOnlyList<SortingBinSensor> Bins => bins;
@@ -91,7 +92,7 @@ namespace HuyRobotics.Sim
 
         private void FixedUpdate()
         {
-            if (!ready) return;
+            if (!ready || ExternalTwinSync) return;
             milliseconds += Time.fixedDeltaTime * 1000.0;
             while (milliseconds >= STM32ProtocolEmulator.PeriodMs - 0.0001)
             {

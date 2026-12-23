@@ -36,12 +36,14 @@ ssh %PI_USER%@%PI_HOST% "mkdir -p ~/robot_ai/robot_6dof && mv ~/Robot6DOF_Pi5_De
 
 echo.
 echo ============================================================
-echo   HOAN TAT! Mo Terminal tren Pi 5 va chay Web Control Station:
+echo   HOAN TAT! Mo Terminal tren Pi 5 va chay App dieu khien (PWA + QR):
 echo.
 echo     cd ~/robot_ai/robot_6dof
 echo     bash Chay_Web_Robot.sh
 echo.
-echo   Sau do mo trinh duyet tren Laptop / Dien thoai vao dia chi:
-echo     http://%PI_HOST%:8080   (hoac http://HuyPham.local:8080)
+echo   Nguoi khac quet ma QR tren man hinh Pi 5, hoac mo:
+echo     App dieu khien:  http://%PI_HOST%:8080   (hoac http://HuyPham.local:8080)
+echo     Trang in ma QR:  http://%PI_HOST%:8080/qr
+echo     Ma PIN Quan tri: 1234 (mac dinh, doi duoc trong tab Quan tri)
 echo ============================================================
 pause

@@ -56,11 +56,18 @@
 
 #define BTN_SELECT         0x0001U
 #define BTN_START          0x0008U
+#define BTN_UP             0x0010U
 #define BTN_RIGHT          0x0020U
+#define BTN_DOWN           0x0040U
 #define BTN_LEFT           0x0080U
+#define BTN_L2             0x0100U
 #define BTN_R2             0x0200U
 #define BTN_L1             0x0400U
 #define BTN_R1             0x0800U
+#define BTN_TRIANGLE       0x1000U
+#define BTN_CIRCLE         0x2000U
+#define BTN_CROSS          0x4000U
+#define BTN_SQUARE         0x8000U
 
 static const uint8_t servo_channel[SERVO_COUNT] = {0U, 1U, 2U, 5U, 10U, 15U};
 static const int8_t ps2_dir[SERVO_COUNT]        = {1, 1, 1, 1, 1, 1};
@@ -86,9 +93,11 @@ static uint8_t ps2_good_streak  = 0U;
 static uint32_t ps2_last_ok_ms  = 0U;
 static uint8_t ps2_last_raw[9]  = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0x80};
 static int16_t ps2_center[4]    = {128, 128, 128, 128}; /* RX, RY, LX, LY auto-calibrated on START */
+static uint8_t ps2_axis_ok[4]   = {1U, 1U, 1U, 1U};     /* 0 = axis glitched at START -> ignored (never blocks arming) */
+static uint8_t ps2_digital      = 0U;                    /* 1 = receiver stuck in Digital (0x41): buttons-only fallback */
 static uint32_t activity_until  = 0U;
 static uint32_t last_cmd_tick   = 0U;
-static uint32_t idle_off_ms     = 90000U; /* Auto-OFF after 90s idle to prevent servo overheating (0 = disabled) */
+static uint32_t idle_off_ms     = 180000U; /* Auto-OFF after 180s idle to keep firm torque during demos (0 = disabled) */
 
 static volatile uint8_t link_rx[LINK_RX_SIZE];
 static volatile uint16_t link_head = 0U, link_tail = 0U;
@@ -106,7 +115,38 @@ static void delay_us(uint32_t us)
     while ((uint32_t)(DWT->CYCCNT - start) < cycles) { }
 }
 
-/* ---------- PCA9685 over I2C1 (PB6/PB7) ---------- */
+/* ---------- PCA9685 over I2C1 (PB6/PB7) with Brownout & I2C BUSY Auto-Recovery ---------- */
+static void i2c1_bus_recover(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+    uint8_t k;
+
+    HAL_I2C_DeInit(&hi2c1);
+    __HAL_RCC_I2C1_FORCE_RESET();
+    delay_us(20U);
+    __HAL_RCC_I2C1_RELEASE_RESET();
+
+    /* Pulse SCL (PB6) 9 times to release any slave holding SDA (PB7) low after an EMI/brownout glitch */
+    gpio.Pin = GPIO_PIN_6;
+    gpio.Mode = GPIO_MODE_OUTPUT_OD;
+    gpio.Pull = GPIO_PULLUP;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOB, &gpio);
+
+    gpio.Pin = GPIO_PIN_7;
+    gpio.Mode = GPIO_MODE_INPUT;
+    gpio.Pull = GPIO_PULLUP;
+    HAL_GPIO_Init(GPIOB, &gpio);
+
+    for (k = 0U; k < 9U; ++k) {
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_RESET);
+        delay_us(10U);
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_SET);
+        delay_us(10U);
+    }
+    HAL_I2C_Init(&hi2c1);
+}
+
 static uint8_t pca_write(uint8_t reg, uint8_t *data, uint16_t length)
 {
     uint8_t attempt;
@@ -116,8 +156,7 @@ static uint8_t pca_write(uint8_t reg, uint8_t *data, uint16_t length)
             pca_ok = 1U;
             return 1U;
         }
-        HAL_I2C_DeInit(&hi2c1);
-        HAL_I2C_Init(&hi2c1);
+        i2c1_bus_recover();
         HAL_Delay(1U);
     }
     pca_ok = 0U;
@@ -196,6 +235,36 @@ static uint8_t pca_write_angle(uint8_t idx, int16_t angle)
         return 1U;
     }
     return 0U;
+}
+
+/* Detect silent PCA9685 power brownout (MODE1 resets to SLEEP=0x11 / 200Hz!) and auto-restore all 6 servos */
+static uint8_t pca_check_and_recover(void)
+{
+    uint8_t mode1 = 0U;
+    uint8_t i;
+    int16_t saved[SERVO_COUNT];
+
+    if (HAL_I2C_Mem_Read(&hi2c1, PCA_ADDRESS, 0x00U,
+                         I2C_MEMADD_SIZE_8BIT, &mode1, 1U, 10U) == HAL_OK) {
+        /* Healthy active PCA9685 has SLEEP (bit 4) == 0 and Auto-Increment (bit 5) == 1 */
+        if ((mode1 & 0x30U) == 0x20U) {
+            pca_ok = 1U;
+            return 1U;
+        }
+    }
+
+    for (i = 0U; i < SERVO_COUNT; ++i) saved[i] = cur_angle[i];
+    i2c1_bus_recover();
+    if (!pca_init()) {
+        return 0U;
+    }
+    /* Re-apply last active servo angles immediately so the arm recovers torque instead of flopping dead */
+    for (i = 0U; i < SERVO_COUNT; ++i) {
+        if (saved[i] >= 0) {
+            (void)pca_write_angle(i, saved[i]);
+        }
+    }
+    return 1U;
 }
 
 static void all_servos_off(void)
@@ -283,11 +352,10 @@ static uint8_t ps2_byte(uint8_t value)
         HAL_GPIO_WritePin(GPIOB, PS2_CLK, GPIO_PIN_RESET);
         HAL_GPIO_WritePin(GPIOB, PS2_CMD, (value & (1U << bit)) ? GPIO_PIN_SET : GPIO_PIN_RESET);
         delay_us(PS2_HALF_CLOCK_US);
-        HAL_GPIO_WritePin(GPIOB, PS2_CLK, GPIO_PIN_SET);
-        delay_us(4U); /* Let DAT settle after rising edge through 1k R_DAT1 */
         if (HAL_GPIO_ReadPin(GPIOB, PS2_DAT) == GPIO_PIN_SET)
             received |= (uint8_t)(1U << bit);
-        delay_us(PS2_HALF_CLOCK_US - 4U);
+        HAL_GPIO_WritePin(GPIOB, PS2_CLK, GPIO_PIN_SET);
+        delay_us(PS2_HALF_CLOCK_US);
     }
     HAL_GPIO_WritePin(GPIOB, PS2_CMD, GPIO_PIN_SET);
     delay_us(PS2_BYTE_GAP_US);
@@ -330,7 +398,11 @@ static uint8_t ps2_poll(uint8_t *frame)
     memcpy(ps2_last_raw, frame, 9U);
 
     if (frame[2] != 0x5AU) return PS2_POLL_NONE;
-    if (frame[1] == 0x41U) return PS2_POLL_DIGITAL;
+    if (frame[1] == 0x41U) {
+        /* Digital packet: accept only if not the all-zero sleep glitch (all 16 buttons "pressed") */
+        if (frame[3] == 0x00U && frame[4] == 0x00U) return PS2_POLL_NONE;
+        return PS2_POLL_DIGITAL;
+    }
     if ((frame[1] == 0x73U || frame[1] == 0x79U) && ps2_frame_sane(frame)) return PS2_POLL_ANALOG;
     return PS2_POLL_NONE;
 }
@@ -365,10 +437,10 @@ static void ps2_handle_frame(const uint8_t *frame, uint8_t state)
 {
     uint16_t buttons, pressed;
     int16_t delta[SERVO_COUNT];
-    uint8_t i, moved = 0U, sticks_centered = 1U;
+    uint8_t i, moved = 0U;
     uint32_t now = HAL_GetTick();
 
-    if (state != PS2_POLL_ANALOG) {
+    if (state != PS2_POLL_ANALOG && state != PS2_POLL_DIGITAL) {
         ps2_good_streak = 0U;
         have_prev_btn = 0U;
         if (ps2_ok && (uint32_t)(now - ps2_last_ok_ms) > 500U) {
@@ -381,6 +453,7 @@ static void ps2_handle_frame(const uint8_t *frame, uint8_t state)
         return;
     }
 
+    ps2_digital = (state == PS2_POLL_DIGITAL) ? 1U : 0U;
     ps2_last_ok_ms = now;
     if (ps2_good_streak < 20U) ++ps2_good_streak;
     ps2_ok = 1U;
@@ -401,32 +474,47 @@ static void ps2_handle_frame(const uint8_t *frame, uint8_t state)
         return;
     }
     if ((pressed & BTN_START) != 0U) {
-        /* Refuse to arm if sticks look glitched far from center; capture resting center */
+        /* ALWAYS arm on START. Capture resting center per axis; a glitched axis (e.g. clone receiver
+         * reporting RX/RY = 0xFF) is simply disabled instead of silently refusing to arm. */
         for (i = 0U; i < 4U; ++i) {
-            if (frame[5U + i] < 64U || frame[5U + i] > 192U) sticks_centered = 0U;
-        }
-        if (sticks_centered) {
-            for (i = 0U; i < 4U; ++i) {
-                int16_t c = (int16_t)frame[5U + i];
+            uint8_t raw = frame[5U + i];
+            if (ps2_digital || raw < 64U || raw > 192U) {
+                ps2_axis_ok[i] = 0U;
+                ps2_center[i] = 128;
+            } else {
+                int16_t c = (int16_t)raw;
                 if (c < 96) c = 96;
                 if (c > 160) c = 160;
                 ps2_center[i] = c;
+                ps2_axis_ok[i] = 1U;
             }
-            soft_arm_home(1U);
-            activity_until = now + 120U;
         }
+        soft_arm_home(1U);
+        activity_until = now + 120U;
         return;
     }
     if (!ps2_armed) return;
 
-    delta[0] = axis_delta_deg(frame[7], ps2_center[2], ps2_max_step[0]);  /* LX: Base */
-    delta[1] = -axis_delta_deg(frame[8], ps2_center[3], ps2_max_step[1]); /* LY: Shoulder */
-    delta[2] = -axis_delta_deg(frame[6], ps2_center[1], ps2_max_step[2]); /* RY: Elbow */
-    delta[3] = axis_delta_deg(frame[5], ps2_center[0], ps2_max_step[3]);  /* RX: Wrist Roll */
-    delta[4] = ((buttons & BTN_RIGHT) ? ps2_max_step[4] : 0) -
-               ((buttons & BTN_LEFT)  ? ps2_max_step[4] : 0);
-    delta[5] = ((buttons & BTN_R1)    ? ps2_max_step[5] : 0) -
-               ((buttons & BTN_R2)    ? ps2_max_step[5] : 0);
+    for (i = 0U; i < SERVO_COUNT; ++i) delta[i] = 0;
+
+    if (!ps2_digital) {
+        /* Analog mode: sticks + D-pad L/R + R1/R2 (original layout) */
+        if (ps2_axis_ok[2]) delta[0] = axis_delta_deg(frame[7], ps2_center[2], ps2_max_step[0]);   /* LX: Base */
+        if (ps2_axis_ok[3]) delta[1] = -axis_delta_deg(frame[8], ps2_center[3], ps2_max_step[1]);  /* LY: Shoulder */
+        if (ps2_axis_ok[1]) delta[2] = -axis_delta_deg(frame[6], ps2_center[1], ps2_max_step[2]);  /* RY: Elbow */
+        if (ps2_axis_ok[0]) delta[3] = axis_delta_deg(frame[5], ps2_center[0], ps2_max_step[3]);   /* RX: Wrist Roll */
+        delta[4] = ((buttons & BTN_RIGHT) ? ps2_max_step[4] : 0) -
+                   ((buttons & BTN_LEFT)  ? ps2_max_step[4] : 0);
+    } else {
+        /* Digital fallback (receiver refuses Analog mode): every joint still controllable by buttons */
+        delta[0] = ((buttons & BTN_RIGHT)    ? 3 : 0) - ((buttons & BTN_LEFT)   ? 3 : 0);  /* J1 */
+        delta[1] = ((buttons & BTN_UP)       ? 3 : 0) - ((buttons & BTN_DOWN)   ? 3 : 0);  /* J2 */
+        delta[2] = ((buttons & BTN_TRIANGLE) ? 3 : 0) - ((buttons & BTN_CROSS)  ? 3 : 0);  /* J3 */
+        delta[3] = ((buttons & BTN_CIRCLE)   ? 3 : 0) - ((buttons & BTN_SQUARE) ? 3 : 0);  /* J4 */
+        delta[4] = ((buttons & BTN_L1)       ? 3 : 0) - ((buttons & BTN_L2)     ? 3 : 0);  /* J5 */
+    }
+    delta[5] = ((buttons & BTN_R1) ? ps2_max_step[5] : 0) -
+               ((buttons & BTN_R2) ? ps2_max_step[5] : 0);                                 /* J6 Gripper */
 
     for (i = 0U; i < SERVO_COUNT; ++i) {
         if (delta[i] != 0) {
@@ -555,12 +643,14 @@ static void handle_line(char *line)
     }
     if (argc == 1U && strcmp(argv[0], "PS2DBG") == 0) {
         (void)snprintf(reply, sizeof(reply),
-                       "OK PS2 raw=%02X,%02X,%02X,%02X,%02X,%02X,%02X,%02X,%02X ok=%u armed=%u st=%u c=%d,%d,%d,%d\n",
+                       "OK PS2 raw=%02X,%02X,%02X,%02X,%02X,%02X,%02X,%02X,%02X ok=%u armed=%u dig=%u st=%u ax=%u%u%u%u\n",
                        ps2_last_raw[0], ps2_last_raw[1], ps2_last_raw[2],
                        ps2_last_raw[3], ps2_last_raw[4], ps2_last_raw[5],
                        ps2_last_raw[6], ps2_last_raw[7], ps2_last_raw[8],
-                       (unsigned int)ps2_ok, (unsigned int)ps2_armed, (unsigned int)ps2_good_streak,
-                       (int)ps2_center[0], (int)ps2_center[1], (int)ps2_center[2], (int)ps2_center[3]);
+                       (unsigned int)ps2_ok, (unsigned int)ps2_armed, (unsigned int)ps2_digital,
+                       (unsigned int)ps2_good_streak,
+                       (unsigned int)ps2_axis_ok[0], (unsigned int)ps2_axis_ok[1],
+                       (unsigned int)ps2_axis_ok[2], (unsigned int)ps2_axis_ok[3]);
         uart_send(reply);
         return;
     }
@@ -590,6 +680,15 @@ static void handle_line(char *line)
         (void)pca_write_angle((uint8_t)(idx - 1L), -1);
         (void)snprintf(reply, sizeof(reply), "OK RELEASE S%ld\n", idx);
         uart_send(reply);
+        return;
+    }
+    if (argc == 1U && strcmp(argv[0], "REINIT") == 0) {
+        uint8_t ok = pca_check_and_recover();
+        if (!ok) {
+            i2c1_bus_recover();
+            ok = pca_init();
+        }
+        uart_send(ok ? "OK REINIT\n" : "ERR PCA\n");
         return;
     }
     if (argc == 2U && strcmp(argv[0], "IDLEOFF") == 0 && parse_long(argv[1], 0L, 600L, &spd)) {
@@ -700,13 +799,22 @@ static void uart_service(void)
 
 static void update_led(void)
 {
+    /* LED PC13 (active LOW) status codes:
+     *  - Nhay rat nhanh (80 ms)          : PCA9685 loi I2C / mat nguon logic
+     *  - Chop ngan 1 lan / 1 giay        : KHONG thay tay cam PS2 (receiver chua ket noi / sai day)
+     *  - Nhay deu 0.5 s                  : PS2 DA ket noi, CHUA ARM -> bam START tren tay cam
+     *  - Sang dung                       : Da ARM (PS2) hoac dang nhan lenh UART tu Pi
+     */
     uint32_t now = HAL_GetTick();
+    GPIO_PinState on = GPIO_PIN_RESET, off = GPIO_PIN_SET;
     if (!pca_ok) {
-        HAL_GPIO_WritePin(GPIOC, LED_PIN, ((now / 80U) & 1U) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+        HAL_GPIO_WritePin(GPIOC, LED_PIN, ((now / 80U) & 1U) ? off : on);
     } else if ((int32_t)(activity_until - now) > 0 || ps2_armed) {
-        HAL_GPIO_WritePin(GPIOC, LED_PIN, GPIO_PIN_RESET); /* Solid ON when active/armed */
+        HAL_GPIO_WritePin(GPIOC, LED_PIN, on);
+    } else if (!ps2_ok) {
+        HAL_GPIO_WritePin(GPIOC, LED_PIN, ((now % 1000U) < 90U) ? on : off);
     } else {
-        HAL_GPIO_WritePin(GPIOC, LED_PIN, ((now / 500U) & 1U) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+        HAL_GPIO_WritePin(GPIOC, LED_PIN, ((now / 500U) & 1U) ? off : on);
     }
 }
 
@@ -734,17 +842,17 @@ int main(void)
         uart_service();
         update_led();
 
-        if (!pca_ok && (uint32_t)(HAL_GetTick() - last_pca_retry) >= 1000U) {
+        if ((uint32_t)(HAL_GetTick() - last_pca_retry) >= (pca_ok ? 250U : 600U)) {
             last_pca_retry = HAL_GetTick();
-            (void)pca_init();
+            (void)pca_check_and_recover();
         }
         if ((uint32_t)(HAL_GetTick() - next_tick) < CONTROL_PERIOD_MS) continue;
         next_tick = HAL_GetTick();
 
         valid = ps2_poll(frame);
         ps2_handle_frame(frame, valid);
-        /* Fast auto-recover if receiver woke up in Digital mode (0x41) or lost link */
-        if (valid == PS2_POLL_DIGITAL && (uint32_t)(HAL_GetTick() - last_ps2_cfg) >= 350U) {
+        /* Auto-recover Analog mode: retry slowly while stuck in Digital (buttons still work meanwhile) */
+        if (valid == PS2_POLL_DIGITAL && (uint32_t)(HAL_GetTick() - last_ps2_cfg) >= 1500U) {
             last_ps2_cfg = HAL_GetTick();
             ps2_configure();
         } else if (valid == PS2_POLL_NONE && (uint32_t)(HAL_GetTick() - last_ps2_cfg) >= 1000U) {

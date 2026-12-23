@@ -21,6 +21,7 @@ namespace HuyRobotics.Sim
         [SerializeField] private RobotSpeechFeedback speechFeedback;
         [SerializeField] private OrbitCameraController orbitCamera;
         [SerializeField] private AIBridgeClient bridgeClient;
+        [SerializeField] private RealPi5SyncClient pi5SyncClient;
 
         private Canvas hudCanvas;
         private Font uiFont;
@@ -34,6 +35,9 @@ namespace HuyRobotics.Sim
         private Button bridgeToggleButton;
         private Image bridgeToggleBg;
         private Text bridgeToggleText;
+        private Button pi5SyncButton;
+        private Image pi5SyncBg;
+        private Text pi5SyncText;
         private readonly Button[] presetButtons = new Button[4];
         private readonly Image[] presetButtonBgs = new Image[4];
 
@@ -126,6 +130,12 @@ namespace HuyRobotics.Sim
             if (speechFeedback == null) speechFeedback = FindFirstObjectByType<RobotSpeechFeedback>();
             if (orbitCamera == null) orbitCamera = FindFirstObjectByType<OrbitCameraController>();
             if (bridgeClient == null) bridgeClient = FindFirstObjectByType<AIBridgeClient>();
+            if (pi5SyncClient == null) pi5SyncClient = FindFirstObjectByType<RealPi5SyncClient>();
+            if (pi5SyncClient == null)
+            {
+                pi5SyncClient = gameObject.AddComponent<RealPi5SyncClient>();
+                pi5SyncClient.Configure(machine);
+            }
         }
 
         private void SubscribeEvents()
@@ -144,6 +154,7 @@ namespace HuyRobotics.Sim
                 speechFeedback.OnSpeakingStateChanged += HandleSpeakingStateChanged;
             }
             if (bridgeClient != null) bridgeClient.OnConnectionStateChanged += HandleBridgeConnectionChanged;
+            if (pi5SyncClient != null) pi5SyncClient.OnSyncStatusChanged += HandlePi5SyncChanged;
         }
 
         private void UnsubscribeEvents()
@@ -161,6 +172,7 @@ namespace HuyRobotics.Sim
                 speechFeedback.OnSpeakingStateChanged -= HandleSpeakingStateChanged;
             }
             if (bridgeClient != null) bridgeClient.OnConnectionStateChanged -= HandleBridgeConnectionChanged;
+            if (pi5SyncClient != null) pi5SyncClient.OnSyncStatusChanged -= HandlePi5SyncChanged;
         }
 
         public static Font LoadVietnameseFont(int size = 14)
@@ -260,26 +272,26 @@ namespace HuyRobotics.Sim
             bar.sizeDelta = new Vector2(0f, 48f);
 
             // Title
-            Text title = CreateText("Title", bar, "ROBOT 6-DOF · RPi 5 · DUAL AI", 14, FontStyle.Bold, ColTextMain, TextAnchor.MiddleLeft);
-            SetRect(title.rectTransform, 10f, 0f, 240f, 48f, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            Text title = CreateText("Title", bar, "ROBOT 6-DOF · DUAL AI", 13, FontStyle.Bold, ColTextMain, TextAnchor.MiddleLeft);
+            SetRect(title.rectTransform, 10f, 0f, 186f, 48f, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
 
             // Status badge
             RectTransform badge = CreatePanel("StatusBadge", bar, ColBtnAmber);
-            SetRect(badge, 254f, 0f, 106f, 30f, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            SetRect(badge, 200f, 0f, 92f, 30f, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
             statusBadgeBg = badge.GetComponent<Image>();
-            statusBadgeText = CreateText("Text", badge, "CHỜ ARM", 12, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+            statusBadgeText = CreateText("Text", badge, "CHỜ ARM", 11, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
             Stretch(statusBadgeText.rectTransform, 2f);
 
             // Safety & tray buttons
-            float x = 368f;
-            CreateActionButton("BtnEStop", bar, "E-STOP", ColBtnRed, x, 68f, OnClickEStop); x += 72f;
-            CreateActionButton("BtnRelease", bar, "Nhả E-STOP", ColBtnAmber, x, 82f, OnClickReleaseEStop); x += 86f;
-            CreateActionButton("BtnArm", bar, "ARM", ColBtnGreen, x, 54f, OnClickArm); x += 58f;
-            CreateActionButton("BtnReset", bar, "Reset Khay", ColBtnDark, x, 78f, OnClickResetTray); x += 84f;
+            float x = 298f;
+            CreateActionButton("BtnEStop", bar, "E-STOP", ColBtnRed, x, 64f, OnClickEStop); x += 68f;
+            CreateActionButton("BtnRelease", bar, "Nhả E-STOP", ColBtnAmber, x, 78f, OnClickReleaseEStop); x += 82f;
+            CreateActionButton("BtnArm", bar, "ARM", ColBtnGreen, x, 50f, OnClickArm); x += 54f;
+            CreateActionButton("BtnReset", bar, "Reset Khay", ColBtnDark, x, 74f, OnClickResetTray); x += 80f;
 
             // Camera preset buttons
             string[] presetLabels = { "Toàn cảnh", "Trên xuống", "Cận khay", "Cổ tay" };
-            float[] presetWidths = { 72f, 74f, 66f, 56f };
+            float[] presetWidths = { 68f, 72f, 64f, 54f };
             for (int i = 0; i < 4; i++)
             {
                 int idx = i;
@@ -289,6 +301,20 @@ namespace HuyRobotics.Sim
                 presetButtonBgs[i] = btn.GetComponent<Image>();
                 x += presetWidths[i] + 4f;
             }
+
+            // Live Pi 5 Digital Twin Sync button (mirrors physical robot angles [S1..S6] via http://192.168.2.12:8080/api/state)
+            RectTransform pRect = CreatePanel("BtnPi5Sync", bar, ColBtnDark);
+            pRect.anchorMin = new Vector2(1f, 0.5f);
+            pRect.anchorMax = new Vector2(1f, 0.5f);
+            pRect.pivot = new Vector2(1f, 0.5f);
+            pRect.anchoredPosition = new Vector2(-244f, 0f);
+            pRect.sizeDelta = new Vector2(118f, 30f);
+            pi5SyncBg = pRect.GetComponent<Image>();
+            pi5SyncButton = pRect.gameObject.AddComponent<Button>();
+            pi5SyncButton.targetGraphic = pi5SyncBg;
+            pi5SyncButton.onClick.AddListener(OnClickTogglePi5Sync);
+            pi5SyncText = CreateText("Text", pRect, "Pi 5 Sync: OFF", 11, FontStyle.Bold, ColTextMain, TextAnchor.MiddleCenter);
+            Stretch(pi5SyncText.rectTransform, 3f);
 
             // Fullscreen toggle button (F11) cleanly left of Bridge AI button (zero overlap at 1280px!)
             RectTransform fRect = CreatePanel("BtnFullscreen", bar, ColBtnDark);
@@ -641,6 +667,25 @@ namespace HuyRobotics.Sim
                 }
             }
 
+            if (pi5SyncBg != null && pi5SyncText != null && pi5SyncClient != null)
+            {
+                if (!pi5SyncClient.SyncEnabled)
+                {
+                    pi5SyncBg.color = ColBtnDark;
+                    pi5SyncText.text = "Pi 5 Sync: OFF";
+                }
+                else if (pi5SyncClient.IsConnected)
+                {
+                    pi5SyncBg.color = ColBtnGreen;
+                    pi5SyncText.text = $"Pi 5 LIVE {pi5SyncClient.LastFps:F0}fps";
+                }
+                else
+                {
+                    pi5SyncBg.color = ColBtnAmber;
+                    pi5SyncText.text = "Pi 5 Đang nối...";
+                }
+            }
+
             if (bridgeToggleBg != null && bridgeToggleText != null)
             {
                 bool live = wristCamera != null && wristCamera.UseLiveBridge;
@@ -667,14 +712,19 @@ namespace HuyRobotics.Sim
         {
             if (machine == null || !machine.IsConfigured) return;
 
+            bool piLive = pi5SyncClient != null && pi5SyncClient.SyncEnabled && pi5SyncClient.IsConnected;
             Stm32Snapshot snap = machine.ProtocolSnapshot();
             suppressSliderEvents = true;
             for (int i = 0; i < 6; i++)
             {
-                int angle = snap.PwmEnabled(i) ? snap.Current[i] : RobotConfig.JointToServo(i, machine.Arm.Pose[i]);
+                int angle = piLive
+                    ? pi5SyncClient.LastRawServoAngles[i]
+                    : (snap.PwmEnabled(i) ? snap.Current[i] : RobotConfig.JointToServo(i, machine.Arm.Pose[i]));
                 if (jointSliders[i] != null) jointSliders[i].value = angle;
                 if (jointValueTexts[i] != null)
-                    jointValueTexts[i].text = snap.PwmEnabled(i) ? $"{angle}°" : $"{angle}° (OFF)";
+                    jointValueTexts[i].text = piLive
+                        ? $"{angle}° (PI5)"
+                        : (snap.PwmEnabled(i) ? $"{angle}°" : $"{angle}° (OFF)");
             }
             if (speedSlider != null) speedSlider.value = snap.Speed;
             if (speedValueText != null) speedValueText.text = $"{snap.Speed}°/t";
@@ -692,9 +742,11 @@ namespace HuyRobotics.Sim
                 Vector3 tcp = machine.Arm.Tcp.position;
                 Vector2 xy = RobotConfig.WorldToDrawing(tcp);
                 float r = RobotConfig.Radius(tcp) * 100f;
-                tcpReadoutText.text =
-                    $"TCP: ({xy.x:F1}, {xy.y:F1}) cm | Z={tcp.y * 100f:F1} cm | R={r:F1} cm\n" +
-                    $"Trạng thái: {machine.State} | PWM: {(snap.PwmEnabled(0) ? "BẬT" : "TẮT")}";
+                tcpReadoutText.text = piLive
+                    ? $"TCP: ({xy.x:F1}, {xy.y:F1}) cm | Z={tcp.y * 100f:F1} cm | R={r:F1} cm\n" +
+                      $"ĐỒNG BỘ PI 5: {pi5SyncClient.StatusSummary}"
+                    : $"TCP: ({xy.x:F1}, {xy.y:F1}) cm | Z={tcp.y * 100f:F1} cm | R={r:F1} cm\n" +
+                      $"Trạng thái: {machine.State} | PWM: {(snap.PwmEnabled(0) ? "BẬT" : "TẮT")}";
             }
         }
 
@@ -844,6 +896,20 @@ namespace HuyRobotics.Sim
         private void OnClickCameraPreset(CameraViewPreset preset)
         {
             orbitCamera?.ApplyPreset(preset);
+            RefreshTopBar();
+        }
+
+        private void OnClickTogglePi5Sync()
+        {
+            if (pi5SyncClient == null) return;
+            pi5SyncClient.ToggleSync();
+            AppendTerminalLine("[PI5 TWIN] " + pi5SyncClient.StatusSummary);
+            RefreshTopBar();
+        }
+
+        private void HandlePi5SyncChanged(bool connected, string status)
+        {
+            AppendTerminalLine("[PI5 TWIN] " + status);
             RefreshTopBar();
         }
 

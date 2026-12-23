@@ -35,6 +35,11 @@ venv/
 *.lck
 .p2-kicad-*/
 
+# Local Pi runtime configs / private admin PIN / camera lock snapshots
+04_pi5_deploy/app_config.json
+04_pi5_deploy/tray_lock_ref.png
+04_pi5_deploy/robot_calib_chuan.json
+
 # OS / Editor junk
 .DS_Store
 Thumbs.db
