@@ -26,6 +26,7 @@ import argparse
 from collections import deque
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import io
 import json
 from pathlib import Path
 from queue import Empty, Queue
@@ -35,17 +36,20 @@ import subprocess
 from threading import Condition, Event, Lock, RLock, Thread
 from time import perf_counter, sleep, strftime, time
 from urllib.parse import parse_qs, urlparse
+import zipfile
 
 import cv2
 import numpy as np
 
 from audio_dsp import DURATION_SEC, SAMPLE_RATE
 from kinematics_control import (
+    DEFAULT_SERVO_NEUTRAL,
     DiscretePIDController,
     KalmanTargetTracker2D,
     execute_quintic_move,
     forward_kinematics_dh,
     inverse_kinematics_6dof,
+    plan_trajectory_studio,
 )
 from pi_record_voice import detect_alsa_mic
 from pi_robot_ai import (
@@ -67,6 +71,11 @@ from pi_robot_ai import (
 from pi_vision_stm32 import SimpleSTM32Link, pick_target
 from pi_voice_live import VoiceCommandPredictor
 from pi_wrist_live import LatestFrame, WristONNXDetector, paint
+try:
+    from pi_cpp_engine import VoiceCPPPredictor, WristCPPDetector
+except Exception:
+    WristCPPDetector = None
+    VoiceCPPPredictor = None
 from postprocess import COLORS as HSV_COLOR_NAMES, classify_hsv_colors
 from qr_gen import qr_to_ascii, qr_to_svg
 
@@ -393,6 +402,20 @@ class RobotWebController:
         self.here = Path(__file__).resolve().parent
         self.calib_path: Path = args.calib
         self.config_path: Path = self.here / "app_config.json"
+        self.trajectories_path: Path = self.here / "trajectories.json"
+        self.capture_dir: Path = self.here / "captured_dataset"
+        self.tcp_trail: deque[list[float]] = deque(maxlen=180)
+        self._last_trail_xyz: list[float] | None = None
+        self.saved_trajectories: list[dict] = self._load_saved_trajectories()
+        self.traj_state: dict = {
+            "running": False,
+            "name": "",
+            "step": 0,
+            "total_steps": 0,
+            "progress_pct": 0,
+            "loop": False,
+            "planned_xyz": [],
+        }
 
         # Multi-user auth (Guest mode by default + Admin PIN unlock)
         self.admin_pin: str = str(args.admin_pin).strip() or "1234"
@@ -536,39 +559,74 @@ class RobotWebController:
             "clicked_px": [320, 240],
             "note": "Hệ thống đã sẵn sàng",
             "demo_mode": bool(args.demo),
+            "ai_engine": str(getattr(args, "engine", "onnx")),
         }
 
-        # 1. Vision ONNX model
+        ai_engine = str(getattr(args, "engine", "onnx")).lower()
+
+        # 1. Vision AI model (Version 1: ONNX Runtime | Version 2: Pure C++17 Zero-PyTorch)
         self.detector = None
-        if args.vision_model.is_file():
+        if ai_engine == "cpp":
+            wbin_v = getattr(args, "vision_wbin", self.here / "wrist_seg_v2.wbin")
+            if WristCPPDetector is not None and wbin_v.is_file():
+                try:
+                    self.detector = WristCPPDetector(
+                        wbin_v,
+                        lib_dir=getattr(args, "cpp_lib_dir", None),
+                        threads=max(2, int(args.vision_threads)),
+                        threshold=args.threshold,
+                    )
+                    self.state["vision_ok"] = True
+                    self.log(f"[VISION C++17 v2] Đã nạp {wbin_v.name} (Pure C++17 / Zero PyTorch / Zero ONNX, thr={args.threshold:.2f})")
+                except Exception as exc:
+                    self.log(f"[VISION C++17 v2] Lỗi nạp Pure C++17: {exc}")
+            else:
+                self.log(f"[VISION C++17 v2] Thiếu file {wbin_v} hoặc libwrist_seg_cpp.so")
+        elif args.vision_model.is_file():
             try:
                 self.detector = WristONNXDetector(
                     args.vision_model, threads=args.vision_threads, threshold=args.threshold
                 )
                 self.state["vision_ok"] = True
-                self.log(f"[VISION] Đã nạp {args.vision_model.name} (threshold={args.threshold:.2f})")
+                self.log(f"[VISION ONNX v1] Đã nạp {args.vision_model.name} (threshold={args.threshold:.2f})")
             except Exception as exc:
                 self.log(f"[VISION] Không nạp được ONNX: {exc}")
         else:
             self.log(f"[VISION] Không thấy model {args.vision_model}")
 
-        # 2. Voice ONNX model + Mic
+        # 2. Voice AI model + Mic (Version 1: ONNX Runtime | Version 2: Pure C++17 Zero-PyTorch)
         self.voice_predictor = None
         self.mic_dev = None
         self.vad_rms = 0.025
-        if not args.no_voice and args.voice_model.is_file():
+        voice_path = getattr(args, "voice_wbin", self.here / "voice_cmd_v1.wbin") if ai_engine == "cpp" else args.voice_model
+        if not args.no_voice and voice_path.is_file():
             try:
                 meta_path = args.voice_model.with_suffix(".json")
+                if not meta_path.is_file():
+                    meta_path = voice_path.with_suffix(".json")
                 vmeta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
                 min_conf = args.voice_min_conf if args.voice_min_conf is not None else vmeta.get("min_confidence", 0.65)
                 self.vad_rms = args.vad_rms if args.vad_rms is not None else vmeta.get("vad_rms_threshold", 0.025)
-                self.voice_predictor = VoiceCommandPredictor(
-                    args.voice_model, threads=args.voice_threads, min_conf=min_conf, meta=vmeta
-                )
+                if ai_engine == "cpp":
+                    if VoiceCPPPredictor is None:
+                        raise RuntimeError("pi_cpp_engine unavailable")
+                    self.voice_predictor = VoiceCPPPredictor(
+                        voice_path,
+                        lib_dir=getattr(args, "cpp_lib_dir", None),
+                        threads=max(1, int(args.voice_threads)),
+                        min_conf=min_conf,
+                        meta=vmeta,
+                    )
+                    tag = "VOICE C++17 v2"
+                else:
+                    self.voice_predictor = VoiceCommandPredictor(
+                        args.voice_model, threads=args.voice_threads, min_conf=min_conf, meta=vmeta
+                    )
+                    tag = "VOICE ONNX v1"
                 self.mic_dev = args.mic_device or detect_alsa_mic()
                 self.state["voice_ok"] = True
                 self.state["mic_device"] = self.mic_dev
-                self.log(f"[VOICE] Đã nạp {args.voice_model.name} | mic={self.mic_dev}")
+                self.log(f"[{tag}] Đã nạp {voice_path.name} | mic={self.mic_dev}")
             except Exception as exc:
                 self.log(f"[VOICE] Không khởi tạo được Voice AI: {exc}")
         else:
@@ -677,10 +735,74 @@ class RobotWebController:
         with self.state_lock:
             self.logs.append(line)
 
+    def _load_saved_trajectories(self) -> list[dict]:
+        if self.trajectories_path.is_file():
+            try:
+                data = json.loads(self.trajectories_path.read_text(encoding="utf-8"))
+                if isinstance(data, list):
+                    return data[:40]
+            except Exception:
+                pass
+        return []
+
+    def _persist_saved_trajectories(self):
+        try:
+            self.trajectories_path.write_text(
+                json.dumps(self.saved_trajectories, indent=2, ensure_ascii=False),
+                encoding="utf-8",
+            )
+        except Exception as exc:
+            self.log(f"[TRAJ] Lỗi lưu trajectories.json: {exc}")
+
+    def _kinematic_cfg(self) -> dict:
+        """Return effective servo->kinematic neutral mapping for DH FK/IK & 3D Digital Twin."""
+        base = dict(DEFAULT_SERVO_NEUTRAL)
+        with self.state_lock:
+            custom = self.calib.get("twin_neutral")
+            if isinstance(custom, dict):
+                for k in ("s1_zero", "s2_offset", "s3_zero", "s4_zero", "s5_zero"):
+                    if k in custom and custom[k] is not None:
+                        try:
+                            base[k] = float(custom[k])
+                        except Exception:
+                            pass
+            else:
+                # Auto-adapt J3 zero offset when user replaced MG996R with TD-8120MG mounted at high angle (e.g. obs[2] > 115)
+                obs = self.calib.get("observe")
+                if isinstance(obs, (list, tuple)) and len(obs) >= 5 and float(obs[2]) > 115.0:
+                    base["s1_zero"] = float(obs[0])
+                    base["s2_offset"] = round(98.0 - float(obs[1]), 1)
+                    base["s3_zero"] = round(float(obs[2]) - 92.0, 1)
+                    base["s4_zero"] = float(obs[3])
+                    base["s5_zero"] = round(float(obs[4]) + 28.0, 1)
+        return base
+
+    def _append_tcp_trail(self, tcp_mm: list[float]):
+        if not tcp_mm or len(tcp_mm) < 3:
+            return
+        pt = [round(float(tcp_mm[0]), 1), round(float(tcp_mm[1]), 1), round(float(tcp_mm[2]), 1)]
+        if self._last_trail_xyz is not None:
+            dx = pt[0] - self._last_trail_xyz[0]
+            dy = pt[1] - self._last_trail_xyz[1]
+            dz = pt[2] - self._last_trail_xyz[2]
+            if (dx * dx + dy * dy + dz * dz) < 6.25:  # >= 2.5 mm movement
+                return
+        self._last_trail_xyz = pt
+        self.tcp_trail.append(pt)
+
+    def _on_live_angles_step(self, wp: list[int]):
+        """Callback invoked at ~22 Hz during Quintic moves so Web 3D Digital Twin tracks 1:1 in real time."""
+        cfg = self._kinematic_cfg()
+        fk = forward_kinematics_dh(wp, cfg=cfg)
+        with self.state_lock:
+            self.state["angles"] = [int(x) for x in wp[:6]]
+            self._append_tcp_trail(fk["tcp_mm"])
+
     def _apply_stm32_status(self, st: dict):
         if not st:
             return
         need_safety_sync = False
+        updated_angles: list[int] | None = None
         with self.state_lock:
             # PS2 joystick motion happens entirely inside STM32 (invisible to Pi commands):
             # treat any reported movement / angle change while PS2 is armed as user activity,
@@ -710,9 +832,15 @@ class RobotWebController:
                 if isinstance(v, int) and 0 <= v <= 180:
                     self.state["angles"][i] = v
                     any_on = True
+            if angles_changed and any_on:
+                updated_angles = list(self.state["angles"])
             if self.state["stm32_connected"]:
                 self.servos_energized = any_on
                 self.state["servos_energized"] = any_on
+        if updated_angles is not None:
+            fk = forward_kinematics_dh(updated_angles, cfg=self._kinematic_cfg())
+            with self.state_lock:
+                self._append_tcp_trail(fk["tcp_mm"])
         if need_safety_sync:
             self.sync_safety_to_stm32()
 
@@ -949,11 +1077,12 @@ class RobotWebController:
                 sleep(dwell)
             return not (self.abort_event.is_set() or self.stop_event.is_set())
 
-        # Guaranteed 1-way anti-backlash preload (+6/+5/+5/+5 deg) clears MG996R/DS3218 3-4 deg deadband!
-        d1 = 6 if safe_obs[0] <= 173 else -6
-        d2 = 5 if safe_obs[1] <= 174 else -5
-        d3 = 5 if safe_obs[2] <= 174 else -5
-        d5 = 5 if safe_obs[4] <= 174 else -5
+        # Strong 1-way anti-backlash preload (+14 J1, +8 J2, +6 J3, +8 J5) guarantees clearing base turret friction
+        # & servo deadband whether returning from left bins (J1=159) OR right bins (J1=0)!
+        d1 = 14 if safe_obs[0] <= 165 else -14
+        d2 = 8 if safe_obs[1] <= 171 else -8
+        d3 = 6 if safe_obs[2] <= 173 else -6
+        d5 = 8 if safe_obs[4] <= 171 else -8
         pre_obs = [
             self.clamp_angle(1, safe_obs[0] + d1),
             self.clamp_angle(2, safe_obs[1] + d2),
@@ -971,15 +1100,20 @@ class RobotWebController:
             if not self._move_pose_smooth(clear_pose, "Nhấc nhẹ khỏi mặt bàn...", dwell=0.04):
                 return False
 
-        # Stage 2: Single smooth Quintic minimum-jerk arc directly to pre_obs preload anchor (zero flailing!)
-        if not self._move_pose_smooth(pre_obs, label, dwell=0.08):
+        # Stage 2: Smooth Quintic arc to pre_obs preload anchor, pause 0.14s to settle momentum cleanly
+        if not self._move_pose_smooth(pre_obs, label, dwell=0.14):
             return False
 
-        # Stage 3: Slow zero-overshoot 1-way final seat onto OBSERVE (SPEED 1 locks gear teeth cleanly!)
-        if not self._move_pose_smooth(safe_obs, label, dwell=dwell, speed_override=1):
+        # Stage 3: Crisp direct STM32 1-way final seat onto OBSERVE (NO slow 1-deg Quintic stiction creep!)
+        # Always approaches OBSERVE on the exact same tooth flank with full servo torque!
+        self._mark_motion()
+        self.link.send("ALL " + " ".join(str(x) for x in safe_obs))
+        if not wait_until_arrived(self.link, self.abort_event, timeout=2.5, on_status=self._apply_stm32_status):
             return False
-
+        self._on_live_angles_step(safe_obs)
         self.sync_stm32()
+        if dwell > 0:
+            sleep(dwell)
         return not (self.abort_event.is_set() or self.stop_event.is_set())
 
     def _execute_observe_canonical(self, label: str = "OBSERVE (khử rơ răng 1 chiều)"):
@@ -1070,16 +1204,24 @@ class RobotWebController:
         # If ONLY J6 (gripper) changes, send directly so MG90S closes/opens crisply with full torque
         # instead of creeping slowly through Quintic waypoints and stalling early against the block.
         only_grip_move = all(cur_pose[i] == safe_pose[i] for i in range(5)) and (cur_pose[5] != safe_pose[5])
-        if use_q and not only_grip_move:
-            ok = execute_quintic_move(self.link, cur_pose, safe_pose, self.abort_event, speed_setting=spd)
+        if only_grip_move:
+            self.link.send("ALL " + " ".join(str(x) for x in safe_pose))
+        elif use_q:
+            ok = execute_quintic_move(
+                self.link,
+                cur_pose,
+                safe_pose,
+                self.abort_event,
+                speed_setting=spd,
+                on_step=self._on_live_angles_step,
+            )
             if not ok:
                 return False
         else:
             self.link.send("ALL " + " ".join(str(x) for x in safe_pose))
-        if not wait_until_arrived(self.link, self.abort_event):
+        if not wait_until_arrived(self.link, self.abort_event, on_status=self._apply_stm32_status):
             return False
-        with self.state_lock:
-            self.state["angles"] = list(safe_pose)
+        self._on_live_angles_step(safe_pose)
         self.sync_stm32()
         if dwell > 0:
             sleep(dwell)
@@ -1515,7 +1657,7 @@ class RobotWebController:
         guaranteeing identical tooth flanks on every pick, test-reach, and ▶ calibrated jump!
         """
         safe_pre = [self.clamp_angle(i + 1, int(pre_grasp[i])) for i in range(6)]
-        d1 = 7 if safe_pre[0] <= 172 else -7
+        d1 = 12 if safe_pre[0] <= 167 else -12
         d3 = -6 if safe_pre[2] >= 7 else 6
         d5 = 6 if safe_pre[4] <= 173 else -6
         preload = list(safe_pre)
@@ -1523,12 +1665,19 @@ class RobotWebController:
         preload[2] = self.clamp_angle(3, safe_pre[2] + d3)
         preload[4] = self.clamp_angle(5, safe_pre[4] + d5)
 
-        if not self._move_pose_smooth(preload, f"{label} (khử rơ răng 3 trục J1/J3/J5...)", dwell=0.08):
+        if not self._move_pose_smooth(preload, f"{label} (khử rơ răng 3 trục J1/J3/J5...)", dwell=0.10):
             return False
         if self.abort_event.is_set() or self.stop_event.is_set():
             return False
-        # Slow zero-overshoot final seat onto exact pre_grasp tooth flanks (SPEED 1 prevents elastic rebound!)
-        return self._move_pose_smooth(safe_pre, label, dwell=dwell, speed_override=1)
+        # Crisp direct STM32 1-way final seat onto exact pre_grasp tooth flanks (eliminates J1 friction stall!)
+        self._mark_motion()
+        self.link.send("ALL " + " ".join(str(x) for x in safe_pre))
+        if not wait_until_arrived(self.link, self.abort_event, timeout=2.2, on_status=self._apply_stm32_status):
+            return False
+        self._on_live_angles_step(safe_pre)
+        if dwell > 0:
+            sleep(dwell)
+        return not (self.abort_event.is_set() or self.stop_event.is_set())
 
     def _measure_observe_tray_shift(self, calib_snap: dict) -> tuple[float, float, float]:
         """Compute fresh Visual Tray-Lock shift (dx, dy, score) on the latest settled OBSERVE frame."""
@@ -1854,6 +2003,87 @@ class RobotWebController:
             with self.state_lock:
                 self.state["busy_task"] = ""
 
+    def _execute_trajectory(
+        self,
+        waypoints: list[dict],
+        speed: int,
+        loop: bool,
+        use_quintic: bool,
+        name: str,
+        planned_xyz: list[list[float]] | None = None,
+    ):
+        """Execute a multi-waypoint or Cartesian preset trajectory on real hardware with live 3D sync."""
+        self.abort_event.clear()
+        total = len(waypoints)
+        if total < 1:
+            return
+        with self.state_lock:
+            self.state["ai_track"] = False
+            self.state["busy_task"] = f"Quỹ đạo: {name}"
+            self.traj_state.update({
+                "running": True,
+                "name": name,
+                "step": 0,
+                "total_steps": total,
+                "progress_pct": 0,
+                "loop": bool(loop),
+                "planned_xyz": list(planned_xyz or []),
+            })
+        self.log(f"[TRAJ START] '{name}' ({total} điểm, speed={speed}, quintic={use_quintic}, loop={loop})")
+        try:
+            cycle_num = 0
+            while not self.stop_event.is_set() and not self.abort_event.is_set():
+                cycle_num += 1
+                for idx, wp in enumerate(waypoints, 1):
+                    if self.abort_event.is_set() or self.stop_event.is_set():
+                        break
+                    pose = [self.clamp_angle(j + 1, int(round(float(wp["angles"][j])))) for j in range(6)]
+                    dwell = max(0.0, min(5.0, float(wp.get("dwell_s", 0.05))))
+                    lbl = str(wp.get("name") or f"Điểm {idx}")
+                    with self.state_lock:
+                        cur_pose = list(self.state["angles"])
+                        self.traj_state["step"] = idx
+                        self.traj_state["progress_pct"] = int(round((idx / float(total)) * 100.0))
+                        cyc_tag = f" [Vòng {cycle_num}]" if loop else ""
+                        self.state["note"] = f"🛤️ Quỹ đạo '{name}'{cyc_tag}: {idx}/{total} — {lbl}"
+                    self._mark_motion()
+                    only_grip = all(cur_pose[j] == pose[j] for j in range(5)) and (cur_pose[5] != pose[5])
+                    if use_quintic and not only_grip:
+                        ok = execute_quintic_move(
+                            self.link,
+                            cur_pose,
+                            pose,
+                            self.abort_event,
+                            speed_setting=speed,
+                            dt_sec=0.045,
+                            on_step=self._on_live_angles_step,
+                        )
+                        if not ok:
+                            break
+                    else:
+                        self.link.send("ALL " + " ".join(str(x) for x in pose))
+                    if not wait_until_arrived(self.link, self.abort_event, timeout=4.0, on_status=self._apply_stm32_status):
+                        break
+                    self._on_live_angles_step(pose)
+                    if dwell > 0.01:
+                        t_dw = perf_counter()
+                        while (perf_counter() - t_dw) < dwell:
+                            if self.abort_event.is_set() or self.stop_event.is_set():
+                                break
+                            sleep(0.03)
+                if not loop:
+                    break
+            if not self.abort_event.is_set() and not self.stop_event.is_set():
+                with self.state_lock:
+                    self.state["note"] = f"✅ Hoàn thành quỹ đạo '{name}' ({total} điểm)!"
+                self.log(f"[TRAJ DONE] '{name}' hoàn tất!")
+                self.speaker.say("hoan_thanh")
+        finally:
+            self.sync_stm32()
+            with self.state_lock:
+                self.traj_state["running"] = False
+                self.state["busy_task"] = ""
+
     def _execute_test_reach(self, gx: int, gy: int):
         """Safe open-gripper reach test to verify C1–C4 calibration accuracy without crushing a block."""
         self.abort_event.clear()
@@ -1993,9 +2223,9 @@ class RobotWebController:
         self.abort_event.clear()
         self.link.send("ALL " + " ".join(str(x) for x in target))
         self._mark_motion()
-        wait_until_arrived(self.link, self.abort_event, timeout=2.6)
+        wait_until_arrived(self.link, self.abort_event, timeout=2.6, on_status=self._apply_stm32_status)
+        self._on_live_angles_step(target)
         with self.state_lock:
-            self.state["angles"] = list(target)
             self.state["note"] = f"{label}: {cur[:5]} -> {target[:5]}"
         self.sync_stm32()
         self.log(f"[VOICE MOVE] {label}: {cur[:5]} -> {target[:5]}")
@@ -2165,9 +2395,13 @@ class RobotWebController:
             if trigger_off:
                 self.release_all_servos(f"Tự động thả lực (Auto-OFF) sau {lim}s không thao tác để bảo vệ servo!")
 
-            # Light 1 Hz STATUS poll while idle so PS2 joystick activity / armed state is always visible
+            # Fast live STATUS poll (~6.5 Hz when moving/energized/PS2 armed, ~2 Hz idle)
+            # so Web 3D Digital Twin mirrors manual jog, STM32 ramps & PS2 joystick 1:1 in real time!
             now_t = perf_counter()
-            if not busy and (now_t - self._last_idle_poll) >= 1.0:
+            with self.state_lock:
+                fast_poll = bool(self.state.get("moving") or self.state.get("ps2_armed") or self.servos_energized)
+            poll_dt = 0.14 if fast_poll else 0.45
+            if not busy and (now_t - self._last_idle_poll) >= poll_dt:
                 self._last_idle_poll = now_t
                 try:
                     self.sync_stm32()
@@ -2175,7 +2409,7 @@ class RobotWebController:
                     pass
 
             try:
-                item = self.cmd_queue.get(timeout=0.15)
+                item = self.cmd_queue.get(timeout=0.08)
             except Empty:
                 continue
             kind = item.get("kind")
@@ -2208,6 +2442,15 @@ class RobotWebController:
                 self._execute_goto_cal_point(list(item["pose"]), str(item.get("label", "CAL")))
             elif kind == "ik_move":
                 self._execute_ik_move(list(item["angles"]), list(item["xyz_mm"]))
+            elif kind == "trajectory":
+                self._execute_trajectory(
+                    list(item["waypoints"]),
+                    int(item.get("speed", 3)),
+                    bool(item.get("loop", False)),
+                    bool(item.get("use_quintic", True)),
+                    str(item.get("name", "Quỹ đạo")),
+                    item.get("planned_xyz"),
+                )
             elif kind == "observe_canonical":
                 self._execute_observe_canonical(str(item.get("label", "OBSERVE (khử rơ răng)")))
             elif kind == "go_home":
@@ -2361,7 +2604,8 @@ class RobotWebController:
         draw_corners = shift_calib_corners(corners, draw_dx, draw_dy) if tl_active else corners
 
         mode_tag = "AI TRACK" if self.state["ai_track"] else ("BUSY" if self.state["busy_task"] else "READY")
-        caption = f"{fps:.1f} FPS ({infer_ms:.0f}ms) | WristSegNet v2 | {mode_tag} | N={len(objects)}"
+        eng_tag = "Pure C++17 v2" if self.state.get("ai_engine") == "cpp" else "ONNX v1"
+        caption = f"{fps:.1f} FPS ({infer_ms:.0f}ms) | WristSegNet [{eng_tag}] | {mode_tag} | N={len(objects)}"
         view = paint(frm, objects, caption)
         h_v, w_v = view.shape[:2]
         cx = w_v // 2
@@ -2631,8 +2875,7 @@ class RobotWebController:
 
             fps = 1000.0 / max(1.0, infer_ms) if self.detector is not None else 20.0
             with self.state_lock:
-                if eih_active:
-                    self.latest_bgr = frm.copy()
+                self.latest_bgr = frm.copy()
                 self.latest_closeup_objects[:] = closeup_objs
                 self.latest_raw_objects[:] = unmasked_tray
                 self.latest_objects[:] = objects
@@ -3331,10 +3574,11 @@ class RobotWebController:
 
     def ik_solve_or_move(self, body: dict, move: bool = False) -> dict:
         """Solve Analytical + DLS Jacobian IK for Cartesian TCP (x_mm, y_mm, z_mm, pitch_deg) and optionally move."""
+        cfg = self._kinematic_cfg()
         with self.state_lock:
             cur_angles = list(self.state["angles"])
             lims = [list(p) for p in self.state["joint_limits"]]
-        cur_fk = forward_kinematics_dh(cur_angles)
+        cur_fk = forward_kinematics_dh(cur_angles, cfg=cfg)
         x_mm = float(body.get("x_mm", cur_fk["x_mm"]))
         y_mm = float(body.get("y_mm", cur_fk["y_mm"]))
         z_mm = float(body.get("z_mm", cur_fk["z_mm"]))
@@ -3350,12 +3594,191 @@ class RobotWebController:
             roll_deg=roll_deg,
             grip_deg=grip_deg,
             joint_limits=lims,
+            cfg=cfg,
         )
         if not sol.get("ok"):
             return sol
         if move:
             self.enqueue_task({"kind": "ik_move", "angles": sol["servo_angles"], "xyz_mm": [x_mm, y_mm, z_mm]})
         return sol
+
+    def trajectory_plan(self, body: dict) -> dict:
+        mode = str(body.get("mode", "circle"))
+        cfg = self._kinematic_cfg()
+        with self.state_lock:
+            cur_angles = list(self.state["angles"])
+            lims = [list(p) for p in self.state["joint_limits"]]
+            calib_snap = json.loads(json.dumps(self.calib))
+        res = plan_trajectory_studio(
+            mode=mode,
+            params=body,
+            start_angles=cur_angles,
+            joint_limits=lims,
+            calib=calib_snap,
+            cfg=cfg,
+        )
+        if res.get("ok"):
+            with self.state_lock:
+                self.traj_state["planned_xyz"] = list(res.get("sampled_xyz", []))
+        return res
+
+    def trajectory_run(self, body: dict) -> dict:
+        plan = self.trajectory_plan(body)
+        if not plan.get("ok"):
+            return plan
+        speed = max(1, min(12, int(body.get("speed", self.state.get("speed", 3)))))
+        loop = bool(body.get("loop", False))
+        use_q = bool(body.get("use_quintic", self.use_quintic))
+        if bool(body.get("clear_trail", True)):
+            with self.state_lock:
+                self.tcp_trail.clear()
+                self._last_trail_xyz = None
+        self.abort_event.set()
+        self.enqueue_task({
+            "kind": "trajectory",
+            "name": plan["name"],
+            "waypoints": plan["waypoints"],
+            "planned_xyz": plan["sampled_xyz"],
+            "speed": speed,
+            "loop": loop,
+            "use_quintic": use_q,
+        })
+        return {
+            "ok": True,
+            "name": plan["name"],
+            "duration_s": plan["duration_s"],
+            "point_count": plan["point_count"],
+            "plan": plan,
+        }
+
+    def trajectory_save(self, body: dict) -> dict:
+        name = str(body.get("name", "")).strip()[:48]
+        wps = body.get("waypoints", [])
+        if not name:
+            return {"ok": False, "error": "Vui lòng nhập tên quỹ đạo trước khi lưu!"}
+        if not isinstance(wps, list) or len(wps) < 2:
+            return {"ok": False, "error": "Cần ít nhất 2 điểm để lưu quỹ đạo!"}
+        cleaned = []
+        for idx, w in enumerate(wps, 1):
+            if not isinstance(w, dict) or not isinstance(w.get("angles"), (list, tuple)) or len(w["angles"]) < 6:
+                continue
+            cleaned.append({
+                "name": str(w.get("name") or f"Điểm {idx}")[:24],
+                "angles": [int(max(0, min(180, round(float(a))))) for a in w["angles"][:6]],
+                "dwell_s": round(max(0.0, min(5.0, float(w.get("dwell_s", 0.15)))), 2),
+            })
+        if len(cleaned) < 2:
+            return {"ok": False, "error": "Các điểm quỹ đạo không hợp lệ!"}
+        tid = "tr_" + secrets.token_hex(4)
+        entry = {"id": tid, "name": name, "waypoints": cleaned, "created_at": strftime("%d/%m %H:%M")}
+        with self.state_lock:
+            self.saved_trajectories = [t for t in self.saved_trajectories if t.get("name") != name]
+            self.saved_trajectories.insert(0, entry)
+            self.saved_trajectories = self.saved_trajectories[:30]
+        self._persist_saved_trajectories()
+        self.log(f"[TRAJ SAVE] Đã lưu quỹ đạo '{name}' ({len(cleaned)} điểm)")
+        return {"ok": True, "item": entry, "saved_trajectories": list(self.saved_trajectories)}
+
+    def trajectory_delete(self, body: dict) -> dict:
+        tid = str(body.get("id", "")).strip()
+        with self.state_lock:
+            before = len(self.saved_trajectories)
+            self.saved_trajectories = [t for t in self.saved_trajectories if t.get("id") != tid]
+            deleted = len(self.saved_trajectories) < before
+        if deleted:
+            self._persist_saved_trajectories()
+        return {"ok": True, "saved_trajectories": list(self.saved_trajectories)}
+
+    def clear_tcp_trail(self) -> dict:
+        with self.state_lock:
+            self.tcp_trail.clear()
+            self._last_trail_xyz = None
+            self.traj_state["planned_xyz"] = []
+        return {"ok": True}
+
+    def get_capture_count(self) -> int:
+        if not self.capture_dir.is_dir():
+            return 0
+        try:
+            return sum(1 for p in self.capture_dir.iterdir() if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+        except Exception:
+            return 0
+
+    def capture_raw_dataset_photo(self, tag: str = "") -> dict:
+        """Save 100% clean RAW 640x480 BGR camera frame (ZERO overlays/boxes/lines) for Roboflow training."""
+        with self.state_lock:
+            frm = None if self.latest_bgr is None else self.latest_bgr.copy()
+        if frm is None or frm.size == 0:
+            return {"ok": False, "error": "Chưa có khung hình từ camera để chụp!"}
+        self.capture_dir.mkdir(parents=True, exist_ok=True)
+        cnt = self.get_capture_count() + 1
+        clean_tag = "".join(ch for ch in str(tag or "").strip().lower() if ch.isalnum() or ch in ("_", "-"))[:18]
+        prefix = f"eih_{clean_tag}_" if clean_tag else "eih_"
+        fname = f"{prefix}{strftime('%Y%m%d_%H%M%S')}_{cnt:04d}.jpg"
+        fpath = self.capture_dir / fname
+        ok = bool(cv2.imwrite(str(fpath), frm, [int(cv2.IMWRITE_JPEG_QUALITY), 95]))
+        if not ok:
+            return {"ok": False, "error": "Không ghi được file ảnh xuống thẻ nhớ Pi 5!"}
+        total = self.get_capture_count()
+        with self.state_lock:
+            self.state["note"] = f"📸 Đã chụp ảnh Raw sạch #{total}: {fname} (640x480, không dính khung AI)"
+        self.log(f"[DATASET SNAP] #{total} -> {fpath.name}")
+        return {"ok": True, "filename": fname, "count": total}
+
+    def export_captured_dataset_zip(self) -> tuple[bytes, int]:
+        buf = io.BytesIO()
+        files = sorted(
+            [p for p in self.capture_dir.iterdir() if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png")]
+        ) if self.capture_dir.is_dir() else []
+        with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for p in files:
+                zf.write(p, arcname=p.name)
+        return buf.getvalue(), len(files)
+
+    def clear_captured_dataset(self) -> dict:
+        removed = 0
+        if self.capture_dir.is_dir():
+            for p in list(self.capture_dir.iterdir()):
+                if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png"):
+                    try:
+                        p.unlink()
+                        removed += 1
+                    except Exception:
+                        pass
+        self.log(f"[DATASET] Đã xóa {removed} ảnh Raw trong captured_dataset/")
+        return {"ok": True, "removed": removed, "count": self.get_capture_count()}
+
+    def update_twin_config(self, body: dict) -> dict:
+        mode = str(body.get("mode", "match_observe"))
+        with self.state_lock:
+            if mode == "standard":
+                self.calib.pop("twin_neutral", None)
+                msg = "Đã đặt mô hình 3D về thông số DH tiêu chuẩn (Brazo 4.0)!"
+            elif mode == "match_observe":
+                obs = self.calib.get("observe") or self.state["angles"]
+                self.calib["twin_neutral"] = {
+                    "s1_zero": float(obs[0]),
+                    "s2_offset": round(98.0 - float(obs[1]), 1),
+                    "s3_zero": round(float(obs[2]) - 92.0, 1),
+                    "s4_zero": float(obs[3]),
+                    "s5_zero": round(float(obs[4]) + 28.0, 1),
+                }
+                msg = f"Đã đồng bộ gốc 3D khớp 1:1 với tư thế OBSERVE thực {list(obs[:5])}!"
+            elif mode == "custom" and isinstance(body.get("neutral"), dict):
+                cur = self._kinematic_cfg()
+                for k in ("s1_zero", "s2_offset", "s3_zero", "s4_zero", "s5_zero"):
+                    if k in body["neutral"]:
+                        cur[k] = round(float(body["neutral"][k]), 1)
+                self.calib["twin_neutral"] = cur
+                msg = "Đã cập nhật hệ số gốc mô hình 3D!"
+            else:
+                return {"ok": False, "error": "Chế độ twin_config không hợp lệ"}
+            self.tcp_trail.clear()
+            self._last_trail_xyz = None
+            self.state["note"] = msg
+        self._persist_calib()
+        self.log(f"[3D TWIN] {msg}")
+        return {"ok": True, "twin_cfg": self._kinematic_cfg()}
 
     def calib_set_mode(self, active: bool) -> dict:
         with self.state_lock:
@@ -3644,11 +4067,23 @@ class RobotWebController:
             }
             pid_snap = self.pid_ibvs.snapshot()
             exp_snap = dict(self.exp_summary)
+            traj_snap = dict(self.traj_state)
+            saved_traj = list(self.saved_trajectories)
+        twin_cfg = self._kinematic_cfg()
+        fk_now = forward_kinematics_dh(angles_copy, cfg=twin_cfg)
+        with self.state_lock:
+            self._append_tcp_trail(fk_now["tcp_mm"])
+            trail_copy = list(self.tcp_trail)
         snap["calib"] = self.get_calib_snapshot()
-        snap["fk"] = forward_kinematics_dh(angles_copy)
+        snap["fk"] = fk_now
+        snap["twin_cfg"] = twin_cfg
+        snap["tcp_trail"] = trail_copy
+        snap["trajectory"] = traj_snap
+        snap["saved_trajectories"] = saved_traj
         snap["pid"] = pid_snap
         snap["control"] = ctrl_cfg
         snap["experiment"] = exp_snap
+        snap["capture_count"] = self.get_capture_count()
         return snap
 
     # ---------- Lifecycle ----------
@@ -3796,6 +4231,10 @@ def make_handler(ctrl: RobotWebController, html_path: Path):
                 self._send_json(ctrl.get_state_snapshot(is_admin=is_admin))
                 return
 
+            if path == "/api/trajectory/list":
+                self._send_json({"ok": True, "saved_trajectories": list(ctrl.saved_trajectories)})
+                return
+
             if path == "/api/experiment/csv":
                 csv_bytes = ctrl.export_experiment_csv()
                 self.send_response(HTTPStatus.OK)
@@ -3805,6 +4244,17 @@ def make_handler(ctrl: RobotWebController, html_path: Path):
                 self.send_header("Cache-Control", "no-store")
                 self.end_headers()
                 self.wfile.write(csv_bytes)
+                return
+
+            if path == "/api/dataset/zip":
+                zip_bytes, n_imgs = ctrl.export_captured_dataset_zip()
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "application/zip")
+                self.send_header("Content-Disposition", f'attachment; filename="eih_raw_dataset_{n_imgs}imgs.zip"')
+                self.send_header("Content-Length", str(len(zip_bytes)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(zip_bytes)
                 return
 
             if path == "/video_feed":
@@ -4231,6 +4681,52 @@ def make_handler(ctrl: RobotWebController, html_path: Path):
                 self._send_json(res, status=200 if res.get("ok") else 400)
                 return
 
+            if path == "/api/trajectory/plan":
+                res = ctrl.trajectory_plan(body)
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/trajectory/run":
+                if not self._require_guest_control(is_admin):
+                    return
+                res = ctrl.trajectory_run(body)
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/trajectory/save":
+                if not self._require_guest_control(is_admin):
+                    return
+                res = ctrl.trajectory_save(body)
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/trajectory/delete":
+                if not self._require_guest_control(is_admin):
+                    return
+                self._send_json(ctrl.trajectory_delete(body))
+                return
+
+            if path == "/api/trajectory/clear_trail":
+                self._send_json(ctrl.clear_tcp_trail())
+                return
+
+            if path == "/api/twin/config":
+                if not self._require_guest_control(is_admin):
+                    return
+                self._send_json(ctrl.update_twin_config(body))
+                return
+
+            if path == "/api/dataset/snap":
+                res = ctrl.capture_raw_dataset_photo(str(body.get("tag", "")))
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/dataset/clear":
+                if not self._require_admin(is_admin):
+                    return
+                self._send_json(ctrl.clear_captured_dataset())
+                return
+
             self._send_json({"ok": False, "error": "Not found"}, status=404)
 
     return RobotHTTPHandler
@@ -4247,8 +4743,13 @@ def main():
     parser.add_argument("--no-stm32", action="store_true")
     parser.add_argument("--no-voice", action="store_true")
     parser.add_argument("--no-speaker", action="store_true")
+    parser.add_argument("--engine", choices=("onnx", "cpp"), default="onnx",
+                        help="Chọn AI Engine: 'onnx' (Phiên bản 1 mặc định) hoặc 'cpp' (Phiên bản 2 thuần C++17 không PyTorch/ONNX)")
     parser.add_argument("--vision-model", type=Path, default=here / "wrist_seg_v2.onnx")
     parser.add_argument("--voice-model", type=Path, default=here / "voice_cmd_v1.onnx")
+    parser.add_argument("--vision-wbin", type=Path, default=here / "wrist_seg_v2.wbin")
+    parser.add_argument("--voice-wbin", type=Path, default=here / "voice_cmd_v1.wbin")
+    parser.add_argument("--cpp-lib-dir", type=Path, default=None)
     parser.add_argument("--voice-clips", type=Path, default=here / "voice_clips")
     parser.add_argument("--calib", type=Path, default=here / "robot_calib.json")
     parser.add_argument("--vision-threads", type=int, default=2)
@@ -4295,7 +4796,8 @@ def main():
     server = _QuietHTTPServer((args.host, args.http_port), make_handler(ctrl, html_path))
     info = ctrl.get_connect_info()
     print("=" * 64, flush=True)
-    print("  ROBOT 6-DOF DUAL-AI APP (PWA + QR CONNECT) ĐANG CHẠY!", flush=True)
+    eng_banner = "PHIÊN BẢN 2 — PURE C++17 (ZERO PYTORCH / ZERO ONNX)" if args.engine == "cpp" else "PHIÊN BẢN 1 — ONNX RUNTIME (MẶC ĐỊNH)"
+    print(f"  ROBOT 6-DOF DUAL-AI APP | {eng_banner}", flush=True)
     for url in info["urls"]:
         print(f"  -> Link mở App:          {url}", flush=True)
     print(f"  -> Trang mã QR in/chiếu: {info['default_url']}/qr", flush=True)

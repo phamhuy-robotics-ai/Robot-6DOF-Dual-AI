@@ -411,6 +411,36 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>Application/Robot_Libraries</GroupName>
+          <Files>
+            <File>
+              <FileName>bsp_board.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/bsp_board.c</FilePath>
+            </File>
+            <File>
+              <FileName>pca9685_driver.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/pca9685_driver.c</FilePath>
+            </File>
+            <File>
+              <FileName>ps2_driver.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/ps2_driver.c</FilePath>
+            </File>
+            <File>
+              <FileName>uart_link.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/uart_link.c</FilePath>
+            </File>
+            <File>
+              <FileName>robot_controller.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/robot_controller.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>Drivers/STM32F1xx_HAL_Driver</GroupName>
           <Files>
             <File>

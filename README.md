@@ -4,18 +4,19 @@ Complete end-to-end hardware, embedded firmware, dual offline edge-AI models, PW
 
 ---
 
-## Repository Structure (8 Modules)
+## Repository Structure (9 Modules)
 
 | Folder | Description |
 |---|---|
-| `01_vision_ai/` | **WristSegNet v2** — 100% custom from-scratch PyTorch → ONNX (`0.91 MB`) anchor-free instance segmentation + HSV color + distance-transform grasp-point detector (`~35–40 FPS` on Raspberry Pi 5 CPU, Macro F1 = `0.9044`, 4 shapes × 5 colors). |
-| `02_voice_ai/` | **VoiceCmdNet v1** — 100% custom from-scratch PyTorch → ONNX (`0.46 MB`) offline Vietnamese voice command recognizer (13 intents, 2.5s window, `~2–15 ms` on Pi 5) + recorded dataset. |
+| `01_vision_ai/` | **WristSegNet v2 (Version 1)** — Custom from-scratch PyTorch → ONNX (`0.91 MB`) anchor-free instance segmentation + HSV color + distance-transform grasp-point detector (`~35–40 FPS` on Raspberry Pi 5 CPU, Macro F1 = `0.9044`, 4 shapes × 5 colors). |
+| `02_voice_ai/` | **VoiceCmdNet v1 (Version 1)** — Custom from-scratch PyTorch → ONNX (`0.46 MB`) offline Vietnamese voice command recognizer (13 intents, 2.5s window, `~2–15 ms` on Pi 5) + recorded dataset. |
 | `03_stm32_firmware/` | **STM32F103C8T6 (Blue Pill)** firmware driving `PCA9685` (`I2C1`, `500–2500 µs` @ 50 Hz), `UART2` (`115200 8N1` to Pi 5), wireless PS2 receiver, staggered soft-start, per-joint angle limits, idle Auto-OFF watchdog, and **250 ms automatic PCA9685 brownout & I2C1 bus recovery** (`REINIT`). |
-| `04_pi5_deploy/` | **Raspberry Pi 5 All-in-One Deployment** — Bright White PWA Web Control Station (`pi_web_app.py` + `web_ui.html`), unified controller (`pi_robot_ai.py`), academic kinematics/control (`kinematics_control.py`: DH FK, Analytical+DLS IK, Fuzzy-PID/PID/KSMC, Kalman 2D, Quintic minimum-jerk), 9-point TPS + 1-Click Auto-Correct + Slot-Snap + Click-to-Pick + 28 Hz Hysteresis Tracking, both ONNX models, 20 offline Vietnamese voice clips (`voice_clips/` for `MAX98357A`), and deploy scripts. |
-| `05_docs/` | 1:1 printable `600 × 600 mm` workspace decal (`decal_in_1_1_60x60cm.pdf/png`), bring-up guides, [**Hướng dẫn sử dụng Web chi tiết**](05_docs/HUONG_DAN_SU_DUNG_WEB.md), and [**Lộ trình học toàn bộ Project ĐATN**](05_docs/LO_TRINH_HOC_FULL_PROJECT.md). |
+| `04_pi5_deploy/` | **Raspberry Pi 5 All-in-One Deployment** — Bright White PWA Web Control Station (`pi_web_app.py` + `web_ui.html`), unified controller (`pi_robot_ai.py`), Pure C++17 ctypes bridge (`pi_cpp_engine.py`), academic kinematics/control (`kinematics_control.py`: DH FK, Analytical+DLS IK, Fuzzy-PID/PID/KSMC, Kalman 2D, Quintic minimum-jerk), 9-point TPS + 1-Click Auto-Correct + Slot-Snap + Click-to-Pick + 28 Hz Hysteresis Tracking, both ONNX models, 20 offline Vietnamese voice clips (`voice_clips/`), and deploy scripts (`Chay_Web_Robot.sh` for Version 1 ONNX, `Chay_Web_Robot_CPP.sh` for Version 2 Pure C++17). |
+| `05_docs/` | 1:1 printable `600 × 600 mm` workspace decal (`decal_in_1_1_60x60cm.pdf/png`), system architecture documentation, hardware bring-up guides, and [Web Control Station Manual](05_docs/HUONG_DAN_SU_DUNG_WEB.md). |
 | `06_3d_enclosure_stl/` | 6 watertight, support-free 3D-printable STL enclosures (`Main PCB Rev P2.1`, `E-Stop LA38-11ZS`, `Raspberry Pi 5`) + 3D previews. |
 | `07_pcb_kicad_v2/` | **Carrier PCB Rev P2.1 (`100 × 90 mm`, 2 oz copper)** — KiCad 10 schematics/layout, manufacturing Gerbers (`Robot_6DOF_RPi5_V2_gerbers.zip`), BOM, star-ground power bus (`2 × 2200 µF` + `10A` fuse), and assembly guides. |
 | `08_unity_digital_twin/` | **Unity 6 Digital Twin** (`6000.5.6f1`) matching Fabri Creator Brazo 4.0 links (`L1=150, L2=160, L3=110, L4+L5=120 mm`), live ONNX HTTP AI Bridge (`127.0.0.1:8765`), and automated EditMode/PlayMode test suites. |
+| `09_pure_cpp_ai_v2/` | **Version 2: 100% Pure C++17 + OpenMP Dual-AI Engine (ZERO PyTorch / ZERO ONNX)** — Complete from-scratch `MicroDL` C++17 library (Forward + Analytical Backpropagation + Adam + BN-Folding) implementing both `WristSegNet v2` and `VoiceCmdNet v1` for both standalone training and real-time Raspberry Pi 5 hardware inference (`--engine cpp`). |
 
 ---
 
@@ -35,14 +36,21 @@ Complete end-to-end hardware, embedded firmware, dual offline edge-AI models, PW
 
 ## Quick Start on Raspberry Pi 5
 
-```bash
-cd ~/robot_ai/robot_6dof
-bash Chay_Web_Robot.sh
-```
+- **Version 1 (ONNX Runtime — Default, untouched):**
+  ```bash
+  cd ~/robot_ai/robot_6dof
+  bash Chay_Web_Robot.sh
+  ```
+- **Version 2 (100% Pure C++17 — Zero PyTorch / Zero ONNX):**
+  ```bash
+  cd ~/robot_ai/robot_6dof/09_pure_cpp_ai_v2 && bash build_pi5.sh
+  cd ~/robot_ai/robot_6dof && bash Chay_Web_Robot_CPP.sh
+  ```
 
 Then open `http://<Pi5-IP>:8080` (e.g., `http://192.168.2.12:8080` or `http://HuyPham.local:8080`) on any laptop or phone browser.
 
-## Documentation & Study Guides
+## Documentation
 
-- 📘 [**Hướng dẫn sử dụng Web Control Station chi tiết (Giao diện, Database/File lưu trữ, API, Calib)**](05_docs/HUONG_DAN_SU_DUNG_WEB.md)
-- 🎓 [**Lộ trình học lại toàn bộ Project từ Phần cứng → Phần mềm → Code → Phản biện ĐATN**](05_docs/LO_TRINH_HOC_FULL_PROJECT.md)
+- 📘 [**Web Control Station & Calibration Manual (UI, API, Calibration, Storage)**](05_docs/HUONG_DAN_SU_DUNG_WEB.md)
+- 🛠️ [**Carrier PCB Rev P2.1 Specification & Verification**](07_pcb_kicad_v2/01_specs/rev_p2_minimal_spec.md)
+- ⚡ [**Pure C++17 Zero-PyTorch Dual-AI Engine (`09_pure_cpp_ai_v2`)**](09_pure_cpp_ai_v2/README.md)

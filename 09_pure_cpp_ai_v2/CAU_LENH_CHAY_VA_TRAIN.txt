@@ -1,0 +1,78 @@
+================================================================================
+QUY TRINH CHUAN: TRAIN TREN LAPTOP WINDOWS -> CHEP XUONG PI 5 CHAY ROBOT THAT
+(Phien ban 2: 100% thuan C++17 - KHONG PyTorch, KHONG ONNX)
+================================================================================
+
+================================================================================
+GIAI DOAN 1: BIEN DICH & TRAIN TREN LAPTOP WINDOWS
+(Mo PowerShell tren Laptop Windows)
+================================================================================
+
+Buoc 1.1 - Vao thu muc Phien ban 2 va bien dich ra 2 file .exe de train:
+   cd D:\Robot_6DOF_AI\09_pure_cpp_ai_v2
+   .\build_windows.bat
+
+   (Luu y: Neu Windows bao "'g++' is not recognized", nghia la may chua cai MinGW g++.
+    Cai nhanh bang 1 lenh trong PowerShell:  winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT
+    sau do tat mo lai PowerShell va chay lai .\build_windows.bat)
+
+--------------------------------------------------------------------------------
+Buoc 1.2 - TRAIN AI GIONG NOI (VoiceCmdNet v1) TREN LAPTOP (rat nhanh, ~2-5 phut):
+
+  1) Dong goi du lieu file .wav thanh file nhi phan .vds (chi dung NumPy, 0% PyTorch):
+     python tools\prepare_dataset_bin.py voice --data-dir ..\02_voice_ai\data --out build\voice_dataset.vds
+
+  2) Bam Train 100% bang C++17 thuan (40 epoch, batch=8, lr=0.002):
+     .\build\train_voice_cpp.exe --train build\voice_dataset.vds ..\04_pi5_deploy\voice_cmd_v1.wbin 40 8 0.002
+
+  -> Train xong se tu luu file trong so: D:\Robot_6DOF_AI\04_pi5_deploy\voice_cmd_v1.wbin
+
+--------------------------------------------------------------------------------
+Buoc 1.3 - TRAIN AI THI GIAC (WristSegNet v2) TREN LAPTOP:
+
+  1) Dong goi thu muc anh COCO (co file _annotations.coco.json) thanh file .wds:
+     python tools\prepare_dataset_bin.py vision --data-dir "<duong_dan_thu_muc_train_COCO>" --out build\wrist_dataset.wds
+
+  2) Bam Train 100% bang C++17 thuan (30 epoch, lr=0.001):
+     .\build\train_wrist_cpp.exe --train build\wrist_dataset.wds ..\04_pi5_deploy\wrist_seg_v2.wbin 30 0.001
+
+  -> Train xong se tu luu file trong so: D:\Robot_6DOF_AI\04_pi5_deploy\wrist_seg_v2.wbin
+
+  (Meo kiem tra nhanh tren Laptop: Neu ban muon thu xem bo suy luan C++17 chay
+   tren robot that co ngon khong truoc khi ngoi doi CPU train anh nhieu gio,
+   co the tao nhanh file .wbin tu trong so goc bang 1 lenh:
+     python tools\convert_onnx_to_wbin.py --wrist-onnx ..\04_pi5_deploy\wrist_seg_v2.onnx --wrist-out ..\04_pi5_deploy\wrist_seg_v2.wbin --voice-onnx ..\04_pi5_deploy\voice_cmd_v1.onnx --voice-out ..\04_pi5_deploy\voice_cmd_v1.wbin
+  )
+
+================================================================================
+GIAI DOAN 2: CHEP FILE TRONG SO (.wbin) & CODE XUONG RASPBERRY PI 5
+(Chay tren PowerShell Windows - KHONG lam mat file calib robot_calib.json)
+================================================================================
+
+1) Chep 2 file trong so .wbin vua train + code chay web xuong Pi 5:
+   scp D:\Robot_6DOF_AI\04_pi5_deploy\wrist_seg_v2.wbin D:\Robot_6DOF_AI\04_pi5_deploy\voice_cmd_v1.wbin D:\Robot_6DOF_AI\04_pi5_deploy\pi_web_app.py D:\Robot_6DOF_AI\04_pi5_deploy\pi_cpp_engine.py D:\Robot_6DOF_AI\04_pi5_deploy\Chay_Web_Robot_CPP.sh huypham@192.168.2.12:~/robot_ai/robot_6dof/
+
+2) Chep ma nguon C++17 xuong Pi 5 (de Pi 5 bien dich file .so cho chip ARM):
+   scp -r D:\Robot_6DOF_AI\09_pure_cpp_ai_v2 huypham@192.168.2.12:~/robot_ai/robot_6dof/
+
+================================================================================
+GIAI DOAN 3: BIEN DICH FILE CHAY (.so) & CHAY ROBOT TREN RASPBERRY PI 5
+(KHONG train tren Pi 5! Chi bien dich file .so 1 lan duy nhat mat ~5 giay)
+================================================================================
+
+1) Bien dich file .so cho chip ARM cua Pi 5 (chi lam 1 lan):
+   cd ~/robot_ai/robot_6dof/09_pure_cpp_ai_v2
+   sed -i 's/\r$//' build_pi5.sh ../Chay_Web_Robot_CPP.sh
+   chmod +x build_pi5.sh ../Chay_Web_Robot_CPP.sh
+   bash build_pi5.sh
+
+2) Chay PHIEN BAN 2 (Thuan C++17 - dung 2 file .wbin vua train tren Laptop):
+   cd ~/robot_ai/robot_6dof
+   bash Chay_Web_Robot_CPP.sh
+
+3) Muon quay ve PHIEN BAN 1 (ONNX cu - giu nguyen 100%) thi chay lai lenh quen thuoc:
+   cd ~/robot_ai/robot_6dof
+   bash Chay_Web_Robot.sh
+
+Mo Web tren dien thoai / laptop: http://192.168.2.12:8080
+================================================================================

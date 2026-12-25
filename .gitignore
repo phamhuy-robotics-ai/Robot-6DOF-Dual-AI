@@ -39,6 +39,25 @@ venv/
 04_pi5_deploy/app_config.json
 04_pi5_deploy/tray_lock_ref.png
 04_pi5_deploy/robot_calib_chuan.json
+04_pi5_deploy/captured_dataset/
+04_pi5_deploy/voice_clips_orig/
+
+# Personal study notes, learning schedules & Word lesson docs (keep local on laptop only)
+05_docs/LO_TRINH_HOC_*
+05_docs/LICH_HOC_*
+05_docs/BAI_HOC_*
+05_docs/HUONG_DAN_TRAIN_VA_CHAY_CPP.*
+05_docs/*.doc
+05_docs/*.docx
+
+# Large raw datasets & local C++ build / overnight training artifacts
+Robot Blocks 2000.v1-data.coco-segmentation/
+Robot_6DOF_RPi5_Unity_Sim/
+09_pure_cpp_ai_v2/build/
+09_pure_cpp_ai_v2/auto_train_vision_after_voice.ps1
+09_pure_cpp_ai_v2/Chay_Tu_Dong_Train_Model_2.bat
+*.vds
+*.wds
 
 # OS / Editor junk
 .DS_Store

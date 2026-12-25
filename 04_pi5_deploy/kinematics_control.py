@@ -121,20 +121,55 @@ def build_dh_table(servo_angles: list[float] | tuple[float, ...], cfg: dict | No
     ]
 
 
+def compute_dh_joint_points(servo_angles: list[float] | tuple[float, ...], cfg: dict | None = None) -> dict:
+    """Compute exact 3D coordinates (mm) of every link joint and TCP orientation axes for 3D Digital Twin."""
+    q1, q2, q3, q4, q5 = servo_to_kinematic_deg(servo_angles, cfg)
+    A1 = dh_matrix(radians(q1), L1_MM, 0.0, pi / 2.0)
+    A2 = dh_matrix(radians(q2), 0.0, L2_MM, 0.0)
+    A3 = dh_matrix(radians(q3), 0.0, L3_MM, 0.0)
+
+    cr, sr = cos(radians(q4)), sin(radians(q4))
+    R_roll_x = np.array(
+        [[1.0, 0.0, 0.0, 0.0], [0.0, cr, -sr, 0.0], [0.0, sr, cr, 0.0], [0.0, 0.0, 0.0, 1.0]],
+        dtype=np.float64,
+    )
+    A5_tcp = dh_matrix(radians(q5), 0.0, L45_MM, 0.0)
+
+    T1 = A1
+    T2 = T1 @ A2
+    T3 = T2 @ A3
+    T5 = T3 @ R_roll_x @ A5_tcp
+
+    def _r3(v: np.ndarray) -> list[float]:
+        return [round(float(v[0]), 1), round(float(v[1]), 1), round(float(v[2]), 1)]
+
+    def _u3(v: np.ndarray) -> list[float]:
+        return [round(float(v[0]), 4), round(float(v[1]), 4), round(float(v[2]), 4)]
+
+    return {
+        "T_tcp": T5,
+        "joint_points_mm": [
+            [0.0, 0.0, 0.0],
+            _r3(T1[:3, 3]),
+            _r3(T2[:3, 3]),
+            _r3(T3[:3, 3]),
+            _r3(T5[:3, 3]),
+        ],
+        "tcp_axes": {
+            "x": _u3(T5[:3, 0]),
+            "y": _u3(T5[:3, 1]),
+            "z": _u3(T5[:3, 2]),
+        },
+    }
+
+
 def _fk_matrix_only(servo_angles: list[float] | tuple[float, ...], cfg: dict | None = None) -> np.ndarray:
     """Compute exact 4x4 homogeneous end-effector pose T_0^TCP via Standard DH chain multiplication."""
     q1, q2, q3, q4, q5 = servo_to_kinematic_deg(servo_angles, cfg)
-    # Standard DH chain:
-    # A1: yaw q1 about Z0, translate d1=L1, twist +90 deg so Z1 points along horizontal pitch axis
     A1 = dh_matrix(radians(q1), L1_MM, 0.0, pi / 2.0)
-    # A2: shoulder elevation q2 about Z1, link length a2=L2
     A2 = dh_matrix(radians(q2), 0.0, L2_MM, 0.0)
-    # A3: elbow relative pitch q3 about Z2, link length a3=L3, twist +90 deg so Z3 aligns with forearm axis!
-    # Wait: after A1*A2*A3(alpha=0), X3 points along the forearm! To roll around the forearm (X3),
-    # insert fixed +90 deg about Y (or DH twist): let's multiply A3_forearm -> Roll(q4 about X) -> Pitch(q5 about Z) -> Translate(X, L45)!
     A3 = dh_matrix(radians(q3), 0.0, L3_MM, 0.0)
 
-    # Exact 3D forearm roll q4 around local forearm axis (+X3), followed by wrist pitch q5 around local Z, then TCP offset +L45 along local X:
     cr, sr = cos(radians(q4)), sin(radians(q4))
     R_roll_x = np.array(
         [[1.0, 0.0, 0.0, 0.0], [0.0, cr, -sr, 0.0], [0.0, sr, cr, 0.0], [0.0, 0.0, 0.0, 1.0]],
@@ -163,8 +198,9 @@ def compute_position_jacobian(servo_angles: list[float] | tuple[float, ...], cfg
 
 
 def forward_kinematics_dh(servo_angles: list[float] | tuple[float, ...], cfg: dict | None = None) -> dict:
-    """Full academic Forward Kinematics report: TCP (X, Y, Z) mm, Orientation, DH table & Manipulability."""
-    T = _fk_matrix_only(servo_angles, cfg)
+    """Full academic Forward Kinematics report: TCP (X, Y, Z) mm, Orientation, DH table, 3D chain & Manipulability."""
+    chain = compute_dh_joint_points(servo_angles, cfg)
+    T = chain["T_tcp"]
     pos = T[:3, 3]
     x_mm, y_mm, z_mm = float(pos[0]), float(pos[1]), float(pos[2])
     r_mm = hypot(x_mm, y_mm)
@@ -192,6 +228,8 @@ def forward_kinematics_dh(servo_angles: list[float] | tuple[float, ...], cfg: di
         "yaw_deg": round(yaw_deg, 1),
         "manipulability": round(manipulability, 3),
         "near_singularity": manipulability < 0.18,
+        "joint_points_mm": chain["joint_points_mm"],
+        "tcp_axes": chain["tcp_axes"],
         "dh_table": build_dh_table(servo_angles, cfg),
     }
 
@@ -726,13 +764,19 @@ def execute_quintic_move(
     abort_event: Event,
     speed_setting: int = 3,
     dt_sec: float = 0.045,
+    on_step=None,
 ) -> bool:
-    """Stream synchronized minimum-jerk quintic waypoints to STM32 at ~22 Hz with instant abort support."""
+    """Stream synchronized minimum-jerk quintic waypoints to STM32 at ~22 Hz with instant abort & live telemetry."""
     # Map STM32 speed setting (deg / 20ms -> 50 * speed deg/s) to smooth trajectory peak velocity
     stm_max_vel = max(35.0, min(220.0, float(speed_setting) * 42.0))
     waypoints, duration = plan_quintic_waypoints(q_start, q_goal, max_vel_deg_s=stm_max_vel, dt_sec=dt_sec)
     if len(waypoints) <= 1:
         link.send("ALL " + " ".join(str(x) for x in waypoints[0]))
+        if on_step is not None:
+            try:
+                on_step(waypoints[0])
+            except Exception:
+                pass
         return not abort_event.is_set()
 
     step_sleep = duration / float(len(waypoints))
@@ -741,7 +785,209 @@ def execute_quintic_move(
             return False
         t0 = perf_counter()
         link.send("ALL " + " ".join(str(x) for x in wp))
+        if on_step is not None:
+            try:
+                on_step(wp)
+            except Exception:
+                pass
         rem = step_sleep - (perf_counter() - t0)
         if rem > 0.002:
             sleep(rem)
     return not abort_event.is_set()
+
+
+def plan_trajectory_studio(
+    mode: str,
+    params: dict | None = None,
+    start_angles: list[int] | list[float] | None = None,
+    joint_limits: list[list[int]] | None = None,
+    calib: dict | None = None,
+    cfg: dict | None = None,
+) -> dict:
+    """Generate a smooth 6-DOF trajectory (presets or custom waypoints) with 3D preview curve & velocity profile.
+
+    Supported modes:
+      - `circle`       : Cartesian XY circle centered at (cx, cy, z) with radius R and tool pitch
+      - `square`       : Cartesian XY square centered at (cx, cy, z) with half-side R
+      - `figure8`      : Cartesian XY Lissajous Figure-8 (infinity loop)
+      - `tray_corners` : Calibrated C1 -> C2 -> C3 -> C4 -> C1 hover tour (uses robot_calib.json!)
+      - `wave`         : Smooth 6-DOF demonstration wave in joint space (works even before calibration!)
+      - `waypoints`    : Custom user-taught waypoint sequence [{name, angles, dwell_s}, ...]
+    """
+    p = params or {}
+    lims = joint_limits or [[0, 180]] * 6
+    speed = max(1, min(12, int(p.get("speed", 3))))
+    max_vel = max(35.0, min(220.0, float(speed) * 40.0))
+    grip = float(p.get("grip_deg", (calib or {}).get("grip_open", 135)))
+
+    def _clamp_pose(ang: list[float] | list[int]) -> list[int]:
+        return [int(np.clip(round(float(ang[i])), lims[i][0], lims[i][1])) for i in range(6)]
+
+    key_waypoints: list[dict] = []
+    traj_name = str(p.get("name") or mode)
+
+    if mode in ("circle", "square", "figure8"):
+        cx = float(p.get("cx_mm", 215.0))
+        cy = float(p.get("cy_mm", 0.0))
+        cz = float(p.get("z_mm", 135.0))
+        rad = max(15.0, min(110.0, float(p.get("radius_mm", 45.0))))
+        pitch = float(p.get("pitch_deg", -35.0))
+
+        cart_pts: list[tuple[str, float, float, float]] = []
+        if mode == "circle":
+            traj_name = f"Quỹ đạo Tròn R={int(rad)}mm"
+            n_seg = max(8, min(24, int(p.get("segments", 12))))
+            for k in range(n_seg + 1):
+                th = 2.0 * pi * (k / float(n_seg))
+                cart_pts.append((f"P{k + 1}", cx + rad * cos(th), cy + rad * sin(th), cz))
+        elif mode == "square":
+            traj_name = f"Quỹ đạo Vuông {int(rad * 2)}×{int(rad * 2)}mm"
+            corners_xy = [
+                ("Góc 1", cx + rad, cy + rad, cz),
+                ("Góc 2", cx + rad, cy - rad, cz),
+                ("Góc 3", cx - rad, cy - rad, cz),
+                ("Góc 4", cx - rad, cy + rad, cz),
+                ("Về Góc 1", cx + rad, cy + rad, cz),
+            ]
+            # Subdivide each edge so Cartesian path stays crisp and straight!
+            for idx in range(len(corners_xy) - 1):
+                n0, x0, y0, z0 = corners_xy[idx]
+                _, x1, y1, z1 = corners_xy[idx + 1]
+                for sub in range(3):
+                    t = sub / 3.0
+                    lbl = n0 if sub == 0 else f"Cạnh {idx + 1}.{sub}"
+                    cart_pts.append((lbl, x0 + t * (x1 - x0), y0 + t * (y1 - y0), z0 + t * (z1 - z0)))
+            cart_pts.append(corners_xy[-1])
+        else:  # figure8
+            traj_name = f"Quỹ đạo Số 8 (R={int(rad)}mm)"
+            n_seg = max(12, min(28, int(p.get("segments", 16))))
+            for k in range(n_seg + 1):
+                th = 2.0 * pi * (k / float(n_seg))
+                x = cx + (rad * 0.75) * sin(2.0 * th)
+                y = cy + rad * sin(th)
+                cart_pts.append((f"L{k + 1}", x, y, cz))
+
+        for lbl, x, y, z in cart_pts:
+            sol = inverse_kinematics_6dof(x, y, z, pitch_deg=pitch, grip_deg=grip, joint_limits=lims, cfg=cfg)
+            if not sol.get("ok"):
+                return {
+                    "ok": False,
+                    "error": f"Điểm {lbl} ({x:.0f}, {y:.0f}, {z:.0f}) mm không đạt IK: {sol.get('error', 'ngoài tầm')}. Hãy giảm bán kính R hoặc chỉnh X/Z/Pitch!",
+                }
+            key_waypoints.append({
+                "name": lbl,
+                "angles": list(sol["servo_angles"]),
+                "dwell_s": 0.0,
+                "tcp_mm": sol["fk_verify"]["tcp_mm"],
+            })
+
+    elif mode == "tray_corners":
+        traj_name = "Quét 4 góc khay (C1→C2→C3→C4)"
+        corners = (calib or {}).get("corners", {})
+        if not all(isinstance(corners.get(k), dict) and len(corners[k].get("angles", [])) == 6 for k in ("C1", "C2", "C3", "C4")):
+            return {"ok": False, "error": "Chưa lưu đủ góc tay 4 góc C1–C4 trong tab Calib!"}
+        lift_j2 = max(16, int((calib or {}).get("lift_j2_delta", 18)))
+        lift_j3 = int((calib or {}).get("lift_j3_delta", -10))
+        obs = (calib or {}).get("observe")
+        seq = []
+        if isinstance(obs, (list, tuple)) and len(obs) == 6:
+            seq.append(("OBSERVE", _clamp_pose(obs), 0.15))
+        for k in ("C1", "C2", "C3", "C4", "C1"):
+            base_a = list(corners[k]["angles"])
+            hover_a = list(base_a)
+            hover_a[1] = hover_a[1] + lift_j2
+            hover_a[2] = hover_a[2] + lift_j3
+            hover_a[5] = grip
+            seq.append((f"Trên {k}", _clamp_pose(hover_a), 0.12))
+        if isinstance(obs, (list, tuple)) and len(obs) == 6:
+            seq.append(("Về OBSERVE", _clamp_pose(obs), 0.10))
+        for nm, ang, dw in seq:
+            fk = forward_kinematics_dh(ang, cfg)
+            key_waypoints.append({"name": nm, "angles": ang, "dwell_s": dw, "tcp_mm": fk["tcp_mm"]})
+
+    elif mode == "wave":
+        traj_name = "Quỹ đạo Biểu diễn 6-DOF (Wave)"
+        obs = (calib or {}).get("observe")
+        base_pose = _clamp_pose(obs) if (isinstance(obs, (list, tuple)) and len(obs) == 6) else [90, 96, 65, 139, 95, int(grip)]
+        j1_0, j2_0, j3_0, j4_0, j5_0, j6_0 = base_pose
+        raw_seq = [
+            ("Khởi điểm", [j1_0, j2_0, j3_0, j4_0, j5_0, j6_0], 0.10),
+            ("Quay trái", [j1_0 + 28, j2_0 - 10, j3_0 - 8, j4_0 - 20, j5_0 - 12, j6_0], 0.12),
+            ("Vươn giữa", [j1_0, j2_0 - 24, j3_0 - 16, j4_0, j5_0 + 10, max(lims[5][0], int(grip) - 35)], 0.15),
+            ("Quay phải", [j1_0 - 28, j2_0 - 10, j3_0 - 8, j4_0 + 20, j5_0 - 12, j6_0], 0.12),
+            ("Kết thúc", [j1_0, j2_0, j3_0, j4_0, j5_0, j6_0], 0.10),
+        ]
+        for nm, ang, dw in raw_seq:
+            ca = _clamp_pose(ang)
+            fk = forward_kinematics_dh(ca, cfg)
+            key_waypoints.append({"name": nm, "angles": ca, "dwell_s": dw, "tcp_mm": fk["tcp_mm"]})
+
+    elif mode == "waypoints":
+        raw_wps = p.get("waypoints", [])
+        if not isinstance(raw_wps, list) or len(raw_wps) < 2:
+            return {"ok": False, "error": "Cần ít nhất 2 điểm (waypoints) để lập quỹ đạo!"}
+        for idx, item in enumerate(raw_wps, 1):
+            if not isinstance(item, dict) or not isinstance(item.get("angles"), (list, tuple)) or len(item["angles"]) < 6:
+                continue
+            ang = _clamp_pose(item["angles"])
+            dw = max(0.0, min(5.0, float(item.get("dwell_s", 0.15))))
+            fk = forward_kinematics_dh(ang, cfg)
+            key_waypoints.append({
+                "name": str(item.get("name") or f"Điểm {idx}"),
+                "angles": ang,
+                "dwell_s": round(dw, 2),
+                "tcp_mm": fk["tcp_mm"],
+            })
+        if len(key_waypoints) < 2:
+            return {"ok": False, "error": "Danh sách điểm quỹ đạo không hợp lệ!"}
+    else:
+        return {"ok": False, "error": f"Chế độ quỹ đạo không hợp lệ: {mode}"}
+
+    # Sample full continuous Quintic curve for 3D preview animation, 3D dashed path, and q(t)/v(t) chart
+    sampled_angles: list[list[float]] = []
+    sampled_xyz: list[list[float]] = []
+    sampled_vel: list[float] = []
+    sampled_t: list[float] = []
+
+    chain_poses: list[tuple[list[int], float]] = []
+    if start_angles is not None and len(start_angles) >= 6:
+        s0 = _clamp_pose(start_angles)
+        if max(abs(s0[i] - key_waypoints[0]["angles"][i]) for i in range(6)) > 2:
+            chain_poses.append((s0, 0.0))
+    for wp in key_waypoints:
+        chain_poses.append((wp["angles"], float(wp.get("dwell_s", 0.0))))
+
+    t_acc = 0.0
+    for seg_i in range(len(chain_poses) - 1):
+        q0 = np.asarray(chain_poses[seg_i][0], dtype=np.float64)
+        qf = np.asarray(chain_poses[seg_i + 1][0], dtype=np.float64)
+        dwell_after = float(chain_poses[seg_i + 1][1])
+        max_d = float(np.max(np.abs(qf - q0)))
+        seg_dur = max(0.22, (1.875 * max_d) / max(15.0, max_vel)) if max_d > 1.0 else 0.12
+        n_sub = max(4, min(14, int(round(seg_dur / 0.075))))
+        start_k = 0 if seg_i == 0 else 1
+        for k in range(start_k, n_sub + 1):
+            tau = k / float(n_sub)
+            s_val, ds_val, _ = quintic_profile(tau)
+            qk = q0 + s_val * (qf - q0)
+            vk = (ds_val * max_d) / max(0.05, seg_dur)
+            fk_k = forward_kinematics_dh(qk, cfg)
+            sampled_angles.append([round(float(x), 1) for x in qk])
+            sampled_xyz.append(fk_k["tcp_mm"])
+            sampled_vel.append(round(float(vk), 1))
+            sampled_t.append(round(t_acc + tau * seg_dur, 2))
+        t_acc += seg_dur + dwell_after
+
+    return {
+        "ok": True,
+        "mode": mode,
+        "name": traj_name,
+        "speed": speed,
+        "waypoints": key_waypoints,
+        "sampled_angles": sampled_angles,
+        "sampled_xyz": sampled_xyz,
+        "sampled_vel": sampled_vel,
+        "sampled_t": sampled_t,
+        "duration_s": round(t_acc, 2),
+        "point_count": len(key_waypoints),
+    }

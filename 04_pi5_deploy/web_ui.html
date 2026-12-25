@@ -226,10 +226,10 @@
   /* Main Responsive Layout */
   .main-grid {
     display: grid;
-    grid-template-columns: minmax(340px, 1.12fr) minmax(375px, 1fr);
+    grid-template-columns: minmax(360px, 1.18fr) minmax(385px, 1fr);
     gap: 14px;
     padding: 12px 14px 28px;
-    max-width: 1520px;
+    max-width: 1620px;
     margin: 0 auto;
   }
   @media (min-width: 981px) {
@@ -238,6 +238,231 @@
       top: 58px;
       align-self: start;
     }
+  }
+
+  /* View Mode Switcher (Dual / 3D / Camera) */
+  .view-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 9px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 4px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .view-pill {
+    min-height: 32px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: none;
+  }
+  .view-pill:hover { background: #f1f5f9; border-color: transparent; }
+  .view-pill.active {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+  }
+
+  /* 3D Digital Twin Studio Card */
+  .twin-card {
+    border-color: #7dd3fc;
+    background: #ffffff;
+  }
+  .twin-canvas-wrap {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid #1e293b;
+    background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 72%, #090e1a 100%);
+    aspect-ratio: 16 / 10;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .twin-canvas-wrap.large { aspect-ratio: 4 / 3; }
+  .twin-canvas-wrap:active { cursor: grabbing; }
+  .twin-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .twin-hud-top {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    pointer-events: none;
+    flex-wrap: wrap;
+  }
+  .twin-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    color: #e2e8f0;
+    backdrop-filter: blur(6px);
+  }
+  .twin-pill.live { border-color: #4ade80; color: #86efac; }
+  .twin-pill.sim { border-color: #fbbf24; color: #fde68a; background: rgba(120, 53, 15, 0.85); }
+  .twin-pill .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+  }
+  .twin-pill.sim .pulse-dot { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+  .twin-hud-bot {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    flex-wrap: wrap;
+  }
+  .twin-readout {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.76);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .twin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .twin-toolbar .btn-xs {
+    padding: 3px 7px;
+    min-height: 27px;
+    font-size: 11px;
+    border-radius: 7px;
+  }
+  .twin-joints-bar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    margin-top: 7px;
+  }
+  .tj-chip {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 3px 4px;
+    text-align: center;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+  }
+  .tj-chip span { display: block; font-size: 9.5px; color: #64748b; font-weight: 700; }
+  .tj-chip strong { color: #0369a1; font-weight: 800; }
+
+  /* Trajectory Studio UI */
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+  .preset-btn {
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 4px;
+    min-height: 52px;
+    font-size: 11px;
+    border-radius: 9px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+  }
+  .preset-btn .pico { font-size: 16px; line-height: 1; }
+  .preset-btn.active {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0369a1;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.16);
+  }
+  .traj-progress-wrap {
+    margin-top: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 11.5px;
+  }
+  .traj-progress-bar {
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .traj-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0284c7, #7c3aed);
+    transition: width 0.15s ease;
+  }
+  .wp-list {
+    max-height: 210px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    padding: 4px;
+    margin-bottom: 8px;
+  }
+  .wp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 7px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    margin-bottom: 4px;
+    font-size: 11.5px;
+  }
+  .wp-row:last-child { margin-bottom: 0; }
+  .wp-angles {
+    font-family: ui-monospace, Consolas, monospace;
+    color: #0369a1;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .traj-chart-canvas {
+    width: 100%;
+    height: 138px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    display: block;
   }
 
   .card {
@@ -822,6 +1047,8 @@
     .joint-row { grid-template-columns: 105px 40px 1fr 40px 42px; gap: 5px; }
     .joint-name { font-size: 11.5px; }
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .preset-grid { grid-template-columns: repeat(3, 1fr); }
+    .twin-joints-bar { grid-template-columns: repeat(3, 1fr); }
     button { min-height: 42px; }
   }
 </style>
@@ -866,7 +1093,7 @@
 <div class="main-grid">
   <!-- LEFT COLUMN: LIVE CAMERA AI -->
   <div class="left-col">
-    <div class="card">
+    <div class="card" id="cam-card">
       <div class="card-title">
         <span>📷 Camera Cổ Tay (WristSegNet v2)</span>
         <span id="fps-lbl" style="color:#15803d; font-family:monospace; font-weight:800;">-- FPS</span>
@@ -887,6 +1114,10 @@
       </div>
       <div class="cam-meta">
         <span>Tâm chọn: <strong id="click-lbl" style="color:#0369a1;">[320, 240]</strong></span>
+        <div class="row" style="gap:5px;">
+          <button id="btn-snap-raw" class="btn-sm btn-primary" style="min-height:28px;padding:3px 9px;font-size:11.5px;" onclick="snapRawDataset()" title="Chụp ảnh gốc 640×480 sạch không dính khung xanh để train AI (Phím tắt: P)">📸 Chụp Raw (P): <strong id="snap-cnt">0</strong></button>
+          <a id="btn-dl-zip" href="/api/dataset/zip" style="display:inline-flex;align-items:center;padding:3px 8px;min-height:28px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:11.5px;font-weight:700;text-decoration:none;" title="Tải toàn bộ ảnh Raw đã chụp dạng .zip về Laptop để up lên Roboflow">📦 Tải ZIP</a>
+        </div>
         <span id="busy-lbl" style="color:#c2410c;font-weight:700;"></span>
       </div>
       <div class="det-list" id="det-list"></div>
@@ -1634,6 +1865,14 @@ function sendRawInput() {
   sendRaw(el.value.trim());
   el.value = "";
 }
+async function snapRawDataset() {
+  const r = await postJSON("/api/dataset/snap", {});
+  if (r && r.ok) {
+    const scEl = document.getElementById("snap-cnt");
+    if (scEl) scEl.textContent = r.count;
+    showToast(`📸 Đã lưu ảnh sạch Raw #${r.count} (${r.filename})`);
+  }
+}
 
 // Navigation with Admin Gate
 function switchTab(name) {
@@ -2244,6 +2483,8 @@ function renderState(s) {
 
   document.getElementById("fps-lbl").textContent = `${s.fps} FPS (${s.infer_ms} ms)`;
   document.getElementById("click-lbl").textContent = `[${s.clicked_px[0]}, ${s.clicked_px[1]}]`;
+  const scEl = document.getElementById("snap-cnt");
+  if (scEl && typeof s.capture_count === "number") scEl.textContent = s.capture_count;
   document.getElementById("note-bar").textContent = s.note || "";
   document.getElementById("busy-lbl").textContent = s.busy_task ? `⏳ ${s.busy_task}` : "";
   document.getElementById("voice-banner").textContent = s.voice_banner || "";
@@ -2542,13 +2783,813 @@ function renderState(s) {
   }
 }
 
+// ============================================================================
+// REAL-TIME 3D DIGITAL TWIN ENGINE (100% OFFLINE HTML5 CANVAS • BRAZO 4.0)
+// ============================================================================
+const TWIN_L = { L1: 150, L2: 160, L3: 110, L45: 120 };
+let twinViewMode = "dual"; // "dual" | "twin" | "cam"
+const twinCam = { yaw: 1.08, pitch: 0.48, zoom: 1.06, panX: 0, panY: 22 };
+const twinState = {
+  targetAngles: [90, 96, 40, 139, 116, 135],
+  displayAngles: [90, 96, 40, 139, 116, 135],
+  cfg: { s1_zero: 90, s2_offset: 10, s3_zero: -55, s4_zero: 139, s5_zero: 120 },
+  gripOpen: 135,
+  gripClose: 40,
+  trail: [],
+  plannedXyz: [],
+  moving: false,
+  manipulability: 0,
+  sim: { active: false, frames: [], idx: 0, lastTs: 0, fps: 16, name: "" },
+};
+
+function setLeftView(mode) {
+  twinViewMode = mode;
+  ["dual", "twin", "cam"].forEach(m => {
+    const b = document.getElementById("vm-" + m);
+    if (b) b.classList.toggle("active", m === mode);
+  });
+  const camCard = document.getElementById("cam-card");
+  const twinCard = document.getElementById("twin-card");
+  const twinWrap = document.getElementById("twin-wrap");
+  if (camCard) camCard.style.display = mode === "twin" ? "none" : "block";
+  if (twinCard) twinCard.style.display = mode === "cam" ? "none" : "block";
+  if (twinWrap) twinWrap.classList.toggle("large", mode === "twin");
+}
+
+function setTwinView(preset) {
+  if (preset === "iso") { twinCam.yaw = 1.08; twinCam.pitch = 0.48; twinCam.zoom = 1.06; twinCam.panY = 22; }
+  else if (preset === "top") { twinCam.yaw = Math.PI / 2; twinCam.pitch = 1.48; twinCam.zoom = 1.02; twinCam.panY = 0; }
+  else if (preset === "side") { twinCam.yaw = 0.0; twinCam.pitch = 0.08; twinCam.zoom = 1.06; twinCam.panY = 38; }
+  else if (preset === "front") { twinCam.yaw = Math.PI / 2; twinCam.pitch = 0.12; twinCam.zoom = 1.06; twinCam.panY = 35; }
+}
+function zoomTwin(factor) {
+  twinCam.zoom = Math.max(0.55, Math.min(2.4, twinCam.zoom * factor));
+}
+async function clearTwinTrail() {
+  twinState.trail = [];
+  twinState.plannedXyz = [];
+  await postJSON("/api/trajectory/clear_trail", {});
+  showToast("🧹 Đã xóa vết quỹ đạo trên màn hình 3D!");
+}
+async function syncTwinToObserve() {
+  const r = await postJSON("/api/twin/config", { mode: "match_observe" });
+  if (r && r.ok) showToast("🎯 Đã đồng bộ góc gốc mô hình 3D khớp 1:1 với tư thế OBSERVE thực!");
+}
+
+// Exact JS Mirror of kinematics_control.py DH Forward Kinematics
+function mul4(A, B) {
+  const C = [
+    [0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]
+  ];
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) {
+      C[i][j] = A[i][0]*B[0][j] + A[i][1]*B[1][j] + A[i][2]*B[2][j] + A[i][3]*B[3][j];
+    }
+  }
+  return C;
+}
+function dhMat(thetaDeg, d, a, alphaDeg) {
+  const th = thetaDeg * Math.PI / 180, al = alphaDeg * Math.PI / 180;
+  const ct = Math.cos(th), st = Math.sin(th), ca = Math.cos(al), sa = Math.sin(al);
+  return [
+    [ct, -st*ca,  st*sa, a*ct],
+    [st,  ct*ca, -ct*sa, a*st],
+    [0,   sa,     ca,    d   ],
+    [0,   0,      0,     1   ],
+  ];
+}
+function computeFK3D(ang, cfg) {
+  const c = cfg || twinState.cfg;
+  const q1 = ang[0] - Number(c.s1_zero ?? 90);
+  const q2 = ang[1] + Number(c.s2_offset ?? 10);
+  const q3 = -(ang[2] - Number(c.s3_zero ?? -55));
+  const q4 = ang[3] - Number(c.s4_zero ?? 139);
+  const q5 = ang[4] - Number(c.s5_zero ?? 120);
+
+  const T1 = dhMat(q1, TWIN_L.L1, 0, 90);
+  const T2 = mul4(T1, dhMat(q2, 0, TWIN_L.L2, 0));
+  const T3 = mul4(T2, dhMat(q3, 0, TWIN_L.L3, 0));
+  const r4 = q4 * Math.PI / 180;
+  const cr = Math.cos(r4), sr = Math.sin(r4);
+  const Rroll = [[1,0,0,0],[0,cr,-sr,0],[0,sr,cr,0],[0,0,0,1]];
+  const T4 = mul4(T3, Rroll);
+  const T5 = mul4(T4, dhMat(q5, 0, TWIN_L.L45, 0));
+
+  const p0 = [0, 0, 0];
+  const p1 = [T1[0][3], T1[1][3], T1[2][3]];
+  const p2 = [T2[0][3], T2[1][3], T2[2][3]];
+  const p3 = [T3[0][3], T3[1][3], T3[2][3]];
+  const p4 = [T5[0][3], T5[1][3], T5[2][3]];
+  const ax = [T5[0][0], T5[1][0], T5[2][0]];
+  const ay = [T5[0][1], T5[1][1], T5[2][1]];
+  const az = [T5[0][2], T5[1][2], T5[2][2]];
+  const pitch = Math.atan2(ax[2], Math.hypot(ax[0], ax[1])) * 180 / Math.PI;
+  return { pts: [p0, p1, p2, p3, p4], ax, ay, az, pitch, q1 };
+}
+
+function project3D(pt, w, h) {
+  // Shift scene center slightly toward the wooden pick tray (+X = +85mm, +Z = +110mm)
+  const x = pt[0] - 85;
+  const y = pt[1];
+  const z = pt[2] - 105;
+
+  const cy = Math.cos(twinCam.yaw), sy = Math.sin(twinCam.yaw);
+  // Rotate around Z (yaw)
+  const rx = x * cy - y * sy;
+  const ry = x * sy + y * cy;
+  const rz = z;
+
+  const cp = Math.cos(twinCam.pitch), sp = Math.sin(twinCam.pitch);
+  // Tilt elevation (pitch)
+  const vx = rx;
+  const vy = ry * cp - rz * sp;
+  const vz = ry * sp + rz * cp;
+
+  const camDist = 920;
+  const depth = camDist + vy;
+  const scale = (Math.min(w, h) * 1.18 * twinCam.zoom) / Math.max(160, depth);
+  return {
+    sx: w * 0.5 + vx * scale + twinCam.panX,
+    sy: h * 0.58 - vz * scale + twinCam.panY,
+    depth: depth,
+    scale: scale,
+  };
+}
+
+function drawPolygon3D(ctx, pts3, w, h, fill, stroke, lw = 1) {
+  ctx.beginPath();
+  pts3.forEach((p, idx) => {
+    const pr = project3D(p, w, h);
+    if (idx === 0) ctx.moveTo(pr.sx, pr.sy);
+    else ctx.lineTo(pr.sx, pr.sy);
+  });
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+
+function drawCircleOnTable(ctx, cx, cy, rMm, w, h, fill, stroke, label) {
+  const segs = 20;
+  const pts = [];
+  for (let i = 0; i < segs; i++) {
+    const a = (2 * Math.PI * i) / segs;
+    pts.push([cx + rMm * Math.cos(a), cy + rMm * Math.sin(a), 1.5]);
+  }
+  drawPolygon3D(ctx, pts, w, h, fill, stroke, 1.5);
+  if (label) {
+    const c = project3D([cx, cy, 4], w, h);
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.font = "700 9.5px -apple-system, Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(label, c.sx, c.sy + 3);
+    ctx.textAlign = "start";
+  }
+}
+
+function drawTaperedLink(ctx, pA, pB, rA, rB, w, h, colorMain, colorEdge) {
+  const a = project3D(pA, w, h);
+  const b = project3D(pB, w, h);
+  const dx = b.sx - a.sx, dy = b.sy - a.sy;
+  const len = Math.hypot(dx, dy);
+  if (len < 1) return;
+  const nx = -dy / len, ny = dx / len;
+  const wa = Math.max(3, rA * a.scale);
+  const wb = Math.max(2.5, rB * b.scale);
+
+  const grad = ctx.createLinearGradient(a.sx - nx * wa, a.sy - ny * wa, a.sx + nx * wa, a.sy + ny * wa);
+  grad.addColorStop(0, colorEdge);
+  grad.addColorStop(0.45, colorMain);
+  grad.addColorStop(1, colorEdge);
+
+  ctx.beginPath();
+  ctx.moveTo(a.sx + nx * wa, a.sy + ny * wa);
+  ctx.lineTo(b.sx + nx * wb, b.sy + ny * wb);
+  ctx.lineTo(b.sx - nx * wb, b.sy - ny * wb);
+  ctx.lineTo(a.sx - nx * wa, a.sy - ny * wa);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(15, 23, 42, 0.55)";
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+}
+
+function drawJointNode(ctx, pt3, radiusMm, w, h, fill, rim, tag) {
+  const pr = project3D(pt3, w, h);
+  const r = Math.max(4.5, radiusMm * pr.scale);
+  const g = ctx.createRadialGradient(pr.sx - r * 0.3, pr.sy - r * 0.3, r * 0.1, pr.sx, pr.sy, r);
+  g.addColorStop(0, "#f8fafc");
+  g.addColorStop(0.35, fill);
+  g.addColorStop(1, rim);
+  ctx.beginPath();
+  ctx.arc(pr.sx, pr.sy, r, 0, Math.PI * 2);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(15, 23, 42, 0.7)";
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  if (tag) {
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "700 9.5px ui-monospace, Consolas, monospace";
+    ctx.fillText(tag, pr.sx + r + 3, pr.sy + 3);
+  }
+}
+
+function renderDigitalTwinFrame(ts) {
+  const cv = document.getElementById("twin-canvas");
+  if (!cv) { requestAnimationFrame(renderDigitalTwinFrame); return; }
+  const wrap = document.getElementById("twin-wrap");
+  if (wrap && wrap.offsetParent !== null) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = wrap.getBoundingClientRect();
+    const tw = Math.max(240, Math.round(rect.width * dpr));
+    const th = Math.max(160, Math.round(rect.height * dpr));
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+    const ctx = cv.getContext("2d");
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Update displayAngles (either 3D Dry-Run simulation or smooth 1:1 tracking of real robot)
+    if (twinState.sim.active && twinState.sim.frames.length > 0) {
+      if (!twinState.sim.lastTs) twinState.sim.lastTs = ts;
+      const dt = (ts - twinState.sim.lastTs) / 1000;
+      const stepDt = 1.0 / twinState.sim.fps;
+      if (dt >= stepDt) {
+        twinState.sim.lastTs = ts;
+        twinState.sim.idx++;
+        if (twinState.sim.idx >= twinState.sim.frames.length) {
+          if (document.getElementById("tr-loop") && document.getElementById("tr-loop").checked) {
+            twinState.sim.idx = 0;
+          } else {
+            stopSim3D();
+          }
+        }
+      }
+      const fIdx = Math.min(twinState.sim.idx, twinState.sim.frames.length - 1);
+      const tgt = twinState.sim.frames[fIdx];
+      for (let i = 0; i < 6; i++) {
+        twinState.displayAngles[i] += (tgt[i] - twinState.displayAngles[i]) * 0.45;
+      }
+    } else {
+      for (let i = 0; i < 6; i++) {
+        const diff = twinState.targetAngles[i] - twinState.displayAngles[i];
+        twinState.displayAngles[i] += Math.abs(diff) < 0.08 ? diff : diff * 0.34;
+      }
+    }
+
+    const fk = computeFK3D(twinState.displayAngles, twinState.cfg);
+    const [pBase, pSh, pElb, pWr, pTcp] = fk.pts;
+
+    // 2. Draw 600x600 mm Worktable Mat (X: -120..+390, Y: -260..+260)
+    drawPolygon3D(ctx, [[-120,-260,0],[390,-260,0],[390,260,0],[-120,260,0]], w, h, "rgba(241,245,249,0.11)", "rgba(148,163,184,0.35)", 1.2);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+    ctx.lineWidth = 0.8;
+    for (let gx = -100; gx <= 350; gx += 50) {
+      const a = project3D([gx, -260, 0], w, h), b = project3D([gx, 260, 0], w, h);
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+    }
+    for (let gy = -250; gy <= 250; gy += 50) {
+      const a = project3D([-120, gy, 0], w, h), b = project3D([390, gy, 0], w, h);
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+    }
+
+    // 3. Draw Physical Sorting Zones matching real 600x600 mat!
+    // Wooden Pick Tray in front (+X: 145..295, Y: -102..+102)
+    drawPolygon3D(ctx, [[145,-102,1],[295,-102,1],[295,102,1],[145,102,1]], w, h, "rgba(180, 125, 62, 0.58)", "#d97706", 1.5);
+    // Raised 16mm tray rim outline
+    drawPolygon3D(ctx, [[145,-102,16],[295,-102,16],[295,102,16],[145,102,16]], w, h, null, "rgba(251, 191, 36, 0.72)", 1.3);
+    // 4 Color Drop Circles (Left +Y: Red Vuong, Green Tam Giac | Right -Y: Blue Chu Nhat, Orange Tru Tron)
+    drawCircleOnTable(ctx, 190,  168, 44, w, h, "rgba(239, 68, 68, 0.52)",  "#f87171", "VUÔNG");
+    drawCircleOnTable(ctx,  78,  175, 44, w, h, "rgba(34, 197, 94, 0.48)",  "#4ade80", "TAM GIÁC");
+    drawCircleOnTable(ctx, 190, -168, 44, w, h, "rgba(59, 130, 246, 0.52)", "#60a5fa", "CHỮ NHẬT");
+    drawCircleOnTable(ctx,  78, -175, 44, w, h, "rgba(249, 115, 22, 0.52)", "#fb923c", "TRỤ TRÒN");
+
+    // Origin XYZ Triad (Red +X, Green +Y, Blue +Z)
+    const oP = project3D([0,0,2], w, h);
+    [["#ef4444", [75,0,2], "+X"], ["#22c55e", [0,75,2], "+Y"], ["#38bdf8", [0,0,75], "+Z"]].forEach(([col, endP, lbl]) => {
+      const ep = project3D(endP, w, h);
+      ctx.strokeStyle = col; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(oP.sx, oP.sy); ctx.lineTo(ep.sx, ep.sy); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = "700 10px ui-monospace, monospace";
+      ctx.fillText(lbl, ep.sx + 2, ep.sy - 2);
+    });
+
+    // 4. Planned Trajectory Preview Curve (dashed amber)
+    if (twinState.plannedXyz && twinState.plannedXyz.length >= 2) {
+      ctx.save();
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      twinState.plannedXyz.forEach((p, idx) => {
+        const pr = project3D(p, w, h);
+        if (idx === 0) ctx.moveTo(pr.sx, pr.sy);
+        else ctx.lineTo(pr.sx, pr.sy);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Start & End markers
+      const ps = project3D(twinState.plannedXyz[0], w, h);
+      ctx.fillStyle = "#22c55e"; ctx.beginPath(); ctx.arc(ps.sx, ps.sy, 4, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
+    // 5. Live Real-Time TCP Trail (glowing cyan -> purple)
+    if (twinState.trail && twinState.trail.length >= 2) {
+      const nT = twinState.trail.length;
+      for (let i = 1; i < nT; i++) {
+        const a = project3D(twinState.trail[i - 1], w, h);
+        const b = project3D(twinState.trail[i], w, h);
+        const frac = i / nT;
+        ctx.strokeStyle = `rgba(${Math.round(56 + frac * 110)}, ${Math.round(189 - frac * 65)}, 248, ${(0.22 + frac * 0.78).toFixed(2)})`;
+        ctx.lineWidth = 1.4 + frac * 1.8;
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      }
+    }
+
+    // 6. Ground Shadow Projection (Z = 1mm) for instant 3D spatial depth perception
+    ctx.save();
+    ctx.strokeStyle = "rgba(2, 6, 23, 0.45)";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    [pBase, pSh, pElb, pWr, pTcp].forEach((p, idx) => {
+      const sp = project3D([p[0], p[1], 1.5], w, h);
+      if (idx === 0) ctx.moveTo(sp.sx, sp.sy);
+      else ctx.lineTo(sp.sx, sp.sy);
+    });
+    ctx.stroke();
+    // Vertical drop-line from TCP down to table Z=0
+    const tcpPr = project3D(pTcp, w, h);
+    const tcpShadow = project3D([pTcp[0], pTcp[1], 1.5], w, h);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(tcpPr.sx, tcpPr.sy); ctx.lineTo(tcpShadow.sx, tcpShadow.sy); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(56, 189, 248, 0.65)";
+    ctx.beginPath(); ctx.arc(tcpShadow.sx, tcpShadow.sy, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 7. Robot Base Pedestal & Rotating Turret (Brazo 4.0 Cyan PLA + Dark Mounting Ring)
+    drawCircleOnTable(ctx, 0, 0, 56, w, h, "rgba(30, 41, 59, 0.92)", "#475569", "");
+    drawCircleOnTable(ctx, 0, 0, 40, w, h, "rgba(14, 165, 233, 0.85)", "#7dd3fc", "");
+    drawTaperedLink(ctx, pBase, pSh, 22, 18, w, h, "#38bdf8", "#0369a1");
+
+    // 8. Articulated Brazo 4.0 Arm Links (Upper Arm L2 -> Forearm L3 -> Wrist L45)
+    drawTaperedLink(ctx, pSh, pElb, 15, 13, w, h, "#38bdf8", "#0284c7");
+    drawTaperedLink(ctx, pElb, pWr, 12, 10, w, h, "#7dd3fc", "#0284c7");
+
+    // Wrist Collar -> Gripper Hub (60% of L45)
+    const pHub = [
+      pWr[0] + fk.ax[0] * 62,
+      pWr[1] + fk.ax[1] * 62,
+      pWr[2] + fk.ax[2] * 62,
+    ];
+    drawTaperedLink(ctx, pWr, pHub, 9, 8, w, h, "#cbd5e1", "#475569");
+
+    // Wrist Camera Module (OV5647 green PCB mounted on top of wrist hub along +fk.ay)
+    const pCam = [pHub[0] + fk.ay[0] * 18, pHub[1] + fk.ay[1] * 18, pHub[2] + fk.ay[2] * 18];
+    drawJointNode(ctx, pCam, 7, w, h, "#22c55e", "#14532d", "");
+
+    // Articulated 2-Finger Parallel Gripper Jaws (opens/closes horizontally along ±fk.az live with J6!)
+    let openNorm = (twinState.displayAngles[5] - twinState.gripClose) / (twinState.gripOpen - twinState.gripClose || 1);
+    openNorm = Math.max(0.08, Math.min(1.15, openNorm));
+    const jawHalf = 6 + openNorm * 24; // 8 mm closed -> 32 mm open!
+    const jawLen = 58;
+    [-1, +1].forEach(side => {
+      const jBase = [
+        pHub[0] + fk.az[0] * (side * jawHalf),
+        pHub[1] + fk.az[1] * (side * jawHalf),
+        pHub[2] + fk.az[2] * (side * jawHalf),
+      ];
+      const jTip = [
+        jBase[0] + fk.ax[0] * jawLen,
+        jBase[1] + fk.ax[1] * jawLen,
+        jBase[2] + fk.ax[2] * jawLen,
+      ];
+      drawTaperedLink(ctx, pHub, jBase, 4.5, 4.5, w, h, "#94a3b8", "#334155");
+      drawTaperedLink(ctx, jBase, jTip, 4.5, 3.2, w, h, "#e2e8f0", "#1e293b");
+    });
+
+    // 9. Servo Joint Spheres (TD-8120MG dark crimson/slate housings)
+    drawJointNode(ctx, pSh,  15, w, h, "#ef4444", "#7f1d1d", "J2");
+    drawJointNode(ctx, pElb, 13, w, h, "#ef4444", "#7f1d1d", "J3");
+    drawJointNode(ctx, pWr,  10, w, h, "#334155", "#0f172a", "J5");
+    // Glowing TCP marker
+    drawJointNode(ctx, pTcp, 6, w, h, "#facc15", "#ca8a04", "TCP");
+
+    // 10. Update HUD badges smoothly
+    const tcpHud = document.getElementById("twin-tcp-hud");
+    const oriHud = document.getElementById("twin-orient-hud");
+    if (tcpHud) {
+      tcpHud.textContent = `TCP: X=${pTcp[0].toFixed(0)}  Y=${pTcp[1].toFixed(0)}  Z=${pTcp[2].toFixed(0)} mm`;
+    }
+    if (oriHud) {
+      oriHud.textContent = `Pitch: ${fk.pitch.toFixed(0)}° | w(q): ${Number(twinState.manipulability || 0).toFixed(2)}`;
+    }
+    for (let i = 1; i <= 6; i++) {
+      const el = document.getElementById("tj-" + i);
+      if (el) el.textContent = Math.round(twinState.displayAngles[i - 1]) + "°";
+    }
+    ctx.restore();
+  }
+  requestAnimationFrame(renderDigitalTwinFrame);
+}
+
+// Mouse & Touch Orbit Drag on 3D Canvas
+(function initTwinOrbitControls() {
+  const wrap = document.getElementById("twin-wrap");
+  if (!wrap) return;
+  let dragging = false, lx = 0, ly = 0;
+  wrap.addEventListener("pointerdown", ev => {
+    dragging = true; lx = ev.clientX; ly = ev.clientY;
+    wrap.setPointerCapture(ev.pointerId);
+  });
+  wrap.addEventListener("pointermove", ev => {
+    if (!dragging) return;
+    const dx = ev.clientX - lx, dy = ev.clientY - ly;
+    lx = ev.clientX; ly = ev.clientY;
+    twinCam.yaw -= dx * 0.0085;
+    twinCam.pitch = Math.max(-0.08, Math.min(1.52, twinCam.pitch + dy * 0.0075));
+  });
+  wrap.addEventListener("pointerup", () => { dragging = false; });
+  wrap.addEventListener("pointercancel", () => { dragging = false; });
+  wrap.addEventListener("wheel", ev => {
+    ev.preventDefault();
+    zoomTwin(ev.deltaY < 0 ? 1.09 : 0.92);
+  }, { passive: false });
+})();
+
+function updateDigitalTwinFromState(s) {
+  if (Array.isArray(s.angles) && s.angles.length >= 6) {
+    twinState.targetAngles = s.angles.slice(0, 6).map(Number);
+  }
+  if (s.twin_cfg) twinState.cfg = s.twin_cfg;
+  if (s.calib) {
+    if (typeof s.calib.grip_open === "number") twinState.gripOpen = s.calib.grip_open;
+    if (typeof s.calib.grip_close === "number") twinState.gripClose = s.calib.grip_close;
+  }
+  if (s.fk && typeof s.fk.manipulability === "number") twinState.manipulability = s.fk.manipulability;
+  if (Array.isArray(s.tcp_trail)) twinState.trail = s.tcp_trail;
+  if (!twinState.sim.active && s.trajectory && Array.isArray(s.trajectory.planned_xyz) && s.trajectory.planned_xyz.length >= 2) {
+    twinState.plannedXyz = s.trajectory.planned_xyz;
+  }
+  twinState.moving = !!(s.moving || s.busy_task || (s.trajectory && s.trajectory.running));
+
+  const pill = document.getElementById("twin-sync-pill");
+  const txt = document.getElementById("twin-sync-txt");
+  const stopWrap = document.getElementById("twin-sim-stop-wrap");
+  if (pill && txt) {
+    if (twinState.sim.active) {
+      pill.className = "twin-pill sim";
+      txt.textContent = `MÔ PHỎNG 3D: ${twinState.sim.name} (Robot thật đứng yên)`;
+      if (stopWrap) stopWrap.style.display = "inline-block";
+    } else {
+      pill.className = "twin-pill live";
+      txt.textContent = twinState.moving ? "⚡ ĐANG DI CHUYỂN • ĐỒNG BỘ 1:1" : "ĐỒNG BỘ THỰC 1:1";
+      if (stopWrap) stopWrap.style.display = "none";
+    }
+  }
+}
+
+// ============================================================================
+// TRAJECTORY STUDIO CONTROLLER (PRESETS + TEACH & PLAYBACK + CHARTS)
+// ============================================================================
+let activeTrajPreset = "circle";
+let customWaypoints = [];
+let lastPlannedTraj = null;
+
+function selectTrajPreset(mode) {
+  activeTrajPreset = mode;
+  ["circle", "square", "figure8", "tray_corners", "wave"].forEach(m => {
+    const b = document.getElementById("tp-" + m);
+    if (b) b.classList.toggle("active", m === mode);
+  });
+  const cp = document.getElementById("traj-cart-params");
+  if (cp) cp.style.display = (mode === "circle" || mode === "square" || mode === "figure8") ? "grid" : "none";
+}
+
+function buildPresetPayload() {
+  return {
+    mode: activeTrajPreset,
+    cx_mm: parseFloat(document.getElementById("tr-cx").value) || 215,
+    cy_mm: parseFloat(document.getElementById("tr-cy").value) || 0,
+    z_mm: parseFloat(document.getElementById("tr-z").value) || 135,
+    radius_mm: parseFloat(document.getElementById("tr-r").value) || 42,
+    pitch_deg: parseFloat(document.getElementById("tr-pitch").value) || -35,
+    speed: parseInt(document.getElementById("tr-spd").value, 10) || 3,
+    use_quintic: document.getElementById("tr-quintic").checked,
+    loop: document.getElementById("tr-loop").checked,
+  };
+}
+
+function applyPlanToUI(plan, startSim) {
+  lastPlannedTraj = plan;
+  twinState.plannedXyz = plan.sampled_xyz || [];
+  const durEl = document.getElementById("traj-dur-lbl");
+  if (durEl) durEl.textContent = `${plan.point_count} điểm • ~${plan.duration_s}s`;
+  const stTxt = document.getElementById("traj-status-txt");
+  if (stTxt) stTxt.textContent = `✅ Đã lập '${plan.name}' (${plan.point_count} điểm, ${plan.duration_s}s)`;
+  drawTrajChart(plan);
+  if (startSim && Array.isArray(plan.sampled_angles) && plan.sampled_angles.length >= 2) {
+    startSim3D(plan.sampled_angles, plan.name, plan.duration_s);
+  }
+}
+
+function refreshTwinSyncBadge() {
+  const pill = document.getElementById("twin-sync-pill");
+  const txt = document.getElementById("twin-sync-txt");
+  const stopWrap = document.getElementById("twin-sim-stop-wrap");
+  if (!pill || !txt) return;
+  if (twinState.sim.active) {
+    pill.className = "twin-pill sim";
+    txt.textContent = `MÔ PHỎNG 3D: ${twinState.sim.name} (Robot thật đứng yên)`;
+    if (stopWrap) stopWrap.style.display = "inline-block";
+  } else {
+    pill.className = "twin-pill live";
+    txt.textContent = twinState.moving ? "⚡ ĐANG DI CHUYỂN • ĐỒNG BỘ 1:1" : "ĐỒNG BỘ THỰC 1:1";
+    if (stopWrap) stopWrap.style.display = "none";
+  }
+}
+
+function startSim3D(frames, name, durationS) {
+  if (twinViewMode === "cam") setLeftView("dual");
+  twinState.sim.active = true;
+  twinState.sim.frames = frames;
+  twinState.sim.idx = 0;
+  twinState.sim.lastTs = 0;
+  twinState.sim.name = name || "Quỹ đạo";
+  twinState.sim.fps = Math.max(8, Math.min(28, frames.length / Math.max(0.8, durationS || 2.5)));
+  refreshTwinSyncBadge();
+  showToast(`🎬 Đang mô phỏng '${name}' trên Robot 3D (Robot thật chưa chạy)!`);
+}
+
+function stopSim3D() {
+  twinState.sim.active = false;
+  twinState.sim.frames = [];
+  twinState.sim.idx = 0;
+  refreshTwinSyncBadge();
+}
+
+async function previewPresetTraj(runSim) {
+  const res = await postJSON("/api/trajectory/plan", buildPresetPayload());
+  if (!res || !res.ok) return;
+  applyPlanToUI(res, runSim);
+  if (!runSim) showToast(`👁️ Đã vẽ đường quỹ đạo '${res.name}' lên khung 3D!`);
+}
+
+async function runPresetTraj() {
+  stopSim3D();
+  const payload = buildPresetPayload();
+  const res = await postJSON("/api/trajectory/run", payload);
+  if (res && res.ok) {
+    if (res.plan) applyPlanToUI(res.plan, false);
+    showToast(`🚀 Đang chạy quỹ đạo '${res.name}' trên Robot thật — xem 3D đồng bộ 1:1!`);
+  }
+}
+
+function captureCurrentWaypoint() {
+  if (!lastState || !Array.isArray(lastState.angles)) return;
+  const dw = parseFloat(document.getElementById("wp-dwell").value);
+  const idx = customWaypoints.length + 1;
+  customWaypoints.push({
+    name: `Điểm ${idx}`,
+    angles: lastState.angles.slice(0, 6).map(x => Math.round(Number(x))),
+    dwell_s: isNaN(dw) ? 0.2 : Math.max(0, Math.min(5, dw)),
+  });
+  renderWaypoints();
+  showToast(`📍 Đã chụp Điểm ${idx}: [${customWaypoints[idx - 1].angles.join(", ")}]°`);
+}
+
+function clearWaypoints() {
+  customWaypoints = [];
+  renderWaypoints();
+}
+
+function moveWp(idx, dir) {
+  const ni = idx + dir;
+  if (ni < 0 || ni >= customWaypoints.length) return;
+  const tmp = customWaypoints[idx];
+  customWaypoints[idx] = customWaypoints[ni];
+  customWaypoints[ni] = tmp;
+  renderWaypoints();
+}
+
+function deleteWp(idx) {
+  customWaypoints.splice(idx, 1);
+  renderWaypoints();
+}
+
+function gotoWp(idx) {
+  const w = customWaypoints[idx];
+  if (!w) return;
+  postJSON("/api/all", { angles: w.angles });
+  showToast(`▶ Đang đưa robot tới ${w.name}...`);
+}
+
+function renderWaypoints() {
+  const box = document.getElementById("wp-list");
+  const cnt = document.getElementById("wp-count-lbl");
+  if (cnt) cnt.textContent = `${customWaypoints.length} điểm`;
+  if (!box) return;
+  if (customWaypoints.length === 0) {
+    box.innerHTML = '<div style="padding:10px;text-align:center;color:#64748b;font-size:12px;">Chưa có điểm nào — bấm <strong>➕ Chụp tư thế hiện tại</strong> để bắt đầu dạy quỹ đạo!</div>';
+    return;
+  }
+  box.innerHTML = customWaypoints.map((w, i) => `
+    <div class="wp-row">
+      <div>
+        <strong>${i + 1}. ${w.name}</strong> <span style="color:#64748b;">(${w.dwell_s}s)</span><br>
+        <span class="wp-angles">[${w.angles.join(", ")}]°</span>
+      </div>
+      <div class="row" style="gap:3px;">
+        <button class="btn-sm" style="min-height:26px;padding:2px 6px;" onclick="gotoWp(${i})" title="Đưa robot tới điểm này">▶</button>
+        <button class="btn-sm" style="min-height:26px;padding:2px 6px;" onclick="moveWp(${i},-1)">↑</button>
+        <button class="btn-sm" style="min-height:26px;padding:2px 6px;" onclick="moveWp(${i},1)">↓</button>
+        <button class="btn-sm" style="min-height:26px;padding:2px 6px;" onclick="deleteWp(${i})">✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function previewCustomTraj(runSim) {
+  if (customWaypoints.length < 2) { showToast("⚠️ Cần chụp ít nhất 2 điểm để lập quỹ đạo!"); return; }
+  const res = await postJSON("/api/trajectory/plan", {
+    mode: "waypoints",
+    name: document.getElementById("traj-save-name").value.trim() || "Chuỗi điểm tùy chỉnh",
+    waypoints: customWaypoints,
+    speed: parseInt(document.getElementById("tr-spd").value, 10) || 3,
+  });
+  if (res && res.ok) applyPlanToUI(res, runSim);
+}
+
+async function runCustomTraj() {
+  if (customWaypoints.length < 2) { showToast("⚠️ Cần chụp ít nhất 2 điểm để chạy quỹ đạo!"); return; }
+  stopSim3D();
+  const res = await postJSON("/api/trajectory/run", {
+    mode: "waypoints",
+    name: document.getElementById("traj-save-name").value.trim() || "Chuỗi điểm tùy chỉnh",
+    waypoints: customWaypoints,
+    speed: parseInt(document.getElementById("tr-spd").value, 10) || 3,
+    use_quintic: document.getElementById("tr-quintic").checked,
+    loop: document.getElementById("tr-loop").checked,
+  });
+  if (res && res.ok) {
+    if (res.plan) applyPlanToUI(res.plan, false);
+    showToast(`🚀 Đang chạy chuỗi ${customWaypoints.length} điểm trên Robot thật!`);
+  }
+}
+
+async function saveCustomTraj() {
+  const name = document.getElementById("traj-save-name").value.trim();
+  const res = await postJSON("/api/trajectory/save", { name, waypoints: customWaypoints });
+  if (res && res.ok) {
+    document.getElementById("traj-save-name").value = "";
+    renderSavedTrajectories(res.saved_trajectories || []);
+    showToast(`💾 Đã lưu quỹ đạo '${name}' vào Pi 5!`);
+  }
+}
+
+let cachedSavedTrajKey = "";
+function renderSavedTrajectories(list) {
+  const el = document.getElementById("saved-traj-list");
+  if (!el) return;
+  const key = JSON.stringify(list || []);
+  if (key === cachedSavedTrajKey) return;
+  cachedSavedTrajKey = key;
+  if (!list || list.length === 0) {
+    el.innerHTML = "";
+    return;
+  }
+  el.innerHTML = '<div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px;">📂 Quỹ đạo đã lưu trên Pi 5:</div>' +
+    list.map(t => `
+      <div class="wp-row">
+        <span><strong>${t.name}</strong> <span style="color:#64748b;">(${(t.waypoints||[]).length} điểm • ${t.created_at||""})</span></span>
+        <div class="row" style="gap:4px;">
+          <button class="btn-sm" style="min-height:26px;padding:2px 7px;" onclick="loadSavedTraj('${t.id}')">📥 Nạp</button>
+          <button class="btn-sm btn-green" style="min-height:26px;padding:2px 7px;" onclick="runSavedTraj('${t.id}')">▶ Chạy</button>
+          <button class="btn-sm" style="min-height:26px;padding:2px 7px;" onclick="deleteSavedTraj('${t.id}')">✕</button>
+        </div>
+      </div>
+    `).join("");
+}
+
+function loadSavedTraj(id) {
+  const list = (lastState && lastState.saved_trajectories) || [];
+  const item = list.find(x => x.id === id);
+  if (!item) return;
+  customWaypoints = JSON.parse(JSON.stringify(item.waypoints || []));
+  document.getElementById("traj-save-name").value = item.name || "";
+  renderWaypoints();
+  previewCustomTraj(false);
+  showToast(`📥 Đã nạp quỹ đạo '${item.name}' (${customWaypoints.length} điểm)!`);
+}
+
+function runSavedTraj(id) {
+  loadSavedTraj(id);
+  runCustomTraj();
+}
+
+async function deleteSavedTraj(id) {
+  const r = await postJSON("/api/trajectory/delete", { id });
+  if (r && r.ok) renderSavedTrajectories(r.saved_trajectories || []);
+}
+
+function updateTrajectoryStateUI(s) {
+  if (Array.isArray(s.saved_trajectories)) renderSavedTrajectories(s.saved_trajectories);
+  const tr = s.trajectory;
+  if (!tr) return;
+  const fill = document.getElementById("traj-progress-fill");
+  const pct = document.getElementById("traj-pct-lbl");
+  const txt = document.getElementById("traj-status-txt");
+  if (tr.running) {
+    if (fill) fill.style.width = (tr.progress_pct || 0) + "%";
+    if (pct) pct.textContent = `${tr.progress_pct || 0}%`;
+    if (txt) txt.textContent = `🚀 Đang chạy '${tr.name}': Điểm ${tr.step}/${tr.total_steps}`;
+  } else if (tr.progress_pct === 100 && tr.name) {
+    if (fill) fill.style.width = "100%";
+    if (pct) pct.textContent = "100%";
+  }
+}
+
+function drawTrajChart(plan) {
+  const cv = document.getElementById("traj-chart");
+  if (!cv || !plan || !Array.isArray(plan.sampled_angles) || plan.sampled_angles.length < 2) return;
+  const cw = Math.round(cv.clientWidth || 460);
+  if (cw > 120 && cv.width !== cw) cv.width = cw;
+  const ctx = cv.getContext("2d");
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+
+  const padL = 32, padR = 10, padT = 18, padB = 18;
+  const pw = w - padL - padR, ph = h - padT - padB;
+  // Grid 0..180 deg
+  ctx.strokeStyle = "#f1f5f9"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#64748b"; ctx.font = "600 9.5px ui-monospace, monospace";
+  [0, 60, 120, 180].forEach(deg => {
+    const y = padT + ph - (deg / 180) * ph;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.fillText(deg + "°", 3, y + 3);
+  });
+
+  const frames = plan.sampled_angles;
+  const vels = plan.sampled_vel || [];
+  const maxV = Math.max(20, ...vels);
+  // Shaded bell-shaped Quintic velocity profile v(t)
+  if (vels.length === frames.length) {
+    ctx.beginPath();
+    ctx.moveTo(padL, padT + ph);
+    vels.forEach((v, idx) => {
+      const x = padL + (idx / (vels.length - 1)) * pw;
+      const y = padT + ph - (v / maxV) * ph * 0.85;
+      ctx.lineTo(x, y);
+    });
+    ctx.lineTo(padL + pw, padT + ph);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(124, 58, 237, 0.10)";
+    ctx.fill();
+  }
+
+  // 6 Joint Curves J1..J6
+  const cols = ["#0284c7", "#dc2626", "#16a34a", "#d97706", "#7c3aed", "#0f766e"];
+  for (let j = 0; j < 6; j++) {
+    ctx.strokeStyle = cols[j];
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    frames.forEach((f, idx) => {
+      const x = padL + (idx / (frames.length - 1)) * pw;
+      const y = padT + ph - (Math.max(0, Math.min(180, f[j])) / 180) * ph;
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  }
+
+  // Legend
+  for (let j = 0; j < 6; j++) {
+    const lx = padL + j * 54;
+    ctx.fillStyle = cols[j];
+    ctx.fillRect(lx, 4, 10, 6);
+    ctx.fillStyle = "#334155";
+    ctx.font = "700 10px ui-monospace, monospace";
+    ctx.fillText("J" + (j + 1), lx + 13, 10);
+  }
+  ctx.fillStyle = "#7c3aed";
+  ctx.fillText("■ v(t)", Math.min(w - 44, padL + 6 * 54), 10);
+}
+
 async function poll() {
   const epoch = authEpoch;
   try {
     const r = await fetch("/api/state", { cache: "no-store", headers: authHeaders() });
     if (r.ok && epoch === authEpoch) renderState(await r.json());
   } catch (_) {}
-  setTimeout(poll, 280);
+  setTimeout(poll, 240);
 }
 
 // PWA Install Banner + Service Worker
@@ -2599,6 +3640,7 @@ document.addEventListener("keydown", ev => {
   else if (k === "0") cmd("OFF");
   else if (k === "h") cmd("HOME");
   else if (k === "v") cmd("VOICE_PTT");
+  else if (k === "p") snapRawDataset();
   else if (k === "a") jog(1, -5);
   else if (k === "d") jog(1, 5);
   else if (k === "w") jog(2, 5);

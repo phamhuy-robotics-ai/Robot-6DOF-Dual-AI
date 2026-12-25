@@ -521,12 +521,21 @@ def plan_feasible_grasp_pose(
     }
 
 
-def wait_until_arrived(link, abort_event: Event, timeout: float = 3.5) -> bool:
-    """Poll STM32 STATUS `moving` flag until joints arrive or abort_event triggers."""
+def wait_until_arrived(link, abort_event: Event, timeout: float = 3.5, on_status=None) -> bool:
+    """Poll STM32 STATUS `moving` flag until joints arrive or abort_event triggers.
+
+    When `on_status` is provided, streams live STM32 joint angles (s1..s6) at ~20 Hz so the
+    Web 3D Digital Twin mirrors physical arm motion smoothly in real time.
+    """
     t0 = perf_counter()
-    sleep(0.08)
+    sleep(0.05)
     while not abort_event.is_set() and (perf_counter() - t0) < timeout:
         st = link.get_status()
+        if on_status is not None and st:
+            try:
+                on_status(st)
+            except Exception:
+                pass
         if st.get("moving", 0) == 0:
             return True
         sleep(0.05)
@@ -743,7 +752,7 @@ class TrayLockAligner:
     of the static wooden tray walls + outer mat borders via masked normalized cross-correlation (~4 ms on Pi 5).
     """
 
-    def __init__(self, ref_path: Path, work_w: int = 320, work_h: int = 240, margin: int = 20):
+    def __init__(self, ref_path: Path, work_w: int = 320, work_h: int = 240, margin: int = 26):
         self.ref_path = Path(ref_path)
         self.work_w = int(work_w)
         self.work_h = int(work_h)
@@ -876,7 +885,7 @@ class TrayLockAligner:
             sy = orig_h / float(self.work_h)
             dx = (mx - float(m)) * sx
             dy = (my - float(m)) * sy
-            if not (np.isfinite(dx) and np.isfinite(dy)) or abs(dx) > 38.0 or abs(dy) > 38.0:
+            if not (np.isfinite(dx) and np.isfinite(dy)) or abs(dx) > 48.0 or abs(dy) > 48.0:
                 return 0.0, 0.0, score
             return round(float(dx), 2), round(float(dy), 2), round(score, 3)
         except Exception:
